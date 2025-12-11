@@ -1,11 +1,11 @@
-import React, { useEffect, useState } from 'react';
-import './TeamPic.css';
+import React, { useEffect, useState } from "react";
+import "./TeamPic.css";
 
 export default function TeamPic() {
-  const [gateState, setGateState] = useState('initial');
+  const [gateState, setGateState] = useState("initial");
   useEffect(() => {
-    const revealTimeout = setTimeout(() => setGateState('revealed'), 1000);
-    const unlockTimeout = setTimeout(() => setGateState('unlocked'), 2000);
+    const revealTimeout = setTimeout(() => setGateState("revealed"), 1000);
+    const unlockTimeout = setTimeout(() => setGateState("unlocked"), 2000);
 
     return () => {
       clearTimeout(revealTimeout);
@@ -20,8 +20,8 @@ export default function TeamPic() {
       setOffsetY(scrollPosition * 0.5);
     };
 
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
+    window.addEventListener("scroll", handleScroll);
+    return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
   return (
@@ -29,9 +29,11 @@ export default function TeamPic() {
       <div className="image-wrapper">
         <img
           src="/images/hero_image.JPG"
-          alt="a lovely picture of my lovely team"
+          alt="a lovely snapshot of my lovely team"
           style={{
-            transform: `translate(-9vw, calc(12% + ${offsetY * 0.2}px)) scale(1.3)`,
+            transform: `translate(-9vw, calc(12% + ${
+              offsetY * 0.2
+            }px)) scale(1.3)`,
           }}
         />
       </div>

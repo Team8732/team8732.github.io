@@ -33,7 +33,7 @@ function TeamGrid() {
   return (
     <div className="team-grid">
       {teamMembers.map((member, index) => (
-        <TeamCard key={index} {...member} style="card--dark" />
+        <TeamCard key={index} {...member} variant="card--dark" />
       ))}
     </div>
   );
