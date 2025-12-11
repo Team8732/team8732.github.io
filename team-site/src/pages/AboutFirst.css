@@ -1,0 +1,62 @@
+.first-content {
+  background-color: var(--bg-color);
+  padding: 3rem 2rem;
+  width: 100%;
+  display: grid;
+  gap: 2rem;
+}
+
+.first-card {
+  background-color: var(--bg-color);
+  border-radius: 1rem;
+  border: 1px solid var(--accent-color);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  padding: 2rem;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.first-card-title {
+  font-family: var(--font-audiowide);
+  font-size: 1.6rem;
+  color: var(--text-color);
+  margin: 0 0 1rem 0;
+  padding-bottom: 0.5rem;
+  border-bottom: 2px solid var(--accent-color);
+}
+
+.first-card-body {
+  font-family: var(--font-funnel);
+  color: var(--text-color);
+  line-height: 1.7;
+}
+
+.first-card-body p {
+  margin: 0 0 1rem 0;
+  text-align: justify;
+}
+
+.first-card-body ul {
+  margin: 0 0 1rem 1.2rem;
+  padding: 0;
+  color: var(--text-color);
+  line-height: 1.6;
+}
+
+.first-card-body li {
+  margin-bottom: 0.5rem;
+}
+
+@media (max-width: 768px) {
+  .first-content {
+    padding: 2rem 1rem;
+  }
+
+  .first-card {
+    padding: 1.5rem;
+  }
+
+  .first-card-title {
+    font-size: 1.35rem;
+  }
+}

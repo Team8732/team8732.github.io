@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Audiowide&family=Funnel+Display:wght@300..800&family=Indie+Flower&display=swap');
+@import url("https://fonts.googleapis.com/css2?family=Audiowide&family=Funnel+Display:wght@300..800&family=Indie+Flower&display=swap");
 
 body {
   margin: 0;
@@ -9,14 +9,15 @@ body {
 }
 
 :root {
-	--font-audiowide: 'Audiowide', sans-serif;
-	--font-funnel: 'Funnel Display', sans-serif;
-	--font-indie: 'Indie Flower', cursive;
+  --font-audiowide: "Audiowide", sans-serif;
+  --font-funnel: "Funnel Display", sans-serif;
+  --font-indie: "Indie Flower", cursive;
 
   --text-color: #1a1c1e;
   --bg-color: #e1e3e5;
   --primary-color: #004080;
   --secondary-color: #96cbee;
+  --grey-accent: #e0e7eb;
   --accent-color: #5d95cd;
 }
 
@@ -28,22 +29,25 @@ body {
   --accent-color: #114669;
 }
 
-
-body, button {
-	font-family: var(--font-funnel);
+body,
+button {
+  font-family: var(--font-funnel);
 }
 
-h1, h2, h3, a {
-	font-family: var(--font-audiowide);
+h1,
+h2,
+h3,
+a {
+  font-family: var(--font-audiowide);
 }
 
 /* for future help */
 .handwritten {
-	font-family: var(--font-indie);
+  font-family: var(--font-indie);
 }
 
 .paragraph {
-  text-indent: 2rem;       
-  line-height: 1.6;        
-  white-space: pre-wrap; 
+  text-indent: 2rem;
+  line-height: 1.6;
+  white-space: pre-wrap;
 }
