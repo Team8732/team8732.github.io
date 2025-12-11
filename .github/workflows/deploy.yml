@@ -29,10 +29,12 @@ jobs:
           cache: "npm"
           cache-dependency-path: team-site/package-lock.json
 
+      # 🔹 Use npm install instead of npm ci
       - name: Install dependencies
         working-directory: team-site
-        run: npm ci
+        run: npm install
 
+      # 🔹 CI=false keeps CRA from failing on warnings
       - name: Build
         working-directory: team-site
         env:
