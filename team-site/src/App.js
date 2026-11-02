@@ -10,6 +10,7 @@ import AboutFirst from "./pages/AboutFirst.js";
 import Join from "./pages/Join.js";
 import Contact from "./pages/Contact.js";
 import Sponsors from "./pages/Sponsors.js";
+import Materials from "./pages/Materials.js";
 
 function App() {
   return (
@@ -25,6 +26,7 @@ function App() {
           <Route path="/join" element={<Join />} />
           <Route path="/contact" element={<Contact />} />
           <Route path="/sponsors" element={<Sponsors />} />
+          <Route path="/materials" element={<Materials />} />
         </Routes>
       </Router>
     </>

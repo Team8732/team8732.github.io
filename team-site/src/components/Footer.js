@@ -31,6 +31,7 @@ function Footer() {
           <Link to="/about/team">Team</Link>
           <Link to="/about/first">FIRST</Link>
           <Link to="/about/mentors">Mentors</Link>
+          <Link to="/materials">Materials</Link>
         </div>
       </div>
 
