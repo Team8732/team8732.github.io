@@ -16,7 +16,7 @@ function NotFound() {
   const [assembled, setAssembled] = useState(false);
 
   return (
-    <main className="page not-found">
+    <main id="main" className="page not-found">
       <div className="container not-found__inner">
         <button
           type="button"

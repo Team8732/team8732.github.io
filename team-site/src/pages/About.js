@@ -12,8 +12,8 @@ const STORY_SIZES = "(max-width: 860px) 100vw, 560px";
 // the long version of the story, written the way team254.com/about tells theirs
 function About() {
   return (
-    <main className="page">
-      <Masthead label="About" title="The team">
+    <main id="main" className="page">
+      <Masthead label="About" title="Our story">
         Planted in Louisiana. Growing in Texas.
       </Masthead>
 

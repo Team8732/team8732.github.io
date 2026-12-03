@@ -1,8 +1,27 @@
 // photo albums for the Media page. Every image is color-corrected and exported at
 // 1800px (src) and 720px (thumb). Albums are newest first.
 
+// what each photo shows, for screen readers and the photo viewer. Only photos
+// we can describe with certainty are here; add a line as you caption the rest
+// (docs/media-photo-descriptions.md lists the ones still missing).
+const alts = {
+  "tidal-tumble-2026-03": "Two team members carrying the robot off the field at Tidal Tumble",
+  "tidal-tumble-2026-12": "8732's 2026 robot in blue bumpers on the field at Tidal Tumble, its hopper holding Fuel",
+  "ntx-2026-01": "Trinity Force with the NTX Tournament of Robots Champion banner and the robot",
+  "season-2025-01": "Trinity Force with the 2025 Waco district event winner banner",
+  "season-2025-03": "8732's 2025 robot in blue bumpers on the field, its elevator raised",
+  "season-2025-04": "The winning alliance on the field in Waco with three blue winner banners laid out in front",
+  "build-2023-09": "8732's 2023 robot on the build table with its arm raised",
+  "worlds-2022-01": "The rookie team and mentors with the robot in their pit at the FIRST Championship",
+  "bayou-2022-02": "The 2022 rookie team holding their awards at the Bayou Regional",
+  "build-2022-07": "Four founding members around a table of robot parts in a library meeting room",
+  "outreach-2022-05": "Team members demonstrating the robot on a stage in front of a seated audience",
+  "outreach-2022-07": "8732's rookie-season robot in blue bumpers at a community outreach event",
+};
+
 function photo(album, name, width, height) {
   return {
+    alt: alts[name] || "",
     src: `/images/media/${album}/${name}.jpg`,
     thumb: `/images/media/${album}/${name}-sm.jpg`,
     width,
@@ -169,6 +188,7 @@ const pilePicks = [
 export const collage = pilePicks.map(([slug, number, x, y, w, r]) => ({
   ...albumBySlug(slug).photos[number - 1],
   album: slug,
+  from: `${albumBySlug(slug).title}, ${albumBySlug(slug).year}`,
   x: `${x}%`,
   y: `${y}%`,
   w: `${w}%`,

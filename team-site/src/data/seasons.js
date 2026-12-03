@@ -40,6 +40,7 @@ export const seasons = [
     ],
     game: "REBUILT",
     photo: "/images/robots/2026.jpg",
+    photoSize: [1800, 1200],
     thumb: "/images/robots/2026-sm.jpg",
     alt: "8732's 2026 robot in blue bumpers on the field at Tidal Tumble, its hopper holding Fuel",
     summary:
@@ -83,6 +84,7 @@ export const seasons = [
     ],
     game: "REEFSCAPE",
     photo: "/images/robots/2025.jpg",
+    photoSize: [1440, 1800],
     thumb: "/images/robots/2025-sm.jpg",
     alt: "8732's 2025 robot in blue bumpers on the field, its elevator raised",
     notable: true,
@@ -158,6 +160,7 @@ export const seasons = [
     videos: [{ title: "Game reveal", youtube: "0zpflsYc4PA" }],
     game: "CHARGED UP",
     photo: "/images/robots/2023.jpg",
+    photoSize: [1440, 1800],
     thumb: "/images/robots/2023-sm.jpg",
     alt: "8732's 2023 robot on the build table with its arm raised",
     summary:
@@ -194,6 +197,7 @@ export const seasons = [
     videos: [{ title: "Game reveal", youtube: "LgniEjI9cCM" }],
     game: "RAPID REACT",
     photo: "/images/robots/2022.jpg",
+    photoSize: [1586, 1800],
     thumb: "/images/robots/2022-sm.jpg",
     alt: "8732's rookie-season robot in blue bumpers at a community outreach event",
     notable: true,

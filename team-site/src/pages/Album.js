@@ -18,7 +18,7 @@ function Album() {
   const next = albums[(at + 1) % albums.length];
 
   return (
-    <main className="page" key={slug}>
+    <main id="main" className="page" key={slug}>
       <Masthead label={`Media · ${album.year} ${album.kind}`} title={album.title}>
         {album.photos.length} {album.photos.length === 1 ? "photo" : "photos"}.
         Tap one to see it full size.
@@ -44,7 +44,10 @@ function Album() {
                     height={photo.height}
                     loading={i < 6 ? "eager" : "lazy"}
                   />
-                  <span className="visually-hidden">Open photo {i + 1}</span>
+                  <span className="visually-hidden">
+                    Open photo {i + 1} of {album.photos.length}
+                    {photo.alt ? `: ${photo.alt}` : `, ${album.title} ${album.year}`}
+                  </span>
                 </button>
               </li>
             ))}

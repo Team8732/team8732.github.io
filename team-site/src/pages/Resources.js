@@ -6,7 +6,7 @@ import { resources } from "../data/site";
 
 function Resources() {
   return (
-    <main className="page">
+    <main id="main" className="page">
       <Masthead label="Resources" title="Documents & links">
         Our program documents and the FRC tools we lean on.
       </Masthead>

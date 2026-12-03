@@ -93,7 +93,7 @@ function Season() {
   ].filter(Boolean);
 
   return (
-    <main className="page" key={year}>
+    <main id="main" className="page" key={year}>
       <header className="season-head">
         <div className="container season-head__grid">
           <div>
@@ -118,8 +118,10 @@ function Season() {
           >
             {season.photo ? (
               <img
-                {...responsive(season.photo, 1800, "(max-width: 860px) 100vw, 480px")}
+                {...responsive(season.photo, season.photoSize[0], "(max-width: 860px) 100vw, 480px")}
                 alt={season.alt}
+                width={season.photoSize[0]}
+                height={season.photoSize[1]}
               />
             ) : (
               <span>Photo coming</span>

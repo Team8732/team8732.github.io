@@ -21,7 +21,7 @@ function Card({ season, children }) {
 
 function Robots() {
   return (
-    <main className="page">
+    <main id="main" className="page">
       <Masthead label="Robots" title="Every season, one robot">
         A new game every January, a new robot six weeks later. Pick a season
         to see how it went.

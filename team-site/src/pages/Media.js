@@ -19,7 +19,7 @@ function Media() {
   const [open, setOpen] = useState(null);
 
   return (
-    <main className="page">
+    <main id="main" className="page">
       <Masthead label="Media" title="Photos & video">
         A few favorites first, then every album by season.
       </Masthead>
@@ -38,7 +38,9 @@ function Media() {
                 onClick={() => setOpen(i)}
               >
                 <img {...webp(photo.thumb)} alt="" loading={i < 6 ? "eager" : "lazy"} />
-                <span className="visually-hidden">Open photo {i + 1}</span>
+                <span className="visually-hidden">
+                  Open photo: {photo.alt || `${photo.from}`}
+                </span>
               </button>
             </li>
           ))}

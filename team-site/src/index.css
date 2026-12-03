@@ -195,6 +195,27 @@ button {
   white-space: nowrap;
 }
 
+/* the first Tab stop on every page: jumps past the header */
+.skip-link {
+  position: fixed;
+  top: 0.5rem;
+  left: 0.5rem;
+  z-index: 300;
+  padding: 0.7rem 1rem;
+  background: var(--tf-cyan);
+  color: #000;
+  font-weight: 600;
+  transform: translateY(-200%);
+}
+
+.skip-link:focus {
+  transform: none;
+}
+
+main {
+  scroll-margin-top: var(--nav-height);
+}
+
 /* ---- shared layout ---- */
 
 .container {

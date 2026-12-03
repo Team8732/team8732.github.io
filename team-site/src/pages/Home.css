@@ -35,7 +35,9 @@
   content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(0deg, rgba(0, 0, 0, 0.82) 0%, rgba(0, 0, 0, 0.4) 22%, rgba(0, 0, 0, 0) 42%);
+  background:
+    radial-gradient(ellipse 46% 62% at 0% 100%, rgba(0, 0, 0, 0.9) 0%, rgba(0, 0, 0, 0.72) 45%, rgba(0, 0, 0, 0) 100%),
+    linear-gradient(0deg, rgba(0, 0, 0, 0.8) 0%, rgba(0, 0, 0, 0.35) 22%, rgba(0, 0, 0, 0) 42%);
 }
 
 .hero__inner {
@@ -168,8 +170,8 @@ html.intro-hold .hero__copy > * {
   color: var(--tf-cyan);
 }
 
-.hero__replay:hover svg,
-.hero__replay:focus-visible svg {
+.hero__replay:first-child:hover svg,
+.hero__replay:first-child:focus-visible svg {
   transform: rotate(-30deg);
 }
 
@@ -432,7 +434,7 @@ html.intro-hold .hero__copy > * {
   font-family: var(--font-audiowide);
   font-size: clamp(2.25rem, 4.5vw, 4rem);
   line-height: 1;
-  color: var(--line-strong);
+  color: var(--mute);
 }
 
 .notable__game {

@@ -101,6 +101,9 @@ function App() {
       <Router>
         <ScrollToTop />
         <PageTitle />
+        <a className="skip-link" href="#main">
+          Skip to content
+        </a>
         <Intro />
         <Navbar />
         <Suspense fallback={<PageLoader />}>

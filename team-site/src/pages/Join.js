@@ -29,7 +29,7 @@ const roles = [
 
 function Join() {
   return (
-    <main className="page">
+    <main id="main" className="page">
       <Masthead label="Join" title="Find your place on the team.">
         Student, mentor or parent, there is a role here with your name on it.
       </Masthead>

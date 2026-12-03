@@ -16,7 +16,7 @@ function Sponsors() {
   const sizes = ["large", "medium", "small"];
 
   return (
-    <main className="page">
+    <main id="main" className="page">
       <Masthead label="Sponsors" title="Why support us?">
         Trinity Force is a community robotics team competing in the FIRST
         Robotics Competition. Your support funds hands-on STEM learning, from

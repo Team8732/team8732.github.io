@@ -30,6 +30,8 @@ function Hero() {
   const [index, setIndex] = useState(0);
   const [visible, setVisible] = useState(true);
   const [tabHidden, setTabHidden] = useState(false);
+  const [paused, setPaused] = useState(false);
+  const [engaged, setEngaged] = useState(false);
 
   useEffect(() => watchInView(ref.current, setVisible), []);
 
@@ -39,7 +41,7 @@ function Hero() {
     return () => document.removeEventListener("visibilitychange", update);
   }, []);
 
-  const running = !reduced && visible && !tabHidden;
+  const running = !reduced && visible && !tabHidden && !paused && !engaged;
   useEffect(() => {
     if (!running) return;
     const timer = window.setTimeout(
@@ -52,7 +54,14 @@ function Hero() {
   const slide = heroSlides[index];
 
   return (
-    <section ref={ref} className="hero on-dark">
+    <section
+      ref={ref}
+      className="hero on-dark"
+      onMouseEnter={() => setEngaged(true)}
+      onMouseLeave={() => setEngaged(false)}
+      onFocus={() => setEngaged(true)}
+      onBlur={() => setEngaged(false)}
+    >
       <div className="hero__photos">
         {heroSlides.map((s, i) => (
           <img
@@ -111,6 +120,23 @@ function Hero() {
                 </svg>
               </button>
             )}
+            {!reduced && (
+              <button
+                type="button"
+                className="hero__replay"
+                aria-label={paused ? "Play the photo slideshow" : "Pause the photo slideshow"}
+                title={paused ? "Play the slideshow" : "Pause the slideshow"}
+                onClick={() => setPaused((p) => !p)}
+              >
+                <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+                  {paused ? (
+                    <path d="M8 5.5v13l11-6.5z" fill="currentColor" />
+                  ) : (
+                    <path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z" fill="currentColor" />
+                  )}
+                </svg>
+              </button>
+            )}
           <div className="hero__dots">
             {heroSlides.map((s, i) => (
               <button
@@ -132,7 +158,7 @@ function Hero() {
 
 function Home() {
   return (
-    <main className="page home">
+    <main id="main" className="page home">
       <Hero />
 
       <section className="section section--panel this-season">
