@@ -478,7 +478,7 @@ function Sequence({ onDone }) {
       </div>
 
       <button ref={set("skip")} type="button" className="entry__skip" onClick={skip}>
-        Skip intro
+        Skip intro <kbd>Esc</kbd>
       </button>
     </div>
   );

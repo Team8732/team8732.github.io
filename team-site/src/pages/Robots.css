@@ -154,7 +154,7 @@
 .season-lede {
   max-width: 50ch;
   margin-top: 1rem;
-  font-size: 0.97rem;
+  font-size: 1rem;
   color: var(--mute);
 }
 
@@ -225,7 +225,7 @@
 }
 
 .season-body {
-  font-size: 0.97rem;
+  font-size: 1rem;
 }
 
 .season-part {

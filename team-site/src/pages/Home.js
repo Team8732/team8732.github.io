@@ -1,11 +1,12 @@
 import React, { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import "./Home.css";
+import "./Team.css";
 import { Button } from "../components/Button";
 import Footer from "../components/Footer";
 import { REPLAY_EVENT } from "../components/Intro";
 import Reveal from "../components/Reveal";
-import { heroSlides, keySponsors, orgs } from "../data/site";
+import { classOf2026, heroSlides, keySponsors, orgs } from "../data/site";
 import { seasons } from "../data/seasons";
 import { responsive, webp } from "../lib/images";
 import { useReducedMotion, watchInView } from "../lib/motion";
@@ -250,6 +251,33 @@ function Home() {
           </ul>
           <Button to="/robots" variant="text">
             All {seasons.length} robots
+          </Button>
+        </div>
+      </section>
+
+      <section className="section home-grads">
+        <div className="container">
+          <div className="grads-head">
+            <h2 className="title">Class of 2026</h2>
+            <p className="prose">
+              Four of last season's student leaders graduated in 2026. This is
+              where they went.
+            </p>
+          </div>
+          <ul className="grads">
+            {classOf2026.map((grad) => (
+              <li key={grad.role}>
+                <p className="grads__role">{grad.role}</p>
+                <p className="grads__school">{grad.school}</p>
+                <p className="grads__study">
+                  {grad.study}
+                  {grad.note && <span className="grads__note">{grad.note}</span>}
+                </p>
+              </li>
+            ))}
+          </ul>
+          <Button to="/team" variant="text">
+            The team
           </Button>
         </div>
       </section>

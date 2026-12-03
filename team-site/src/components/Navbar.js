@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { Link, NavLink, useLocation } from "react-router-dom";
 import "./Navbar.css";
 
@@ -14,6 +14,8 @@ const links = [
 function Navbar() {
   const { pathname } = useLocation();
   const [isOpen, setIsOpen] = useState(false);
+  const headerRef = useRef(null);
+  const toggleRef = useRef(null);
 
   useEffect(() => {
     setIsOpen(false);
@@ -21,19 +23,37 @@ function Navbar() {
 
   useEffect(() => {
     if (!isOpen) return;
+    const header = headerRef.current;
+    const toggle = toggleRef.current;
+    const stops = () => [...header.querySelectorAll("a[href], button")];
     const onKey = (event) => {
       if (event.key === "Escape") setIsOpen(false);
+      if (event.key !== "Tab") return;
+      // the sheet covers the page, so Tab loops inside the header
+      const list = stops();
+      const first = list[0];
+      const last = list[list.length - 1];
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first.focus();
+      }
     };
     document.documentElement.classList.add("menu-open");
     window.addEventListener("keydown", onKey);
+    header.querySelector(".navbar__menu a").focus();
     return () => {
       document.documentElement.classList.remove("menu-open");
       window.removeEventListener("keydown", onKey);
+      // closing hands focus back to the button that opened it
+      if (header.contains(document.activeElement)) toggle.focus();
     };
   }, [isOpen]);
 
   return (
-    <header className={`navbar on-dark ${isOpen ? "is-open" : ""}`}>
+    <header ref={headerRef} className={`navbar on-dark ${isOpen ? "is-open" : ""}`}>
       <div className="navbar__bar">
         <Link
           to="/"
@@ -49,6 +69,7 @@ function Navbar() {
         </Link>
 
         <button
+          ref={toggleRef}
           type="button"
           className="navbar__toggle"
           aria-expanded={isOpen}

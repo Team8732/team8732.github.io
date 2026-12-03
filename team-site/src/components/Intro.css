@@ -178,18 +178,29 @@ html.intro-open {
   position: absolute;
   right: var(--gutter);
   bottom: var(--gutter);
-  min-height: 44px;
-  padding: 0.5rem 1.1rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-height: 48px;
+  padding: 0.5rem 1.25rem;
   border: 1px solid var(--line-strong);
   background: var(--black);
   color: var(--ink);
   font-family: var(--font-mono);
-  font-size: 0.75rem;
-  letter-spacing: 0.16em;
+  font-size: 0.9rem;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
   cursor: pointer;
 }
 
 .entry__skip:hover {
   border-color: var(--tf-cyan);
+}
+
+.entry__skip kbd {
+  padding: 0.1rem 0.4rem;
+  border: 1px solid var(--line-strong);
+  font: inherit;
+  font-size: 0.8em;
+  color: var(--mute);
 }

@@ -73,7 +73,7 @@ html.intro-hold .hero__copy > * {
 }
 
 .hero__title {
-  font-size: clamp(1.6rem, 2.6vw, 2.25rem);
+  font-size: clamp(2rem, 3.6vw, 3.25rem);
   line-height: 1;
   text-transform: uppercase;
 }
@@ -81,7 +81,7 @@ html.intro-hold .hero__copy > * {
 .hero__title span {
   display: block;
   margin-top: 0.45em;
-  font-size: 0.42em;
+  font-size: 0.34em;
   letter-spacing: 0.08em;
   color: var(--accent);
 }
@@ -89,7 +89,7 @@ html.intro-hold .hero__copy > * {
 .hero__lede {
   max-width: 44ch;
   margin-top: 0.7rem;
-  font-size: 0.95rem;
+  font-size: 1rem;
   line-height: 1.5;
   color: #e6e9ef;
 }
@@ -102,7 +102,7 @@ html.intro-hold .hero__copy > * {
 .hero .btn {
   min-height: 44px;
   padding: 0.5rem 1rem;
-  font-size: 0.75rem;
+  font-size: 0.8125rem;
 }
 
 .hero .btn--outline {
@@ -514,7 +514,7 @@ html.intro-hold .hero__copy > * {
 
 .sponsor-row {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(150px, 220px));
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
   gap: 1rem;
   margin: 0;
   padding: 0;
@@ -523,7 +523,8 @@ html.intro-hold .hero__copy > * {
 
 .sponsor-row .sponsor-tile {
   min-height: 0;
-  aspect-ratio: 220 / 150;
+  aspect-ratio: auto;
+  height: 150px;
   padding: 1.25rem;
 }
 
@@ -545,3 +546,13 @@ html.intro-hold .hero__copy > * {
   margin-top: 1.5rem;
 }
 
+
+/* ---- the students: where last year's leaders went ---- */
+
+.home-grads .grads-head {
+  margin-bottom: clamp(1.25rem, 3vw, 2rem);
+}
+
+.home-grads .btn--text {
+  margin-top: 1.5rem;
+}

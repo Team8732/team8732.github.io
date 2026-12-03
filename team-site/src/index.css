@@ -5,7 +5,8 @@
   --font-funnel: "Funnel Display", sans-serif;
   --font-mono: "IBM Plex Mono", ui-monospace, monospace;
 
-  /* brand */
+  /* brand. Two blues, one job each: cyan marks actions on black, deep blue
+     marks them on white. --accent switches between them inside .on-dark. */
   --black: #000;
   --tf-cyan: #10caf9;
   --tf-deep: #003fe7;

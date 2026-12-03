@@ -66,3 +66,9 @@
   gap: 0.85rem;
   margin-top: 2rem;
 }
+
+@media (max-width: 860px) {
+  .btn--text {
+    min-height: 44px;
+  }
+}
