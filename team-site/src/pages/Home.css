@@ -479,6 +479,10 @@ html.intro-hold .hero__copy > * {
   padding: 1rem;
 }
 
+.org__logo--dark {
+  background: #000;
+}
+
 .org__logo img {
   max-height: 120px;
   width: auto;

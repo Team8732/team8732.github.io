@@ -5,6 +5,9 @@ import Footer from "../components/Footer";
 import Masthead from "../components/Masthead";
 import Reveal from "../components/Reveal";
 import { alumniSchools, timeline } from "../data/site";
+import { responsive } from "../lib/images";
+
+const STORY_SIZES = "(max-width: 860px) 100vw, 560px";
 
 // the long version of the story, written the way team254.com/about tells theirs
 function About() {
@@ -42,7 +45,11 @@ function About() {
               </p>
             </div>
           <figure className="story__photo">
-            <img src="/images/media/build-2022/build-2022-07.jpg" alt="Four founding members around a table of robot parts in a library meeting room" loading="lazy" />
+            <img
+              {...responsive("/images/media/build-2022/build-2022-07.jpg", 1800, STORY_SIZES)}
+              alt="Four founding members around a table of robot parts in a library meeting room"
+              loading="lazy"
+            />
             <figcaption>Build season in a library meeting room, 2022</figcaption>
           </figure>
           </Reveal>
@@ -76,7 +83,11 @@ function About() {
               </Button>
             </div>
           <figure className="story__photo">
-            <img src="/images/media/season-2025/season-2025-04.jpg" alt="The winning alliance on the field in Waco with three blue winner banners laid out in front" loading="lazy" />
+            <img
+              {...responsive("/images/media/season-2025/season-2025-04.jpg", 1800, STORY_SIZES)}
+              alt="The winning alliance on the field in Waco with three blue winner banners laid out in front"
+              loading="lazy"
+            />
             <figcaption>The winning alliance in Waco, 2025</figcaption>
           </figure>
           </Reveal>
@@ -96,7 +107,11 @@ function About() {
               </p>
             </div>
           <figure className="story__photo">
-            <img src="/images/media/outreach-2022/outreach-2022-05.jpg" alt="Team members demonstrating the robot on a stage in front of a seated audience" loading="lazy" />
+            <img
+              {...responsive("/images/media/outreach-2022/outreach-2022-05.jpg", 1800, STORY_SIZES)}
+              alt="Team members demonstrating the robot on a stage in front of a seated audience"
+              loading="lazy"
+            />
             <figcaption>A robot demonstration for the community, 2022</figcaption>
           </figure>
           </Reveal>
@@ -118,7 +133,11 @@ function About() {
               </Button>
             </div>
           <figure className="story__photo">
-            <img src="/images/media/bayou-2022/bayou-2022-02.jpg" alt="The 2022 rookie team holding their awards at the Bayou Regional" loading="lazy" />
+            <img
+              {...responsive("/images/media/bayou-2022/bayou-2022-02.jpg", 1800, STORY_SIZES)}
+              alt="The 2022 rookie team holding their awards at the Bayou Regional"
+              loading="lazy"
+            />
             <figcaption>The founding class at the Bayou Regional, 2022</figcaption>
           </figure>
           </Reveal>
@@ -139,7 +158,11 @@ function About() {
               </Button>
             </div>
           <figure className="story__photo">
-            <img src="/images/years/2026-ntx.jpg" alt="Trinity Force with the NTX Tournament of Robots Champion banner and the robot" loading="lazy" />
+            <img
+              {...responsive("/images/years/2026-ntx.jpg", 1600, STORY_SIZES)}
+              alt="Trinity Force with the NTX Tournament of Robots Champion banner and the robot"
+              loading="lazy"
+            />
             <figcaption>At the NTX Tournament of Robots, 2026</figcaption>
           </figure>
           </Reveal>

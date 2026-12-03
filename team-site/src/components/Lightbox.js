@@ -1,5 +1,6 @@
 import React, { useEffect, useRef } from "react";
 import "./Lightbox.css";
+import { responsive } from "../lib/images";
 
 // full-size photo viewer on a native <dialog>: it traps focus and closes on Esc by itself
 function Lightbox({ photos, index, onChange, onClose, label }) {
@@ -51,7 +52,7 @@ function Lightbox({ photos, index, onChange, onClose, label }) {
           <img
             key={photo.src}
             className="lightbox__photo"
-            src={photo.src}
+            {...responsive(photo.src, photo.width, "100vw")}
             alt={photo.alt || ""}
             width={photo.width}
             height={photo.height}

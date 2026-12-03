@@ -8,6 +8,7 @@ import Masthead from "../components/Masthead";
 import Reveal from "../components/Reveal";
 import { MEDIA_URL, press } from "../data/site";
 import { albums, collage } from "../data/media";
+import { webp } from "../lib/images";
 
 // albums grouped under their year, newest year first
 const years = [...new Set(albums.map((album) => album.year))]
@@ -36,7 +37,7 @@ function Media() {
                 className="pile__button"
                 onClick={() => setOpen(i)}
               >
-                <img src={photo.thumb} alt="" loading={i < 6 ? "eager" : "lazy"} />
+                <img {...webp(photo.thumb)} alt="" loading={i < 6 ? "eager" : "lazy"} />
                 <span className="visually-hidden">Open photo {i + 1}</span>
               </button>
             </li>
@@ -55,7 +56,7 @@ function Media() {
                   <Reveal as="li" key={album.slug} delay={i * 60}>
                     <Link to={`/media/${album.slug}`} className="album-card">
                       <span className="album-card__cover">
-                        <img src={album.photos[0].thumb} alt="" loading="lazy" />
+                        <img {...webp(album.photos[0].thumb)} alt="" loading="lazy" />
                       </span>
                       <span className="album-card__body">
                         <span className="album-card__title">{album.title}</span>

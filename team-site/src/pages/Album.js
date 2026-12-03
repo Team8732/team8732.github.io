@@ -6,6 +6,7 @@ import Footer from "../components/Footer";
 import Lightbox from "../components/Lightbox";
 import Masthead from "../components/Masthead";
 import { albums, albumBySlug } from "../data/media";
+import { webp } from "../lib/images";
 
 function Album() {
   const { slug } = useParams();
@@ -37,7 +38,7 @@ function Album() {
                   onClick={() => setOpen(i)}
                 >
                   <img
-                    src={photo.thumb}
+                    {...webp(photo.thumb)}
                     alt=""
                     width={photo.width}
                     height={photo.height}

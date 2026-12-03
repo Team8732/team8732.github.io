@@ -7,6 +7,7 @@ import { REPLAY_EVENT } from "../components/Intro";
 import Reveal from "../components/Reveal";
 import { heroSlides, keySponsors, orgs } from "../data/site";
 import { seasons } from "../data/seasons";
+import { responsive, webp } from "../lib/images";
 import { useReducedMotion, watchInView } from "../lib/motion";
 
 const SLIDE_MS = 30000;
@@ -56,7 +57,7 @@ function Hero() {
         {heroSlides.map((s, i) => (
           <img
             key={s.src}
-            src={s.src}
+            {...responsive(s.src, s.width, "100vw", [960, 1600])}
             alt={i === index ? s.alt : ""}
             aria-hidden={i !== index}
             className={i === index ? "is-active" : ""}
@@ -167,7 +168,13 @@ function Home() {
               </span>
               <span className="lineup__robot">
                 <span className="lineup__photo">
-                  <img src={current.photo} alt={current.alt} loading="lazy" />
+                  <img
+                    {...responsive(current.photo, 1800, "(max-width: 760px) 100vw, 45vw")}
+                    alt={current.alt}
+                    width="1800"
+                    height="1200"
+                    loading="lazy"
+                  />
                 </span>
                 <span className="lineup__name">{current.name} v2</span>
                 <span className="lineup__note">
@@ -196,7 +203,13 @@ function Home() {
               <Reveal as="li" key={season.year} delay={i * 60}>
                 <Link to={`/robots/${season.year}`} className="notable__card">
                   <span className="notable__photo">
-                    <img src={season.thumb} alt={season.alt} loading="lazy" />
+                    <img
+                      {...webp(season.thumb)}
+                      alt={season.alt}
+                      width="720"
+                      height="900"
+                      loading="lazy"
+                    />
                   </span>
                   <span className="notable__body">
                     <span className="notable__year">{season.year}</span>
@@ -223,7 +236,7 @@ function Home() {
                 href={org.href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="org__logo"
+                className={`org__logo ${org.dark ? "org__logo--dark" : ""}`}
                 aria-label={org.name}
               >
                 <img src={org.logo} alt="" loading="lazy" />

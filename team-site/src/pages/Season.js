@@ -5,6 +5,7 @@ import "./Robots.css";
 import { Button } from "../components/Button";
 import Footer from "../components/Footer";
 import { seasonByYear, seasons } from "../data/seasons";
+import { responsive } from "../lib/images";
 
 const isWin = (result) => /Winner|Champions/.test(result);
 
@@ -116,7 +117,10 @@ function Season() {
             className={`season-photo ${season.photo ? "" : "season-photo--empty"}`}
           >
             {season.photo ? (
-              <img src={season.photo} alt={season.alt} />
+              <img
+                {...responsive(season.photo, 1800, "(max-width: 860px) 100vw, 480px")}
+                alt={season.alt}
+              />
             ) : (
               <span>Photo coming</span>
             )}

@@ -6,6 +6,7 @@ import Footer from "../components/Footer";
 import Masthead from "../components/Masthead";
 import Reveal from "../components/Reveal";
 import { resultLabel, seasons } from "../data/seasons";
+import { webp } from "../lib/images";
 
 // a transition year has no season page, so its card is not a link
 function Card({ season, children }) {
@@ -34,7 +35,13 @@ function Robots() {
                 <Card season={season}>
                   <span className="robot__photo">
                     {season.thumb ? (
-                      <img src={season.thumb} alt={season.alt} loading="lazy" />
+                      <img
+                        {...webp(season.thumb)}
+                        alt={season.alt}
+                        width="720"
+                        height="900"
+                        loading="lazy"
+                      />
                     ) : season.transition ? (
                       <span className="transition on-dark">
                         <img

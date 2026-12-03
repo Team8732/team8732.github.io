@@ -201,6 +201,7 @@ export const timeline = [
 export const heroSlides = [
   {
     src: "/images/photos/team-2400.jpg",
+    width: 2400,
     tag: "2025 District Event Winners",
     to: "/robots/2025",
     focus: "50% 30%",
@@ -208,6 +209,7 @@ export const heroSlides = [
   },
   {
     src: "/images/years/2026-ntx.jpg",
+    width: 1600,
     tag: "2026 NTX Tournament of Robots Champions",
     to: "/robots/2026",
     focus: "50% 35%",
@@ -215,6 +217,7 @@ export const heroSlides = [
   },
   {
     src: "/images/years/2022-bayou.jpg",
+    width: 1600,
     tag: "2022 Rookie All-Star, Bayou Regional",
     to: "/robots/2022",
     focus: "50% 35%",
@@ -233,6 +236,8 @@ export const orgs = [
   {
     name: "FIRST Robotics Competition",
     logo: "/images/first-logo.png",
+    // white lettering, so its tile is black
+    dark: true,
     href: "https://www.firstinspires.org/programs/frc/",
     text: "FIRST is an international organization that uses competitive robotics to get students into science and technology. In FRC, high-school teams get six weeks to design, build and program a 125-pound robot for a game that changes every January, working alongside professional mentors.",
   },
