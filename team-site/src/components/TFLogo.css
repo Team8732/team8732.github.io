@@ -1,0 +1,33 @@
+/* size it by setting a height; the width follows the artwork */
+.tf-logo {
+  display: block;
+  width: auto;
+  flex-shrink: 0;
+  aspect-ratio: 873.46 / 708.68;
+}
+
+.tf-logo--landscape {
+  aspect-ratio: 1100.98 / 373.92;
+}
+
+/* hover glint: one pass across the wedges, then it's gone */
+.tf-logo__glint {
+  opacity: 0;
+  transform: translateX(-420px) skewX(-18deg);
+}
+
+.tf-glint:hover .tf-logo__glint,
+.tf-glint:focus-visible .tf-logo__glint {
+  animation: tf-glint 700ms var(--ease-drive) 1;
+}
+
+@keyframes tf-glint {
+  from {
+    opacity: 0.9;
+    transform: translateX(-420px) skewX(-18deg);
+  }
+  to {
+    opacity: 0.9;
+    transform: translateX(900px) skewX(-18deg);
+  }
+}

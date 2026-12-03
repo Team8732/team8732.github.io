@@ -1,53 +1,412 @@
-@import url("https://fonts.googleapis.com/css2?family=Audiowide&family=Funnel+Display:wght@300..800&family=Indie+Flower&display=swap");
+:root {
+  color-scheme: light;
+
+  --font-audiowide: "Audiowide", sans-serif;
+  --font-funnel: "Funnel Display", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+
+  /* brand */
+  --black: #000;
+  --tf-cyan: #10caf9;
+  --tf-deep: #003fe7;
+  --tf-gradient: linear-gradient(180deg, var(--tf-cyan), var(--tf-deep));
+  --paper: #f4f6fa;
+
+  /* light surfaces: white page, cool grey panels, black ink, deep blue accents */
+  --bg: #fff;
+  --panel: #f2f4f8;
+  --line: #e1e5ec;
+  --line-strong: #c3cad6;
+  --ink: #0b0d12;
+  --mute: #4a5263;
+  --accent: var(--tf-deep);
+  --on-accent: #fff;
+
+  /* motion tokens from the brand kit */
+  --dur-nudge: 160ms;
+  --dur-shift: 240ms;
+  --dur-drive: 420ms;
+  --dur-haul: 700ms;
+  --ease-meet: cubic-bezier(0.33, 1, 0.68, 1);
+  --ease-settle: cubic-bezier(0.37, 0, 0.63, 1);
+  --ease-rise: cubic-bezier(0.25, 1, 0.5, 1);
+  --ease-drive: cubic-bezier(0.65, 0, 0.35, 1);
+  --ease-snap: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+  /* layout */
+  --gutter: clamp(1.25rem, 4vw, 4rem);
+  --nav-height: 60px;
+  --section-space: clamp(2.75rem, 5vw, 4.5rem);
+  /* the logo's cuts all run at 58.5deg */
+  --cut: 48px;
+  --cut-run: 29.4px;
+}
+
+/* black bands: the color logo only ever sits on these */
+.on-dark {
+  color-scheme: dark;
+  --bg: #000;
+  --panel: #0b0c10;
+  --line: #1f2430;
+  --line-strong: #353c4d;
+  --ink: #f4f6fa;
+  --mute: #a9b1bf;
+  --accent: var(--tf-cyan);
+  --on-accent: #000;
+  background: var(--bg);
+  color: var(--ink);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
 
 body {
   margin: 0;
-  padding: 0;
-  overflow-x: hidden;
-  width: 100%;
-  background-color: var(--text-color);
-}
-
-:root {
-  --font-audiowide: "Audiowide", sans-serif;
-  --font-funnel: "Funnel Display", sans-serif;
-  --font-indie: "Indie Flower", cursive;
-
-  --text-color: #1a1c1e;
-  --bg-color: #e1e3e5;
-  --primary-color: #004080;
-  --secondary-color: #96cbee;
-  --grey-accent: #e0e7eb;
-  --accent-color: #5d95cd;
-}
-
-[data-theme="dark"] {
-  --text-color: #e1e3e5;
-  --bg-color: #1a1c1e;
-  --primary-color: #80bfff;
-  --secondary-color: #114669;
-  --accent-color: #114669;
-}
-
-body,
-button {
+  background: var(--bg);
+  color: var(--ink);
   font-family: var(--font-funnel);
+  font-size: 1.0625rem;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
 }
 
 h1,
 h2,
 h3,
-a {
+h4,
+p,
+ul,
+ol,
+figure {
+  margin: 0;
+}
+
+h1,
+h2,
+h3 {
   font-family: var(--font-audiowide);
+  font-weight: 400;
+  line-height: 1.05;
+  text-wrap: balance;
 }
 
-/* for future help */
-.handwritten {
-  font-family: var(--font-indie);
+img,
+svg {
+  display: block;
+  max-width: 100%;
 }
 
-.paragraph {
-  text-indent: 2rem;
-  line-height: 1.6;
-  white-space: pre-wrap;
+a {
+  color: inherit;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+::selection {
+  background: var(--tf-cyan);
+  color: #000;
+}
+
+/* ---- shared type ---- */
+
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--mute);
+}
+
+.eyebrow--accent {
+  color: var(--accent);
+}
+
+.display,
+.title {
+  font-family: var(--font-audiowide);
+  line-height: 1.05;
+}
+
+.display {
+  font-size: clamp(2.5rem, 7.2vw, 6.5rem);
+  text-transform: uppercase;
+  letter-spacing: -0.01em;
+}
+
+.title {
+  font-size: clamp(1.5rem, 2.6vw, 2.25rem);
+  text-transform: uppercase;
+}
+
+.subtitle {
+  font-family: var(--font-audiowide);
+  line-height: 1.15;
+  font-size: clamp(1.05rem, 1.4vw, 1.25rem);
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+
+.lede {
+  font-size: clamp(1.15rem, 1.7vw, 1.4rem);
+  line-height: 1.5;
+  color: var(--ink);
+}
+
+.prose {
+  color: var(--mute);
+  max-width: 62ch;
+}
+
+.prose > * + * {
+  margin-top: 1.1em;
+}
+
+.prose a {
+  color: var(--accent);
+  text-underline-offset: 3px;
+}
+
+.accent {
+  color: var(--accent);
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* ---- shared layout ---- */
+
+.container {
+  width: 100%;
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 0 var(--gutter);
+}
+
+.section {
+  position: relative;
+  padding: var(--section-space) 0;
+}
+
+.section--panel {
+  background: var(--panel);
+}
+
+/* label on the left, content on the right */
+.split {
+  display: grid;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+  gap: clamp(1.5rem, 5vw, 5rem);
+  align-items: start;
+}
+
+.split__label {
+  position: sticky;
+  top: calc(var(--nav-height) + 2rem);
+}
+
+.split__label .title {
+  margin-top: 1rem;
+}
+
+@media (max-width: 860px) {
+  .split {
+    grid-template-columns: 1fr;
+  }
+
+  .split__label {
+    position: static;
+  }
+}
+
+.rule-list {
+  list-style: none;
+  padding: 0;
+}
+
+.rule-list > li {
+  padding: 1.1rem 0;
+  border-top: 1px solid var(--line);
+}
+
+.rule-list > li:last-child {
+  border-bottom: 1px solid var(--line);
+}
+
+.page {
+  animation: page-in var(--dur-haul) var(--ease-rise) both;
+}
+
+@keyframes page-in {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+}
+
+/* ---- motion rules ---- */
+
+/* looping animations pause while the tab is in the background: each one
+   adds its own html[data-tab-hidden] rule next to its keyframes */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0s !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0s !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ---- edges cut at the logo's 58.5deg angle ---- */
+
+/* the section's top edge steps up partway across, like the end of the F's bar */
+.cut-top {
+  --cut-x: 64%;
+  margin-top: calc(var(--cut) * -1);
+  clip-path: polygon(
+    0 var(--cut),
+    var(--cut-x) var(--cut),
+    calc(var(--cut-x) + var(--cut-run)) 0,
+    100% 0,
+    100% 100%,
+    0 100%
+  );
+}
+
+/* same step, mirrored: high on the left, dropping on the right */
+.cut-top--left {
+  --cut-x: 30%;
+  clip-path: polygon(
+    0 0,
+    var(--cut-x) 0,
+    calc(var(--cut-x) + var(--cut-run)) var(--cut),
+    100% var(--cut),
+    100% 100%,
+    0 100%
+  );
+}
+
+/* a photo with one corner taken off */
+.cut-corner {
+  clip-path: polygon(
+    0 0,
+    calc(100% - var(--cut-run) * 1.5) 0,
+    100% calc(var(--cut) * 1.5),
+    100% 100%,
+    0 100%
+  );
+}
+
+/* ---- sponsor logos ---- */
+
+/* sponsor artwork is drawn for light backgrounds, so each logo gets its own */
+.sponsor-tile {
+  display: grid;
+  place-items: center;
+  height: 100%;
+  min-height: 132px;
+  padding: 1.5rem;
+  background: #fff;
+  border: 1px solid var(--line);
+  transition: transform var(--dur-shift) var(--ease-meet);
+}
+
+.sponsor-tile:hover,
+.sponsor-tile:focus-visible {
+  transform: translateY(-6px);
+}
+
+.sponsor-tile img {
+  max-height: 84px;
+  width: auto;
+  object-fit: contain;
+}
+
+/* ---- second-concept pieces shared by every page ---- */
+
+.section-head {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  gap: 1.25rem clamp(1.5rem, 4vw, 4rem);
+  align-items: end;
+  margin-bottom: clamp(2.5rem, 6vw, 4.5rem);
+}
+
+.section-head .eyebrow {
+  grid-column: 1 / -1;
+}
+
+.section-head .prose {
+  justify-self: end;
+}
+
+@media (max-width: 860px) {
+  .section-head {
+    grid-template-columns: 1fr;
+  }
+
+  .section-head .prose {
+    justify-self: start;
+  }
+}
+
+/* a closing line and its buttons, used at the foot of pages */
+.closer {
+  border-top: 1px solid var(--line);
+  text-align: center;
+}
+
+.closer .display {
+  max-width: 16ch;
+  margin: 0 auto;
+  font-size: clamp(2.25rem, 6vw, 5.5rem);
+}
+
+.closer .btn-row {
+  justify-content: center;
+  margin-top: 3rem;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.chips li {
+  padding: 0.5rem 0.9rem;
+  border: 1px solid var(--line-strong);
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
 }

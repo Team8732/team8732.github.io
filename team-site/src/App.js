@@ -1,31 +1,93 @@
-import React from "react";
-import "./App.css";
+import React, { Suspense, lazy, useEffect } from "react";
+import {
+  BrowserRouter as Router,
+  Routes,
+  Route,
+  Navigate,
+  useLocation,
+} from "react-router-dom";
+import Intro from "./components/Intro";
 import Navbar from "./components/Navbar";
-import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
+import { PageLoader } from "./components/TFLoader";
 import Home from "./pages/Home";
-import About from "./pages/About";
-import AboutTeam from "./pages/AboutTeam";
-import AboutMentors from "./pages/AboutMentors";
-import AboutFirst from "./pages/AboutFirst.js";
-import Join from "./pages/Join.js";
-import Contact from "./pages/Contact.js";
-import Sponsors from "./pages/Sponsors.js";
+import { watchTabVisibility } from "./lib/motion";
+
+const About = lazy(() => import("./pages/About"));
+const Team = lazy(() => import("./pages/Team"));
+const Media = lazy(() => import("./pages/Media"));
+const Album = lazy(() => import("./pages/Album"));
+const Resources = lazy(() => import("./pages/Resources"));
+const Robots = lazy(() => import("./pages/Robots"));
+const Season = lazy(() => import("./pages/Season"));
+const Sponsors = lazy(() => import("./pages/Sponsors"));
+const Join = lazy(() => import("./pages/Join"));
+const NotFound = lazy(() => import("./pages/NotFound"));
+
+// addresses from the old site still land somewhere sensible
+const moved = {
+  "/story": "/about",
+  "/program": "/about",
+  "/impact": "/about",
+  "/about/team": "/team",
+  "/about/mentors": "/team",
+  "/about/first": "/about",
+  "/support": "/sponsors",
+  "/contact": "/join",
+  "/materials": "/resources",
+  "/photos": "/media",
+};
+
+// every page starts at the top
+function ScrollToTop() {
+  const { pathname, hash } = useLocation();
+
+  useEffect(() => {
+    if (!hash) {
+      window.scrollTo(0, 0);
+      return;
+    }
+    // the page is lazy-loaded, so its sections may land a moment after the route changes
+    let tries = 0;
+    let timer;
+    const jump = () => {
+      const target = document.getElementById(hash.slice(1));
+      if (target) target.scrollIntoView();
+      else if (tries++ < 20) timer = window.setTimeout(jump, 50);
+    };
+    jump();
+    return () => window.clearTimeout(timer);
+  }, [pathname, hash]);
+
+  return null;
+}
 
 function App() {
+  useEffect(() => watchTabVisibility(), []);
+
   return (
     <>
       <Router>
+        <ScrollToTop />
+        <Intro />
         <Navbar />
-        <Routes>
-          <Route path="/" element={<Home />} />
-          <Route path="/about" element={<About />} />
-          <Route path="/about/team" element={<AboutTeam />} />
-          <Route path="/about/mentors" element={<AboutMentors />} />
-          <Route path="/about/first" element={<AboutFirst />} />
-          <Route path="/join" element={<Join />} />
-          <Route path="/contact" element={<Contact />} />
-          <Route path="/sponsors" element={<Sponsors />} />
-        </Routes>
+        <Suspense fallback={<PageLoader />}>
+          <Routes>
+            <Route path="/" element={<Home />} />
+            <Route path="/about" element={<About />} />
+            <Route path="/team" element={<Team />} />
+            <Route path="/media" element={<Media />} />
+            <Route path="/media/:slug" element={<Album />} />
+            <Route path="/resources" element={<Resources />} />
+            <Route path="/robots" element={<Robots />} />
+            <Route path="/robots/:year" element={<Season />} />
+            <Route path="/sponsors" element={<Sponsors />} />
+            <Route path="/join" element={<Join />} />
+            {Object.entries(moved).map(([from, to]) => (
+              <Route key={from} path={from} element={<Navigate to={to} replace />} />
+            ))}
+            <Route path="*" element={<NotFound />} />
+          </Routes>
+        </Suspense>
       </Router>
     </>
   );

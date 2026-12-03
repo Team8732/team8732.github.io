@@ -1,123 +1,104 @@
 import React from "react";
-import { Hero } from "../components/Hero";
+import "./Pages.css";
+import { Button } from "../components/Button";
 import Footer from "../components/Footer";
-import ContactCard from "../components/ContactCard";
-import "../components/ContactCard.css";
-import "./Join.css";
+import Masthead from "../components/Masthead";
+import Reveal from "../components/Reveal";
+import { FORM_URL, socials } from "../data/site";
 
-const involvementOptions = [
+const roles = [
   {
-    title: "Mentoring Matters",
-    description: (
-      <>
-        <p>
-          Mentoring is one of the most impactful acts in life. A great mentor
-          can open up new avenues of opportunity or provide information that was
-          not apparent to you before. They can help unlock a new level of
-          confidence that enables you to reach your full potential in any area
-          you choose.
-        </p>
-        <p>
-          On Team 8732, our mentors take the title to heart and work with
-          students to expand their capabilities. Our end goal is that students
-          can have career success past Trinity Force, and mentoring is pivotal
-          to reaching this mission.
-        </p>
-        <p>
-          Over 75% of our mentors were in FIRST Robotics as a student, with over
-          50% falling within the 21-35 age range. Although this statistic may be
-          unusual, we believe this is something that separates our team from
-          others. Having mentors who were once a part of FIRST Robotics and are
-          now thriving in their careers is evidence of the program's
-          effectiveness and mentor aptitude to students, parents, and
-          supporters. Likewise, an advantage of having mentors fall in this age
-          range is that it is easier for students to connect themselves to the
-          idea that their career goals are achievable. Being able to see someone
-          not much older than you have success and know that their experiences
-          may not be much different from yours can be a massive motivator in
-          students. We believe that our mentors do wonderful filling this title,
-          and students who pass through the team will have access to mentors as
-          long as they want them.
-        </p>
-      </>
-    ),
+    title: "Students",
+    image: "/images/photos/students.jpg",
+    alt: "Trinity Force students working together",
+    text: "Students are the heart of Trinity Force. From brainstorming designs to writing code and fabricating parts, you take the lead in building the robot and shaping the team's direction. Explore programming, CAD, electronics and manufacturing, or media, marketing, business and outreach. No prior experience is required.",
   },
   {
-    title: "Student Engagement",
-    description: (
-      <p>
-        An inclusive culture is one students will engage in if they are
-        interested and having fun learning. Building this space requires effort,
-        likewise, since the goals of Trinity Force align with the importance of
-        underrepresented or low-resource students in STEM, recruiting efforts
-        must be analyzed to identify success. Gaining, retaining, and
-        influencing as many students as possible while meeting the standards set
-        for our organization is one way we succeed.
-      </p>
-    ),
+    title: "Mentors",
+    image: "/images/photos/mentor.jpg",
+    alt: "Mentor supporting Trinity Force students",
+    text: "Mentors guide students through hard technical and strategic problems while leaving the work in their hands. You teach, ask questions, and help break things down. Along the way you help students build leadership, resilience and professionalism that last well past the season.",
   },
   {
-    title: "Practice Makes Progress!",
-    description: (
-      <p>
-        We believe that if you develop a program that is founded on sound
-        principles and with good intentions then competitive success will
-        follow. Students put in countless hours learning, designing, iterating,
-        developing software, and raising funds with mentor assistance by their
-        side. Absorbing all of these lessons throughout the season and turning
-        them into competitive results is something we all look forward to!
-      </p>
-    ),
-  },
-  {
-    title: "Sustained Impact",
-    description: (
-      <>
-        <p>
-          In the team's short time of existence, we have had many success
-          stories of students who have graduated from the team. Our Alumni have
-          gone on to gain Internships at NASA, Amazon, NSBE, and do research at
-          Cornell with the Boyce Thompson Institute. We love to highlight our
-          alumni and continue to support them past their time on Team 8732. We
-          continue to share their stories and support their success, and they
-          continue to grow as individuals.
-        </p>
-      </>
-    ),
+    title: "Parents",
+    image: "/images/photos/team-1200.jpg",
+    alt: "The Trinity Force team at a competition",
+    text: "Parents are essential partners. Students run the build; you help create the environment that makes it possible, whether that is encouragement, a ride, a hand at events, or help with team organization. No technical background is required.",
   },
 ];
 
 function Join() {
   return (
-    <>
-      <Hero image="/images/about-hero.png">
-        <h1>Why should you join Trinity Force?</h1>
-      </Hero>
+    <main className="page">
+      <Masthead label="Join" title="Find your place on the team.">
+        Student, mentor or parent, there is a role here with your name on it.
+      </Masthead>
 
-      <div className="join-content">
-        <div className="join-card-top">
-          <h2 className="join-card-title">{involvementOptions[0].title}</h2>
-          <div className="join-card-content">
-            {involvementOptions[0].description}
-          </div>
-        </div>
-
-        <div className="join-cards-row">
-          {involvementOptions.slice(1).map((option, index) => (
-            <div key={index} className="join-card">
-              <h2 className="join-card-title">{option.title}</h2>
-              <div className="join-card-content">{option.description}</div>
-            </div>
+      <section className="section">
+        <div className="container roles">
+          {roles.map((role, i) => (
+            <Reveal as="article" key={role.title} className="role" delay={i * 80}>
+              <div className="role__image cut-corner">
+                <img src={role.image} alt={role.alt} loading="lazy" />
+              </div>
+              <p className="eyebrow">
+                0{i + 1} / 0{roles.length}
+              </p>
+              <h2 className="title">{role.title}</h2>
+              <p className="prose">{role.text}</p>
+            </Reveal>
           ))}
         </div>
+      </section>
 
-        <div className="join-contact-section">
-          <ContactCard />
+      <section className="section section--panel">
+        <div className="container callout callout--form">
+          <Reveal>
+            <p className="eyebrow eyebrow--accent">One form for everyone</p>
+            <h2 className="title">Ready to get involved?</h2>
+          </Reveal>
+          <Reveal delay={80}>
+            <p className="prose">
+              Fill out our Google Form and we'll be in touch. It's the same
+              form whether you want to join, mentor, enroll your student or
+              sponsor the team.
+            </p>
+            <div className="btn-row">
+              <Button href={FORM_URL}>Open the Google Form</Button>
+            </div>
+          </Reveal>
         </div>
-      </div>
+      </section>
+
+      <section className="section" id="contact">
+        <div className="container">
+          <div className="section-head">
+            <p className="eyebrow eyebrow--accent">Contact</p>
+            <h2 className="title">Or just say hello</h2>
+          </div>
+          <ul className="link-rows">
+            {socials.map((social, i) => (
+              <Reveal as="li" key={social.label} delay={i * 50}>
+                <a
+                  href={social.href}
+                  target={social.href.startsWith("mailto:") ? undefined : "_blank"}
+                  rel="noopener noreferrer"
+                  className="link-row"
+                >
+                  <span className="subtitle">{social.label}</span>
+                  <span className="link-row__detail">{social.detail}</span>
+                  <span className="link-row__arrow" aria-hidden="true">
+                    ↗
+                  </span>
+                </a>
+              </Reveal>
+            ))}
+          </ul>
+        </div>
+      </section>
 
       <Footer />
-    </>
+    </main>
   );
 }
 

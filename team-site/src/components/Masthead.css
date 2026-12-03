@@ -1,0 +1,35 @@
+.masthead {
+  padding: calc(var(--nav-height) + clamp(1.75rem, 4vw, 3rem)) 0
+    clamp(1.5rem, 3vw, 2.25rem);
+}
+
+.masthead__title {
+  margin-top: 0.6rem;
+  padding: 0.15em 0 0.15em 0.55em;
+  border-left: 6px solid var(--accent);
+  font-size: clamp(1.6rem, 3.2vw, 2.5rem);
+  text-transform: uppercase;
+  animation: masthead-rise var(--dur-haul) var(--ease-rise) both;
+}
+
+/* the hairline under the title, like a ruled page */
+.masthead .container::after {
+  content: "";
+  display: block;
+  margin-top: clamp(1.1rem, 2vw, 1.5rem);
+  border-bottom: 1px solid var(--line-strong);
+}
+
+.masthead__lede {
+  max-width: 60ch;
+  margin-top: 1.25rem;
+  color: var(--mute);
+  animation: masthead-rise var(--dur-haul) var(--ease-rise) 120ms both;
+}
+
+@keyframes masthead-rise {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+}

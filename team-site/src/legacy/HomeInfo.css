@@ -1,0 +1,179 @@
+/* Shared home container/section styling */
+.home-section {
+  padding: 4rem 2rem;
+  background-color: var(--bg-color);
+  color: var(--text-color);
+}
+
+.home-section.home-alt {
+  background-color: rgba(249, 250, 251, 0.818);
+}
+
+.home-container {
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.home-section-title {
+  font-size: 2rem;
+  margin-bottom: 1.25rem;
+  text-align: center;
+}
+
+.home-about p {
+  font-size: 1.1rem;
+  line-height: 1.7;
+  max-width: 900px;
+  margin: 0 auto 1rem auto;
+}
+
+/* Key sponsors strip */
+.home-sponsors {
+  background-color: var(--text-color);
+  color: var(--bg-color);
+  text-align: center;
+}
+
+.home-sponsor-logos {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 2rem;
+  margin-bottom: 1rem;
+}
+
+.home-sponsor-logo {
+  max-height: 100px;
+  width: auto;
+  object-fit: contain;
+}
+
+.home-sponsor-title {
+  font-family: var(--font-audiowide);
+  font-size: 1.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.home-sponsor-caption {
+  font-size: 0.95rem;
+  opacity: 0.85;
+  margin-bottom: 1rem;
+}
+
+.home-sponsors .btn {
+  margin-top: 0;
+}
+
+/* FRC section */
+.home-frc {
+  background-color: var(--bg-color);
+}
+
+.home-frc-grid {
+  display: flex;
+  gap: 2.5rem;
+  align-items: center;
+  flex-wrap: wrap;
+  margin-top: 1.25rem;
+}
+
+.home-frc-text {
+  flex: 1;
+  min-width: 280px;
+}
+
+.home-frc-text p {
+  font-size: 1.1rem;
+  line-height: 1.7;
+  margin-bottom: 1rem;
+}
+
+.home-frc-image {
+  flex: 1;
+  min-width: 260px;
+}
+
+.home-frc-image img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 10px;
+}
+
+/* Role sections (students/mentors/parents) */
+.info-bar {
+  padding: 4rem 2rem;
+  color: var(--text-color);
+  background-color: var(--bg-color);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 3rem;
+  flex-wrap: wrap;
+  text-align: left;
+}
+
+.info-bar.role:nth-of-type(odd) {
+  background-color: var(--bg-color);
+}
+
+.info-bar.role:nth-of-type(even) {
+  background-color: rgba(249, 250, 251, 0.818);
+}
+
+.info-bar.reverse {
+  flex-direction: row-reverse;
+}
+
+.text {
+  flex: 1;
+  min-width: 280px;
+}
+
+.text h2 {
+  margin-bottom: 1rem;
+  font-size: 2rem;
+}
+
+.text p {
+  font-size: 1.05rem;
+  line-height: 1.7;
+  margin-bottom: 0.9rem;
+}
+
+.image {
+  flex: 1;
+  min-width: 260px;
+}
+
+.image img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 10px;
+}
+
+@media (max-width: 900px) {
+  .home-frc-grid {
+    flex-direction: column;
+  }
+}
+
+@media (max-width: 768px) {
+  .home-section {
+    padding: 2.5rem 1.25rem;
+  }
+
+  .home-section-title {
+    font-size: 1.6rem;
+  }
+
+  .info-bar {
+    padding: 2.5rem 1.25rem;
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .text p {
+    margin: 0 auto;
+  }
+}

@@ -1,0 +1,93 @@
+.not-found {
+  position: relative;
+  min-height: 100vh;
+  display: grid;
+  align-items: center;
+  padding: calc(var(--nav-height) + 2rem) 0 4rem;
+}
+
+.not-found__inner {
+  position: relative;
+}
+
+.not-found .title {
+  margin: 1rem 0;
+}
+
+.broken-mark {
+  display: block;
+  width: min(100%, 520px);
+  margin: 0 0 1rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
+.broken-mark svg {
+  width: 100%;
+  overflow: visible;
+}
+
+/* outer group: how far each piece has fallen from its place */
+.broken-mark__piece {
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: transform var(--dur-haul) var(--ease-meet);
+}
+
+.broken-mark__piece--T {
+  transform: translate(-150px, 70px) rotate(-14deg);
+}
+
+.broken-mark__piece--F {
+  transform: translate(140px, -60px) rotate(9deg);
+}
+
+.broken-mark__piece--wedge-left {
+  transform: translate(-120px, -150px) rotate(38deg);
+}
+
+.broken-mark__piece--wedge-right {
+  transform: translate(170px, 150px) rotate(-28deg);
+}
+
+.broken-mark.is-assembled .broken-mark__piece {
+  transform: none;
+}
+
+/* inner path: the slow drift while it's apart */
+.broken-mark__drift {
+  animation: broken-drift 7s ease-in-out infinite alternate;
+}
+
+.broken-mark__piece--F .broken-mark__drift {
+  animation-duration: 9s;
+  animation-direction: alternate-reverse;
+}
+
+.broken-mark__piece--wedge-left .broken-mark__drift {
+  animation-duration: 6s;
+}
+
+.broken-mark__piece--wedge-right .broken-mark__drift {
+  animation-duration: 8s;
+  animation-direction: alternate-reverse;
+}
+
+.broken-mark.is-assembled .broken-mark__drift {
+  animation: none;
+}
+
+html[data-tab-hidden] .broken-mark__drift {
+  animation-play-state: paused;
+}
+
+@keyframes broken-drift {
+  from {
+    transform: translate(-14px, 10px);
+  }
+  to {
+    transform: translate(16px, -12px);
+  }
+}

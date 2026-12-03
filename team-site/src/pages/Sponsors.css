@@ -1,0 +1,205 @@
+.sponsors__cta {
+  margin: 0 0 clamp(2rem, 4vw, 3rem);
+}
+
+/* the strip of six tiers across the top; each jumps to its level */
+.tier-strip {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 0.75rem;
+  margin: 0 0 1.5rem;
+  padding: 0;
+  list-style: none;
+}
+
+.tier-strip a {
+  display: grid;
+  gap: 0.2rem;
+  padding: 0.8rem 0.5rem;
+  border: 1px solid var(--accent);
+  text-align: center;
+  text-decoration: none;
+  color: var(--ink);
+  transition: background var(--dur-shift) var(--ease-settle),
+    color var(--dur-shift) var(--ease-settle);
+}
+
+.tier-strip a:hover,
+.tier-strip a:focus-visible {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+.tier-strip a:hover .eyebrow,
+.tier-strip a:focus-visible .eyebrow {
+  color: inherit;
+}
+
+.tier-strip__name {
+  font-family: var(--font-audiowide);
+  font-size: 0.95rem;
+  text-transform: uppercase;
+}
+
+@media (max-width: 1000px) {
+  .tier-strip {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* ---- one level ---- */
+
+.tier {
+  padding: clamp(1.25rem, 3vw, 2rem);
+  border: 1px solid var(--line-strong);
+  background: var(--bg);
+  scroll-margin-top: calc(var(--nav-height) + 1rem);
+}
+
+.tier + .tier,
+.tier + .tier-duo,
+.tier-duo + .tier {
+  margin-top: 1.5rem;
+}
+
+.tier__title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.75rem;
+  margin-bottom: 1.25rem;
+  font-size: clamp(1.4rem, 2.4vw, 1.9rem);
+  text-transform: uppercase;
+}
+
+.tier__benefits {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1.5rem;
+  margin: 1.25rem 0 0;
+  padding: 1rem 0 0;
+  border-top: 1px solid var(--line);
+  list-style: none;
+  color: var(--mute);
+  font-size: 0.92rem;
+}
+
+.tier__benefits li::before {
+  content: "+ ";
+  color: var(--accent);
+}
+
+/* Diamond: logo on one side, the story on the other, alternating */
+.diamond {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(1.25rem, 3vw, 2.5rem);
+  align-items: center;
+  padding: clamp(1.25rem, 3vw, 2rem);
+  border: 1px solid var(--line);
+}
+
+.diamond + .diamond {
+  margin-top: 1rem;
+}
+
+.diamond--flip .diamond__logo {
+  order: 2;
+}
+
+.diamond__logo {
+  display: grid;
+  place-items: center;
+  min-height: 180px;
+  padding: 1.5rem;
+}
+
+.diamond__logo img {
+  max-height: 160px;
+  max-width: 80%;
+  object-fit: contain;
+}
+
+.diamond .prose {
+  margin-top: 0.5rem;
+  max-width: none;
+}
+
+/* logo rows: the higher the level, the bigger the logo */
+.logo-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.logo-row .sponsor-tile {
+  min-height: 0;
+  padding: 1rem;
+}
+
+.tier--large .sponsor-tile {
+  height: 220px;
+}
+
+.tier--large .sponsor-tile img {
+  max-height: 160px;
+}
+
+.tier--medium .sponsor-tile {
+  height: 160px;
+}
+
+.tier--medium .sponsor-tile img {
+  max-height: 100px;
+}
+
+.tier--small .sponsor-tile {
+  height: 130px;
+}
+
+.tier--small .sponsor-tile img {
+  max-height: 80px;
+}
+
+.tier--large .logo-row {
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+}
+
+/* Bronze and Iron side by side, waiting */
+.tier-duo {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1.5rem;
+}
+
+.tier__open {
+  padding: 1.5rem 0;
+  text-align: center;
+  border: 1px dashed var(--line-strong);
+}
+
+.sponsors__fine {
+  margin-top: 2rem;
+  line-height: 1.7;
+}
+
+@media (max-width: 700px) {
+  .diamond {
+    grid-template-columns: 1fr;
+  }
+
+  .diamond--flip .diamond__logo {
+    order: 0;
+  }
+
+  .tier--large .sponsor-tile {
+    height: 150px;
+  }
+
+  .tier--large .sponsor-tile img {
+    max-height: 100px;
+  }
+}

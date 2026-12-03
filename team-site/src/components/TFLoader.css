@@ -1,0 +1,76 @@
+.tf-loader {
+  width: 160px;
+  /* fast loads never flash a loader */
+  animation: tf-loader-show 200ms 300ms both;
+}
+
+.tf-loader svg {
+  overflow: visible;
+}
+
+.tf-loader__mark {
+  transform-origin: 436.73px 354.34px;
+  animation: tf-loader-breathe 2.4s ease-in-out infinite;
+}
+
+.tf-loader__wedges {
+  animation: tf-loader-pulse 2.4s ease-in-out infinite;
+}
+
+.tf-loader__band {
+  opacity: 0.7;
+  animation: tf-loader-sweep 1.6s cubic-bezier(0.6, 0, 0.4, 1) infinite;
+}
+
+/* stop looping when it's off-screen or the tab is in the background */
+.tf-loader.is-paused *,
+html[data-tab-hidden] .tf-loader * {
+  animation-play-state: paused;
+}
+
+.page-loader {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+}
+
+@keyframes tf-loader-show {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes tf-loader-breathe {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.03);
+  }
+}
+
+@keyframes tf-loader-pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.55;
+  }
+}
+
+@keyframes tf-loader-sweep {
+  0% {
+    transform: translateX(-420px) skewX(-18deg);
+  }
+  100% {
+    transform: translateX(1220px) skewX(-18deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tf-loader__band {
+    display: none;
+  }
+}

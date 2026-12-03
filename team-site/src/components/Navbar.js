@@ -1,89 +1,89 @@
-import React, { useState } from "react";
-import { Link } from "react-router-dom";
+import React, { useEffect, useState } from "react";
+import { Link, NavLink, useLocation } from "react-router-dom";
 import "./Navbar.css";
-import { FaBars, FaChevronDown } from "react-icons/fa";
+
+const links = [
+  { to: "/about", label: "About" },
+  { to: "/team", label: "Team" },
+  { to: "/robots", label: "Robots" },
+  { to: "/media", label: "Media" },
+  { to: "/resources", label: "Resources" },
+  { to: "/sponsors", label: "Sponsors" },
+];
 
 function Navbar() {
+  const { pathname } = useLocation();
   const [isOpen, setIsOpen] = useState(false);
-  const [isSubMenuOpen, setIsSubMenuOpen] = useState(false);
 
-  const toggleMenu = () => {
-    setIsOpen(!isOpen);
-  };
+  useEffect(() => {
+    setIsOpen(false);
+  }, [pathname]);
 
-  const toggleSubMenu = () => setIsSubMenuOpen((prev) => !prev);
-
-  const isTouchDevice = () => {
-    return "ontouchstart" in window || navigator.maxTouchPoints > 0;
-  };
+  useEffect(() => {
+    if (!isOpen) return;
+    const onKey = (event) => {
+      if (event.key === "Escape") setIsOpen(false);
+    };
+    document.documentElement.classList.add("menu-open");
+    window.addEventListener("keydown", onKey);
+    return () => {
+      document.documentElement.classList.remove("menu-open");
+      window.removeEventListener("keydown", onKey);
+    };
+  }, [isOpen]);
 
   return (
-    <>
-      <nav className="navbar">
+    <header className={`navbar on-dark ${isOpen ? "is-open" : ""}`}>
+      <div className="navbar__bar">
         <Link
           to="/"
-          className="navbar-logo"
+          className="navbar__logo"
           onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
         >
           <img
-            src="/images/team-icon.png"
-            alt="Logo"
-            style={{ height: "60px" }}
+            src="/brand/2026/TF-landscape-color.svg"
+            alt="Trinity Force 8732 home"
+            width="1631"
+            height="256"
           />
         </Link>
 
-        <div
-          className={isOpen ? "navbar-container active" : "navbar-container"}
+        <button
+          type="button"
+          className="navbar__toggle"
+          aria-expanded={isOpen}
+          aria-controls="site-menu"
+          onClick={() => setIsOpen((open) => !open)}
         >
-          <div
-            className="menu-item sub"
-            onMouseEnter={() => !isTouchDevice() && setIsSubMenuOpen(true)}
-            onMouseLeave={() => !isTouchDevice() && setIsSubMenuOpen(false)}
-            onClick={toggleSubMenu}
+          <span className="visually-hidden">Menu</span>
+          <span className="navbar__toggle-bar" aria-hidden="true" />
+          <span className="navbar__toggle-bar" aria-hidden="true" />
+        </button>
+
+        <nav id="site-menu" className="navbar__menu" aria-label="Main">
+          {links.map((link, i) => (
+            <NavLink
+              key={link.to}
+              to={link.to}
+              className="navbar__link"
+              style={{ "--i": i }}
+            >
+              <span className="navbar__index" aria-hidden="true">
+                0{i + 1}
+              </span>
+              {link.label}
+            </NavLink>
+          ))}
+          <NavLink
+            to="/join"
+            className="navbar__link navbar__link--join"
+            style={{ "--i": links.length }}
           >
-            <Link to="/about" className="menu-link">
-              About <FaChevronDown />
-            </Link>
-
-            {isSubMenuOpen && (
-              <div className="submenu">
-                <Link to="/about/team" className="submenu-link">
-                  Team
-                </Link>
-                <Link to="/about/mentors" className="submenu-link">
-                  Mentors
-                </Link>
-                <Link to="/about/first" className="submenu-link">
-                  FIRST
-                </Link>
-              </div>
-            )}
-          </div>
-
-          <Link to="/join">Join Us</Link>
-          <Link to="sponsors">Sponsors</Link>
-
-          <a
-            href="https://stemcycles.smugmug.com/Team-8732-Trinity-Force/2022-2025"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Media
-          </a>
-          <a
-            href="https://www.paypal.com/paypalme/stemcycles"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Give
-          </a>
-        </div>
-
-        <div className="menu-icon" onClick={toggleMenu}>
-          <FaBars />
-        </div>
-      </nav>
-    </>
+            Join
+          </NavLink>
+        </nav>
+      </div>
+    </header>
   );
 }
 

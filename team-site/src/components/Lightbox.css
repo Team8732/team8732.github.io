@@ -1,0 +1,97 @@
+.lightbox {
+  width: 100vw;
+  max-width: none;
+  height: 100vh;
+  height: 100dvh;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: rgba(0, 0, 0, 0.94);
+}
+
+.lightbox::backdrop {
+  background: transparent;
+}
+
+.lightbox[open] {
+  display: grid;
+  place-items: center;
+  animation: lightbox-in var(--dur-drive) var(--ease-settle);
+}
+
+.lightbox__photo {
+  max-width: calc(100vw - 2 * var(--gutter) - 7rem);
+  max-height: calc(100dvh - 7rem);
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  animation: lightbox-in var(--dur-drive) var(--ease-settle);
+}
+
+.lightbox__count {
+  position: absolute;
+  left: var(--gutter);
+  top: 1.5rem;
+  color: var(--mute);
+}
+
+.lightbox__button {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  padding: 0;
+  border: 1px solid var(--line-strong);
+  background: var(--bg);
+  color: var(--ink);
+  font-size: 1.25rem;
+  cursor: pointer;
+}
+
+.lightbox__button:hover,
+.lightbox__button:focus-visible {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.lightbox__close {
+  top: 1rem;
+  right: var(--gutter);
+}
+
+.lightbox__prev,
+.lightbox__next {
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.lightbox__prev {
+  left: var(--gutter);
+}
+
+.lightbox__next {
+  right: var(--gutter);
+}
+
+@keyframes lightbox-in {
+  from {
+    opacity: 0;
+  }
+}
+
+/* on phones the arrows sit under the photo instead of beside it */
+@media (max-width: 700px) {
+  .lightbox__photo {
+    max-width: 100vw;
+    max-height: calc(100dvh - 10rem);
+  }
+
+  .lightbox__prev,
+  .lightbox__next {
+    top: auto;
+    bottom: 1.5rem;
+    transform: none;
+  }
+}

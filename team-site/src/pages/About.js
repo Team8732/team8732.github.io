@@ -1,43 +1,170 @@
 import React from "react";
-import { Hero } from "../components/Hero";
+import "./Pages.css";
+import { Button } from "../components/Button";
 import Footer from "../components/Footer";
-import { TextSection } from "../components/TextSection";
+import Masthead from "../components/Masthead";
+import Reveal from "../components/Reveal";
+import { alumniSchools, timeline } from "../data/site";
 
+// the long version of the story, written the way team254.com/about tells theirs
 function About() {
   return (
-    <>
-      <Hero image="/images/about-hero.png">
-        <h1>About</h1>
-      </Hero>
+    <main className="page">
+      <Masthead label="About" title="The team">
+        Planted in Louisiana. Growing in Texas.
+      </Masthead>
 
-      <TextSection>
-        <h1>Who are we?</h1>
-        <p className="paragraph">
-          Team 8732, Trinity Force, was founded to empower young women in STEM,
-          creating a supportive space where underrepresented voices can grow,
-          contribute, and lead. As an all-girls team, we intentionally focus on
-          providing hands-on technical skills and real-world problem solving
-          opportunities that allow young women, many from underrepresented
-          backgrounds, to thrive in STEM fields traditionally lacking diversity.
-        </p>
-        <p className="paragraph">
-          We also value diversity beyond gender, actively engaging with local
-          schools, churches, and community organizations to share our program
-          and recruit students from all backgrounds. We seek to break down
-          barriers to participation by ensuring that financial limitations never
-          prevent students from joining.
-        </p>
-        <p className="paragraph">
-          Within our team, we celebrate the unique strengths that come from each
-          individual's perspective, knowing that these diverse ideas and ways of
-          thinking help us approach problems creatively. By fostering this
-          inclusive, supportive environment, our students learn the values of
-          collaboration and mutual respect- skills that will benefit them well
-          beyond the program.
-        </p>
-      </TextSection>
+      <section className="section media-top">
+        <div className="container story">
+          <Reveal className="story__block" id="history">
+            <div className="story__text">
+              <h2 className="title">Early history</h2>
+              <p>
+                Trinity Force began in 2022 as an all-girls FIRST Robotics
+                Competition team in the New Orleans area, created by
+                STEMCYCLES as its first program. The idea was simple: on many
+                teams, young women get steered toward the same few jobs,
+                outreach or media, without anyone asking what they want.
+                Trinity Force exists so they can decide for themselves,
+                technical or not, and get the coaching to become good at it.
+              </p>
+              <p>
+                The first build season started in January 2022 with 15
+                founding members at the Destrehan library. Mentors had run
+                weekly software and CAD trainings through the fall. Six weeks
+                after the game was revealed, the robot had to work.
+              </p>
+              <p>
+                That rookie robot won Rookie All-Star and Highest Rookie Seed
+                at the Bayou Regional, which sent the team to the FIRST
+                Championship in Houston. There, Trinity Force received the
+                Rookie Inspiration Award.
+              </p>
+            </div>
+          <figure className="story__photo">
+            <img src="/images/media/build-2022/build-2022-07.jpg" alt="Four founding members around a table of robot parts in a library meeting room" loading="lazy" />
+            <figcaption>Build season in a library meeting room, 2022</figcaption>
+          </figure>
+          </Reveal>
+
+          <Reveal className="story__block story__block--flip" id="first">
+            <div className="story__text">
+              <h2 className="title">FRC</h2>
+              <p>
+                FIRST Robotics Competition is the top program of FIRST, an
+                international nonprofit that uses robotics competitions to get
+                students into science and technology. Each January, every team
+                in the world sees the same new game on the same day. Teams
+                then have six weeks to design, build and program a robot that
+                can play it, before taking it to regional or district events
+                in the spring.
+              </p>
+              <p>
+                On Trinity Force, students lead every part of that: design,
+                machining, wiring, Java, scouting, outreach and fundraising.
+                Mentors teach and ask questions; they don't take the controls.
+              </p>
+              <p>
+                In 2024 the team moved to Dallas–Fort Worth and joined the
+                FIRST in Texas district, where it plays two district events
+                each spring. The 2025 season brought the team's first event
+                win, at the Waco district event. In 2026 the team won the NTX
+                Tournament of Robots offseason event.
+              </p>
+              <Button to="/robots" variant="text">
+                Season by season
+              </Button>
+            </div>
+          <figure className="story__photo">
+            <img src="/images/media/season-2025/season-2025-04.jpg" alt="The winning alliance on the field in Waco with three blue winner banners laid out in front" loading="lazy" />
+            <figcaption>The winning alliance in Waco, 2025</figcaption>
+          </figure>
+          </Reveal>
+
+          <Reveal className="story__block" id="outreach">
+            <div className="story__text">
+              <h2 className="title">Outreach</h2>
+              <p>
+                The team takes the robot to Science Nights and school
+                showcases, mostly for girls and students who have never seen
+                an FRC robot up close. Students also run Cultivation Camps,
+                which introduce younger kids to robotics, coding and design.
+              </p>
+              <p>
+                In 2025 STEMCYCLES founded a second team, Annalytix, FRC Team
+                10312, which is coed.
+              </p>
+            </div>
+          <figure className="story__photo">
+            <img src="/images/media/outreach-2022/outreach-2022-05.jpg" alt="Team members demonstrating the robot on a stage in front of a seated audience" loading="lazy" />
+            <figcaption>A robot demonstration for the community, 2022</figcaption>
+          </figure>
+          </Reveal>
+
+          <Reveal className="story__block story__block--flip" id="alumni">
+            <div className="story__text">
+              <h2 className="title">Alumni</h2>
+              <p>
+                Of STEMCYCLES graduates, 90% have majored in STEM and 85% have
+                landed internships. Several have come back as mentors.
+              </p>
+              <ul className="chips" aria-label="Where our alumni have attended">
+                {alumniSchools.map((school) => (
+                  <li key={school}>{school}</li>
+                ))}
+              </ul>
+              <Button to="/team" variant="text">
+                Class of 2026
+              </Button>
+            </div>
+          <figure className="story__photo">
+            <img src="/images/media/bayou-2022/bayou-2022-02.jpg" alt="The 2022 rookie team holding their awards at the Bayou Regional" loading="lazy" />
+            <figcaption>The founding class at the Bayou Regional, 2022</figcaption>
+          </figure>
+          </Reveal>
+
+          <Reveal className="story__block" id="stemcycles">
+            <div className="story__text">
+              <h2 className="title">STEMCYCLES</h2>
+              <p>
+                STEMCYCLES is the 501(c)(3) nonprofit behind Trinity Force,
+                founded in June 2021. Its mission is to bring industry-level
+                STEM teaching to underrepresented and low-resource students,
+                give them the skills and connections to succeed, and then
+                have them do the same for the next group. The plan is in the
+                name.
+              </p>
+              <Button href="https://stemcycles.com/" variant="text">
+                stemcycles.com
+              </Button>
+            </div>
+          <figure className="story__photo">
+            <img src="/images/years/2026-ntx.jpg" alt="Trinity Force with the NTX Tournament of Robots Champion banner and the robot" loading="lazy" />
+            <figcaption>At the NTX Tournament of Robots, 2026</figcaption>
+          </figure>
+          </Reveal>
+        </div>
+      </section>
+
+      <section className="section section--panel">
+        <div className="container duo">
+          <h2 className="title">Timeline</h2>
+          <ol className="history__list">
+            {timeline.map((item, i) => (
+              <Reveal as="li" key={item.year} delay={i * 60}>
+                <p className="history__year">{item.year}</p>
+                <div>
+                  <h3 className="subtitle">{item.title}</h3>
+                  <p className="prose">{item.text}</p>
+                </div>
+              </Reveal>
+            ))}
+          </ol>
+        </div>
+      </section>
+
       <Footer />
-    </>
+    </main>
   );
 }
 

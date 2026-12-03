@@ -1,49 +1,34 @@
-import React from 'react';
-import './Button.css';
-import {Link} from 'react-router-dom';
+import React from "react";
+import { Link } from "react-router-dom";
+import "./Button.css";
 
-const STYLES = ['btn--primary', 'btn--outline']
-const SIZES = ['btn--medium', 'btn--large']
+const STYLES = ["primary", "outline", "text", "small"];
 
-export const Button = ({
-    children, 
-    type, 
-    onClick, 
-    buttonStyle, 
-    buttonSize,
-    link
-}) => {
-        const checkButtonStyle = STYLES.includes(buttonStyle) ? 
-        buttonStyle : STYLES[0];
+// pass `to` for a page on this site, `href` for anywhere else
+export const Button = ({ children, to, href, variant }) => {
+  const style = STYLES.includes(variant) ? variant : STYLES[0];
+  const className = `btn btn--${style}`;
+  const content = (
+    <>
+      <span>{children}</span>
+      <span className="btn__arrow" aria-hidden="true">
+        {href ? "↗" : "→"}
+      </span>
+    </>
+  );
 
-        const checkButtonSize = SIZES.includes(buttonSize) ?
-        buttonSize : SIZES[0];
-
-        const isExternal = link?.startsWith('http');
-
-        const buttonContent = (
-            <button
-            className={`btn ${checkButtonStyle} ${checkButtonSize}`}
-            onClick={onClick}
-            type={type}
-            >
-            {children}
-            </button>
-        );
-
-        return isExternal ? (
-            <a
-            href={link}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="btn-mobile"
-            >
-            {buttonContent}
-            </a>
-        ) : (
-            <Link to={link} className="btn-mobile">
-            {buttonContent}
-            </Link>
-        );
-
-    }
+  return href ? (
+    <a
+      href={href}
+      className={className}
+      target={href.startsWith("mailto:") ? undefined : "_blank"}
+      rel="noopener noreferrer"
+    >
+      {content}
+    </a>
+  ) : (
+    <Link to={to} className={className}>
+      {content}
+    </Link>
+  );
+};
