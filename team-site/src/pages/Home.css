@@ -316,6 +316,7 @@ html.intro-hold .hero__copy > * {
 
 .lineup__photo img {
   width: 100%;
+  height: auto;
   aspect-ratio: 3 / 2;
   object-fit: cover;
 }
@@ -479,10 +480,6 @@ html.intro-hold .hero__copy > * {
   place-items: center;
   aspect-ratio: 1;
   padding: 1rem;
-}
-
-.org__logo--dark {
-  background: #000;
 }
 
 .org__logo img {

@@ -22,12 +22,6 @@ const SW = 17.8; // Sweep 0.5, then Hold 0.5
 const REL = 18.8; // Release 1.8
 const TOTAL = 20.6;
 
-// The beats above are the kit's own timings (20.6s). The site plays them
-// faster so a first-time visitor reaches the page in about 8 seconds:
-// the map and the lines at 2.8x, the emblem and its glide at 2.1x.
-const RATE_STORY = 2.8;
-const RATE_EMBLEM = 2.1;
-
 const SKIP_MS = 320;
 const DIGIT_STEP = -22; // same seam spacing as TFLogo's emblem
 
@@ -303,9 +297,7 @@ function Sequence({ onDone }) {
 
     const loop = (now) => {
       // real time on slow devices, but a background tab (no frames) pauses it
-      if (last !== null) {
-        T += (Math.min(now - last, 250) / 1000) * (T < A ? RATE_STORY : RATE_EMBLEM);
-      }
+      if (last !== null) T += Math.min(now - last, 250) / 1000;
       last = now;
       draw();
       if (T >= TOTAL) {

@@ -2,7 +2,7 @@ export const FORM_URL = "https://forms.gle/N9xeWS7eBrRYzWuo9";
 export const GIVE_URL = "https://www.paypal.com/paypalme/stemcycles";
 export const MEDIA_URL =
   "https://stemcycles.smugmug.com/Team-8732-Trinity-Force/2022-2025";
-export const EMAIL = "joshlew@stemcycles.com";
+export const EMAIL = "info@stemcycles.com";
 
 export const socials = [
   { label: "Email", detail: EMAIL, href: `mailto:${EMAIL}` },
@@ -235,9 +235,8 @@ export const orgs = [
   },
   {
     name: "FIRST Robotics Competition",
-    logo: "/images/first-logo.png",
-    // white lettering, so its tile is black
-    dark: true,
+    // the black-wordmark version; first-logo.png (white wordmark) is for the footer
+    logo: "/images/first-logo-dark.png",
     href: "https://www.firstinspires.org/programs/frc/",
     text: "FIRST is an international organization that uses competitive robotics to get students into science and technology. In FRC, high-school teams get six weeks to design, build and program a 125-pound robot for a game that changes every January, working alongside professional mentors.",
   },

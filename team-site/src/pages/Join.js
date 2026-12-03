@@ -59,9 +59,10 @@ function Join() {
           </Reveal>
           <Reveal delay={80}>
             <p className="prose">
-              Fill out our Google Form and we'll be in touch. It's the same
-              form whether you want to join, mentor, enroll your student or
-              sponsor the team.
+              Fill out our Google Form and we'll be in touch. It takes about
+              two minutes, and someone will get back to you within the day.
+              It's the same form whether you want to join, mentor, enroll
+              your student or sponsor the team.
             </p>
             <div className="btn-row">
               <Button href={FORM_URL}>Open the Google Form</Button>

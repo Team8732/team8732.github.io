@@ -2,8 +2,8 @@
 // 1800px (src) and 720px (thumb). Albums are newest first.
 
 // what each photo shows, for screen readers and the photo viewer. Only photos
-// we can describe with certainty are here; add a line as you caption the rest
-// (docs/media-photo-descriptions.md lists the ones still missing).
+// we can describe with certainty are here; add a line
+// as you caption the rest.
 const alts = {
   "tidal-tumble-2026-03": "Two team members carrying the robot off the field at Tidal Tumble",
   "tidal-tumble-2026-12": "8732's 2026 robot in blue bumpers on the field at Tidal Tumble, its hopper holding Fuel",

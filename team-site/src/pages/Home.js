@@ -290,7 +290,7 @@ function Home() {
                 href={org.href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className={`org__logo ${org.dark ? "org__logo--dark" : ""}`}
+                className="org__logo"
                 aria-label={org.name}
               >
                 <img src={org.logo} alt="" loading="lazy" />

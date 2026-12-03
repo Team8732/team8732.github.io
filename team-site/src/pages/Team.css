@@ -1,7 +1,7 @@
 /* ---- the roster is not set yet: the mark breathes while we wait ---- */
 
 .roster-wait {
-  padding: clamp(2rem, 5vw, 3.5rem) 0;
+  padding: calc(var(--nav-height) + clamp(2rem, 5vw, 3.5rem)) 0 clamp(2rem, 5vw, 3.5rem);
 }
 
 .roster-wait__inner {
@@ -58,10 +58,6 @@ html[data-tab-hidden] .roster-wait__title::after {
 }
 
 /* ---- class of 2026: role, then where she went ---- */
-
-.grads-section {
-  padding-top: calc(var(--nav-height) + clamp(2rem, 5vw, 3.5rem));
-}
 
 .grads-head {
   display: grid;
