@@ -161,6 +161,22 @@ function Season() {
                 ))}
               </ul>
             )}
+            {season.photos && (
+              <ul className="renders renders--photos">
+                {season.photos.map((shot) => (
+                  <li key={shot.src}>
+                    <figure>
+                      <img
+                        {...responsive(shot.src, shot.width, "(max-width: 860px) 100vw, 1100px")}
+                        alt={shot.alt}
+                        loading="lazy"
+                      />
+                      <figcaption>{shot.caption}</figcaption>
+                    </figure>
+                  </li>
+                ))}
+              </ul>
+            )}
           </section>
         )}
 

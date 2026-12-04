@@ -1,0 +1,1300 @@
+<title>Trinity Force Motion Suite</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Audiowide&family=Funnel+Display:wght@300..800&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+:root{
+  color-scheme: dark;
+  --void:#05070D; --panel:#0A0F1E; --panel-2:#0F1629; --line:#1C2744; --line-2:#2A3861;
+  --ink:#E9EEF8; --mute:#94A0BE; --dim:#56638A;
+  --tf-deep:#003FE7; --tf-mid:#0A85F0; --tf-cyan:#10CAF9;
+  --flag:#FFB547; --flag-bg:rgba(255,181,71,.10);
+  --grad:linear-gradient(90deg,var(--tf-deep),var(--tf-cyan));
+  --chrome:linear-gradient(90deg,#ffffff,#a9acb3 45%,#1d1d1b);
+  --f-display:"Audiowide","Eurostile","Arial Black",sans-serif;
+  --f-body:"Funnel Display",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+  --r-sm:4px; --r-md:10px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--void);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.55;padding-inline:clamp(16px,4vw,48px);-webkit-font-smoothing:antialiased}
+h1,h2,h3,h4{font-family:var(--f-display);font-weight:400;letter-spacing:.02em;text-wrap:balance;margin:0}
+p{margin:0}
+a{color:var(--tf-cyan)}
+:focus-visible{outline:2px solid var(--tf-cyan);outline-offset:3px;border-radius:2px}
+.mono{font-family:var(--f-mono);font-size:12px;letter-spacing:.04em}
+.eyebrow{font-family:var(--f-mono);font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+.flag{display:inline-block;font-family:var(--f-mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--flag);background:var(--flag-bg);border:1px solid rgba(255,181,71,.35);padding:1px 6px;border-radius:3px;vertical-align:middle}
+.wrap{max-width:1180px;margin-inline:auto}
+.grad-text{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+
+/* top bar */
+.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;margin-inline:calc(-1 * clamp(16px,4vw,48px));padding:10px clamp(16px,4vw,48px);background:rgba(5,7,13,.86);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);display:flex;align-items:center;gap:18px}
+.bar .mark{display:flex;align-items:center;gap:10px;font-family:var(--f-display);font-size:14px;white-space:nowrap}
+.bar .mark svg{width:22px;height:22px}
+.bar nav{display:flex;gap:14px;overflow-x:auto;scrollbar-width:none;flex:1;min-width:0}
+.bar nav a{font-family:var(--f-mono);font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);text-decoration:none;white-space:nowrap;padding:4px 0}
+.bar nav a:hover{color:var(--ink)}
+.snd{font-family:var(--f-mono);font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;background:transparent;color:var(--ink);border:1px solid var(--line-2);border-radius:999px;padding:6px 12px;cursor:pointer;display:flex;gap:8px;align-items:center;white-space:nowrap}
+.snd[aria-pressed="true"]{border-color:var(--tf-cyan);color:var(--tf-cyan)}
+.snd .bars{display:inline-flex;gap:2px;align-items:flex-end;height:10px}
+.snd .bars i{width:2px;background:currentColor;height:3px;transition:height .2s}
+.snd[aria-pressed="true"] .bars i{animation:eq 900ms ease-in-out infinite}
+.snd[aria-pressed="true"] .bars i:nth-child(2){animation-delay:-300ms}
+.snd[aria-pressed="true"] .bars i:nth-child(3){animation-delay:-600ms}
+@keyframes eq{0%,100%{height:3px}50%{height:10px}}
+
+/* displacement meter */
+.disp{position:fixed;right:10px;top:50%;transform:translateY(-50%);height:40vh;width:14px;z-index:40;pointer-events:none}
+.disp .rail{position:absolute;left:6px;top:0;bottom:0;width:1px;background:var(--line-2)}
+.disp .fill{position:absolute;left:5px;top:0;width:3px;background:linear-gradient(180deg,var(--tf-deep),var(--tf-cyan));height:0}
+.disp .head{position:absolute;left:0;width:0;height:0;border-left:7px solid transparent;border-right:7px solid transparent;border-top:9px solid var(--tf-cyan);top:0}
+.disp .lbl{position:absolute;right:18px;font-family:var(--f-mono);font-size:10px;color:var(--mute);white-space:nowrap;top:0;transform:translateY(-4px)}
+@media (max-width:720px){.disp{display:none}}
+
+/* intro */
+.intro{padding-block:56px 40px;display:grid;grid-template-columns:1.2fr 1fr;gap:40px;align-items:end}
+.intro h1{font-size:clamp(34px,5.4vw,64px);line-height:1.02}
+.intro .lede{font-size:clamp(17px,1.6vw,19px);color:var(--mute);max-width:60ch;margin-top:18px}
+.intro .meta{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;font-family:var(--f-mono);font-size:12px;color:var(--mute);border-left:1px solid var(--line-2);padding-left:18px}
+.intro .meta b{color:var(--ink);font-weight:500}
+@media (max-width:820px){.intro{grid-template-columns:1fr}}
+
+section.block{padding-block:56px;border-top:1px solid var(--line)}
+.sec-head{display:grid;grid-template-columns:220px 1fr;gap:28px;margin-bottom:32px}
+.sec-head h2{font-size:clamp(24px,3vw,34px);line-height:1.1}
+.sec-head p{color:var(--mute);max-width:66ch;margin-top:10px}
+@media (max-width:820px){.sec-head{grid-template-columns:1fr;gap:8px}}
+
+/* principles */
+.principles{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1px;background:var(--line);border:1px solid var(--line)}
+.principles div{background:var(--void);padding:20px}
+.principles h3{font-size:15px;margin-bottom:8px}
+.principles p{color:var(--mute);font-size:14.5px}
+.principles .law{font-family:var(--f-mono);font-size:11px;color:var(--tf-cyan);letter-spacing:.08em;margin-bottom:10px;display:block}
+
+/* architecture */
+.arch{display:grid;grid-template-columns:1.1fr 1fr;gap:28px;align-items:start}
+.arch-svg{width:100%;height:auto;display:block;background:radial-gradient(circle at 50% 50%,rgba(16,202,249,.07),transparent 60%);border:1px solid var(--line);border-radius:var(--r-md)}
+.arch-svg .vec{cursor:pointer}
+.arch-svg .vec line{stroke:var(--line-2);stroke-width:2;transition:stroke .2s}
+.arch-svg .vec path{fill:var(--line-2);transition:fill .2s}
+.arch-svg .vec text{fill:var(--mute);font-family:var(--f-display);font-size:15px;transition:fill .2s}
+.arch-svg .vec .deg{font-family:var(--f-mono);font-size:10.5px;fill:var(--dim)}
+.arch-svg .vec:hover line,.arch-svg .vec.on line,.arch-svg .vec:focus line{stroke:url(#archGrad)}
+.arch-svg .vec:hover path,.arch-svg .vec.on path,.arch-svg .vec:focus path{fill:var(--tf-cyan)}
+.arch-svg .vec:hover text,.arch-svg .vec.on text,.arch-svg .vec:focus text{fill:var(--ink)}
+.arch-svg .vec:focus{outline:none}
+.arch-card{border:1px solid var(--line);border-radius:var(--r-md);padding:22px;background:var(--panel)}
+.arch-card h3{font-size:24px;display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.arch-card h3 .mono{color:var(--tf-cyan);font-size:12px}
+.arch-card dl{display:grid;grid-template-columns:110px 1fr;gap:10px 14px;margin:18px 0 0}
+.arch-card dt{font-family:var(--f-mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--mute);padding-top:3px}
+.arch-card dd{margin:0}
+.flows{margin-top:28px;display:grid;gap:10px}
+.flow{display:grid;grid-template-columns:150px 1fr;gap:14px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}
+.flow .who{font-family:var(--f-mono);font-size:12px;color:var(--mute);text-transform:uppercase;letter-spacing:.08em}
+.flow ol{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.flow li{font-size:14px;padding:3px 10px;border:1px solid var(--line-2);border-radius:999px;white-space:nowrap}
+.flow li:not(:last-child)::after{content:"";display:none}
+.flow .arr{color:var(--tf-cyan);font-family:var(--f-mono);border:0;padding:0}
+.flow li.goal{border-color:var(--tf-cyan);color:var(--tf-cyan)}
+@media (max-width:900px){.arch{grid-template-columns:1fr}.flow{grid-template-columns:1fr;gap:6px}}
+
+/* tokens */
+.swatches{display:grid;grid-template-columns:repeat(auto-fit,minmax(128px,1fr));gap:14px}
+.sw{border:1px solid var(--line);border-radius:var(--r-md);overflow:hidden;background:var(--panel)}
+.sw .chip{height:74px}
+.sw div.t{padding:10px 12px}
+.sw b{display:block;font-weight:600;font-size:14px}
+.sw span{font-family:var(--f-mono);font-size:11.5px;color:var(--mute)}
+.type-spec{margin-top:28px;display:grid;gap:0;border:1px solid var(--line);border-radius:var(--r-md);overflow:hidden}
+.type-row{display:grid;grid-template-columns:170px 1fr;gap:18px;padding:16px 20px;border-top:1px solid var(--line);align-items:baseline}
+.type-row:first-child{border-top:0}
+.type-row .mono{color:var(--mute)}
+@media (max-width:700px){.type-row{grid-template-columns:1fr;gap:4px}}
+
+/* mass demo */
+.mass{display:grid;gap:10px;margin-top:8px}
+.track{display:grid;grid-template-columns:170px 1fr 120px;gap:14px;align-items:center}
+.track .lane{position:relative;height:34px;border-bottom:1px dashed var(--line-2)}
+.track .lane::after{content:"";position:absolute;right:0;top:4px;bottom:0;width:1px;background:var(--tf-cyan);opacity:.6}
+.puck{position:absolute;left:0;bottom:4px;width:28px;height:24px;background:var(--grad);clip-path:polygon(0 0,100% 50%,0 100%)}
+.track .nm b{font-family:var(--f-display);font-weight:400;font-size:15px;display:block}
+.track .nm span,.track .v{font-family:var(--f-mono);font-size:11.5px;color:var(--mute)}
+@media (max-width:700px){.track{grid-template-columns:1fr}.track .v{display:none}}
+.row-btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+
+/* buttons (component F) */
+.btn{--h:44px;position:relative;isolation:isolate;overflow:hidden;height:var(--h);padding:0 22px;border-radius:3px;font-family:var(--f-display);font-size:14px;letter-spacing:.06em;text-transform:uppercase;cursor:pointer;display:inline-flex;align-items:center;gap:10px;border:1px solid transparent;transition:transform 120ms cubic-bezier(.2,.9,.1,1);clip-path:polygon(0 0,calc(100% - 12px) 0,100% 12px,100% 100%,12px 100%,0 calc(100% - 12px))}
+.btn-primary{color:#fff;background:#0b2a8a}
+.btn-primary::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--grad);transform:scaleX(var(--charge,0));transform-origin:left;transition:transform 380ms cubic-bezier(.2,.9,.1,1)}
+.btn-primary::after{content:"";position:absolute;top:0;bottom:0;width:40%;left:-60%;z-index:-1;background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);transform:skewX(-18deg)}
+.btn-primary:hover,.btn-primary:focus-visible{--charge:1}
+.btn-primary:hover::after,.btn-primary:focus-visible::after{animation:glint 700ms 260ms cubic-bezier(.4,0,.2,1) forwards}
+.btn-ghost{color:var(--ink);background:transparent;border-color:var(--line-2)}
+.btn-ghost:hover{border-color:var(--tf-cyan);color:var(--tf-cyan)}
+.btn:active{transform:scale(.965)}
+.btn .ar{display:inline-block;width:0;height:0;border-top:5px solid transparent;border-bottom:5px solid transparent;border-left:8px solid currentColor;transition:transform 240ms cubic-bezier(.2,.9,.1,1)}
+.btn:hover .ar{transform:translateX(4px)}
+.btn-sm{--h:34px;font-size:12px;padding:0 14px}
+@keyframes glint{to{left:130%}}
+
+/* component cards */
+.comp{border:1px solid var(--line);border-radius:var(--r-md);background:var(--panel);margin-top:28px;overflow:hidden}
+.comp-head{display:flex;gap:16px;align-items:baseline;padding:18px 22px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.comp-head .id{font-family:var(--f-display);font-size:13px;color:var(--void);background:var(--grad);width:28px;height:28px;display:grid;place-items:center;border-radius:3px;flex:none;align-self:center}
+.comp-head h3{font-size:20px}
+.comp-head .where{font-family:var(--f-mono);font-size:11.5px;color:var(--mute);margin-left:auto;letter-spacing:.06em}
+.stage{position:relative;background:var(--void);background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:32px 32px;background-position:-1px -1px;min-height:220px;overflow:hidden}
+.stage.plain{background-image:none}
+.stage .ctl{position:absolute;right:12px;bottom:12px;display:flex;gap:8px;z-index:5}
+.spec{display:flex;flex-wrap:wrap;gap:1px;background:var(--line);border-top:1px solid var(--line);margin:0}
+.spec>div{background:var(--panel);padding:14px 18px;flex:1 1 200px;min-width:0}
+.spec dt{font-family:var(--f-mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--mute);margin-bottom:4px}
+.spec dd{margin:0;font-size:14px}
+.spec code,.code{font-family:var(--f-mono);font-size:12px;color:var(--tf-cyan);overflow-wrap:anywhere}
+.comp-note{padding:14px 22px;border-top:1px solid var(--line);color:var(--mute);font-size:14.5px}
+.comp-note b{color:var(--ink);font-weight:600}
+
+/* A hero */
+#heroStage{height:min(520px,70vh);min-height:380px;cursor:default}
+#heroCanvas{position:absolute;inset:0;width:100%;height:100%}
+.hero-copy{position:absolute;left:clamp(18px,4vw,48px);bottom:clamp(22px,5vw,56px);right:18px;z-index:2;pointer-events:none}
+.hero-copy .eyebrow{color:var(--tf-cyan);margin-bottom:14px}
+.kinetic{font-family:var(--f-display);font-size:clamp(30px,6vw,76px);line-height:1.02;letter-spacing:.01em;max-width:13ch}
+.kinetic .w{display:inline-block;white-space:nowrap;margin-right:.28em}
+.kinetic .l{display:inline-block;will-change:transform}
+.hero-copy .sub{margin-top:14px;color:var(--mute);font-size:clamp(15px,1.5vw,18px)}
+.hero-copy .btns{margin-top:22px;display:flex;gap:12px;flex-wrap:wrap;pointer-events:auto}
+.reticle{position:absolute;width:34px;height:34px;margin:-17px 0 0 -17px;border:1px solid rgba(16,202,249,.7);border-radius:50%;pointer-events:none;z-index:4;opacity:0;transition:opacity .2s}
+.reticle::before{content:"";position:absolute;left:50%;top:50%;width:4px;height:4px;margin:-2px;background:var(--tf-cyan);border-radius:50%}
+.reticle i{position:absolute;left:50%;top:50%;width:26px;height:1px;background:var(--tf-cyan);transform-origin:0 50%}
+.reticle i::after{content:"";position:absolute;right:-2px;top:-3px;border-left:6px solid var(--tf-cyan);border-top:3.5px solid transparent;border-bottom:3.5px solid transparent}
+@media (pointer:fine){#heroStage.live{cursor:none}#heroStage.live .reticle.show{opacity:1}}
+#heroStage .btns .btn{cursor:pointer}
+
+/* B logo lock */
+#lockStage{display:grid;place-items:center;min-height:320px}
+.lockup{display:flex;align-items:center;gap:clamp(12px,3vw,28px)}
+.lockup svg.icon{width:clamp(110px,18vw,180px);height:auto;overflow:visible}
+.lockup .word{font-family:var(--f-display);font-size:clamp(28px,5.5vw,60px);line-height:.98}
+.lockup .word .l{display:inline-block}
+.lockup .num{font-family:var(--f-display);font-size:clamp(16px,2.6vw,28px);display:flex;justify-content:flex-end;gap:.06em;margin-top:6px;letter-spacing:.05em}
+.odo{display:inline-block;height:1.1em;overflow:hidden;vertical-align:top}
+.odo span{display:block;line-height:1.1em}
+.piece{transform-box:fill-box;transform-origin:center}
+
+/* C transitions */
+.browser{border:1px solid var(--line-2);border-radius:8px;overflow:hidden;margin:22px;background:var(--void)}
+.bbar{display:flex;align-items:center;gap:10px;padding:8px 12px;border-bottom:1px solid var(--line);font-family:var(--f-mono);font-size:12px;color:var(--mute)}
+.bbar .dots{display:flex;gap:5px}.bbar .dots i{width:8px;height:8px;border-radius:50%;background:var(--line-2)}
+.bview{position:relative;aspect-ratio:16/8;max-width:100%;overflow:hidden}
+.vpage{position:absolute;inset:0;padding:clamp(16px,4vw,40px);display:flex;flex-direction:column;justify-content:flex-end}
+.vpage h4{font-size:clamp(28px,6vw,64px)}
+.vpage .mono{color:var(--tf-cyan);margin-top:8px}
+.vpage .ghost{position:absolute;right:6%;top:50%;width:38%;max-width:260px;aspect-ratio:1;transform:translateY(-50%);opacity:.18}
+.wipe-rot{position:absolute;left:-50%;top:-50%;width:200%;height:200%;pointer-events:none;z-index:3}
+.wipe{position:absolute;inset:0;background:linear-gradient(90deg,#001a66,var(--tf-deep) 40%,var(--tf-cyan));clip-path:polygon(0 0,82% 0,100% 50%,82% 100%,0 100%,18% 50%);transform:translateX(-120%)}
+.navpills{display:flex;flex-wrap:wrap;gap:8px;padding:0 22px 22px}
+.navpills button{font-family:var(--f-mono);font-size:12px;letter-spacing:.06em;background:transparent;border:1px solid var(--line-2);color:var(--ink);padding:7px 12px;border-radius:999px;cursor:pointer}
+.navpills button[aria-current="page"]{background:var(--ink);color:var(--void);border-color:var(--ink)}
+.navpills button:hover{border-color:var(--tf-cyan)}
+
+/* D journey */
+.journey{padding:22px;display:grid;gap:16px}
+.journey svg{width:100%;height:auto;display:block}
+.journey .grat{stroke:var(--line);stroke-width:1}
+.journey .glbl{fill:var(--dim);font-family:var(--f-mono);font-size:11px}
+.journey .state{fill:var(--line-2);font-family:var(--f-display);font-size:44px;opacity:.55}
+.journey .route-bg{fill:none;stroke:var(--line-2);stroke-width:2;stroke-dasharray:4 6}
+.journey .route{fill:none;stroke:url(#routeGrad);stroke-width:3.5;stroke-linecap:round}
+.journey .city circle{fill:var(--void);stroke:var(--tf-cyan);stroke-width:2}
+.journey .city text{fill:var(--ink);font-family:var(--f-display);font-size:16px}
+.journey .city .c2{fill:var(--mute);font-family:var(--f-mono);font-size:11px}
+.chapters{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.chapter{border:1px solid var(--line);border-radius:6px;padding:12px;opacity:.45;transition:opacity .3s,border-color .3s}
+.chapter.on{opacity:1;border-color:var(--tf-cyan)}
+.chapter .mono{color:var(--tf-cyan)}
+.chapter b{display:block;font-family:var(--f-display);font-weight:400;font-size:15px;margin-top:4px}
+.chapter span{font-size:13.5px;color:var(--mute)}
+.scrub{display:flex;gap:14px;align-items:center}
+input[type=range]{accent-color:var(--tf-cyan);flex:1;min-width:0}
+@media (max-width:760px){.chapters{grid-template-columns:1fr 1fr}}
+
+/* E gauges */
+.gauges{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:1px;background:var(--line)}
+.gauge{background:var(--void);padding:22px;display:flex;flex-direction:column;gap:6px}
+.gauge svg{width:100%;max-width:220px;height:auto}
+.gauge .val{font-family:var(--f-display);font-size:40px;line-height:1;font-variant-numeric:tabular-nums}
+.gauge .cap{color:var(--mute);font-size:14px;max-width:26ch}
+.gauge .src{font-family:var(--f-mono);font-size:10.5px;color:var(--dim)}
+
+/* G tilt card */
+.cards{display:flex;gap:22px;justify-content:center;flex-wrap:wrap;padding:36px 22px;perspective:900px}
+.tcard{--rx:0deg;--ry:0deg;--px:50%;--py:50%;--ang:120deg;width:230px;border-radius:12px;padding:1px;background:conic-gradient(from var(--ang),#1d1d1b,#ffffff 12%,#6d7078 25%,#1d1d1b 40%,var(--tf-deep) 60%,var(--tf-cyan) 75%,#1d1d1b);transform:rotateX(var(--rx)) rotateY(var(--ry));transition:transform 400ms cubic-bezier(.2,.9,.1,1);transform-style:preserve-3d}
+.tcard.live{transition:transform 60ms linear}
+.tcard .in{position:relative;border-radius:11px;background:var(--panel-2);overflow:hidden;padding:18px}
+.tcard .in::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at var(--px) var(--py),rgba(255,255,255,.18),transparent 45%);pointer-events:none;mix-blend-mode:screen}
+.tcard .ph{aspect-ratio:1;border-radius:6px;background:linear-gradient(160deg,#0d1a3d,#050912);display:grid;place-items:center;font-family:var(--f-display);font-size:48px;color:var(--line-2);position:relative;overflow:hidden}
+.tcard .ph svg{position:absolute;width:62%;opacity:.16}
+.tcard .nm{font-family:var(--f-display);font-size:17px;margin-top:14px}
+.tcard .rl{font-family:var(--f-mono);font-size:11.5px;color:var(--tf-cyan);letter-spacing:.06em;text-transform:uppercase;margin-top:2px}
+.tcard .vec{display:flex;justify-content:space-between;margin-top:12px;font-family:var(--f-mono);font-size:11px;color:var(--mute);border-top:1px solid var(--line);padding-top:10px}
+
+/* H sponsors */
+.spons{padding:26px 22px;display:grid;gap:12px}
+.sp{display:grid;grid-template-columns:170px 1fr;gap:16px;align-items:center}
+.sp .n{font-family:var(--f-display);font-size:15px}
+.sp .n small{display:block;font-family:var(--f-mono);font-size:10.5px;letter-spacing:.12em;color:var(--mute);text-transform:uppercase}
+.sp .bar{position:relative;height:18px}
+.sp .shaft{position:absolute;left:0;top:7px;height:4px;width:calc(var(--mag) * 1%);background:var(--grad);transform-origin:left;transition:width 500ms cubic-bezier(.2,.9,.1,1)}
+.sp .shaft::after{content:"";position:absolute;right:-10px;top:-5px;border-left:12px solid var(--tf-cyan);border-top:7px solid transparent;border-bottom:7px solid transparent}
+.sp:hover .shaft{width:calc(var(--mag) * 1% + 4%)}
+.sp.open .shaft{background:transparent;border-top:2px dashed var(--line-2);height:0;top:8px}
+.sp.open .shaft::after{border-left-color:var(--line-2);top:-8px}
+.sp.open .n{color:var(--mute)}
+.spons.grow .shaft{animation:growx 900ms cubic-bezier(.2,.9,.1,1) both}
+.spons.grow .sp:nth-child(2) .shaft{animation-delay:80ms}.spons.grow .sp:nth-child(3) .shaft{animation-delay:160ms}.spons.grow .sp:nth-child(4) .shaft{animation-delay:240ms}
+@keyframes growx{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@media (max-width:600px){.sp{grid-template-columns:1fr;gap:4px}}
+
+/* I swerve */
+.swerve{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px;padding:22px;align-items:center}
+.swerve svg.bot{width:100%;max-width:340px;height:auto;margin-inline:auto;display:block}
+.bp{stroke:#3d7bd8;fill:none;stroke-width:1}
+.bp-fill{fill:rgba(16,202,249,.04)}
+.joy{display:flex;gap:22px;align-items:center;flex-wrap:wrap}
+.pad{position:relative;width:150px;height:150px;border-radius:50%;border:1px solid var(--line-2);background:radial-gradient(circle,rgba(16,202,249,.08),transparent 70%);touch-action:none;flex:none;cursor:grab}
+.pad::before,.pad::after{content:"";position:absolute;background:var(--line)}
+.pad::before{left:50%;top:10px;bottom:10px;width:1px}
+.pad::after{top:50%;left:10px;right:10px;height:1px}
+.knob{position:absolute;left:50%;top:50%;width:44px;height:44px;margin:-22px;border-radius:50%;background:var(--grad);box-shadow:0 0 0 4px rgba(16,202,249,.15);z-index:1}
+.telemetry{width:100%;border-collapse:collapse;font-family:var(--f-mono);font-size:12px;font-variant-numeric:tabular-nums;margin-top:14px}
+.telemetry th{font-weight:400;color:var(--mute);text-align:left;padding:5px 8px;border-bottom:1px solid var(--line);letter-spacing:.08em}
+.telemetry td{padding:5px 8px;border-bottom:1px solid var(--line)}
+.specsheet{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;font-size:14px;margin-top:16px}
+.specsheet dt{font-family:var(--f-mono);font-size:11px;color:var(--mute);letter-spacing:.1em;text-transform:uppercase;padding-top:2px}
+.specsheet dd{margin:0}
+.omega{display:flex;gap:10px;align-items:center;font-family:var(--f-mono);font-size:12px;color:var(--mute);margin-top:12px}
+@media (max-width:820px){.swerve{grid-template-columns:1fr}}
+
+/* J picker */
+.picker{display:grid;grid-template-columns:minmax(0,340px) 1fr;gap:28px;padding:22px;align-items:center}
+.picker svg{width:100%;height:auto}
+.picker .opt{cursor:pointer}
+.picker .opt circle{fill:var(--void);stroke:var(--line-2);stroke-width:1.5;transition:all .2s}
+.picker .opt text{fill:var(--mute);font-family:var(--f-mono);font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;transition:fill .2s}
+.picker .opt.on circle{fill:var(--tf-deep);stroke:var(--tf-cyan)}
+.picker .opt.on text{fill:var(--ink)}
+.picker .opt:focus{outline:none}.picker .opt:focus circle{stroke:var(--tf-cyan);stroke-width:3}
+.picker .res{stroke:url(#resGrad);stroke-width:5;stroke-linecap:round}
+.picker .out h4{font-size:24px;margin-top:6px}
+.picker .out p{color:var(--mute);margin-top:8px;max-width:48ch}
+@media (max-width:760px){.picker{grid-template-columns:1fr}}
+
+/* K donate */
+.donate{padding:26px 22px;display:grid;gap:18px}
+.donate .amt{font-family:var(--f-display);font-size:clamp(40px,7vw,72px);line-height:1;font-variant-numeric:tabular-nums}
+.needle{position:relative;height:40px}
+.needle .shaft{position:absolute;left:0;top:18px;height:4px;background:var(--grad);width:10%;transition:width 380ms cubic-bezier(.2,.9,.1,1)}
+.needle .shaft::after{content:"";position:absolute;right:-14px;top:-8px;border-left:16px solid var(--tf-cyan);border-top:10px solid transparent;border-bottom:10px solid transparent}
+.needle .ticks{position:absolute;left:0;right:0;bottom:0;display:flex;justify-content:space-between;font-family:var(--f-mono);font-size:10px;color:var(--dim)}
+.moves{font-size:18px}
+.moves b{color:var(--tf-cyan);font-weight:600}
+
+/* L countdown */
+.clock{display:flex;gap:clamp(8px,2vw,18px);justify-content:center;padding:40px 22px 20px;flex-wrap:wrap}
+.unit{text-align:center}
+.digits{display:flex;gap:4px}
+.dg{position:relative;width:clamp(34px,6vw,56px);height:clamp(50px,9vw,80px);background:linear-gradient(180deg,#0e1730 50%,#0a1126 50%);border:1px solid var(--line-2);border-radius:5px;overflow:hidden;font-family:var(--f-display);font-size:clamp(30px,5.4vw,52px);font-variant-numeric:tabular-nums}
+.dg span{position:absolute;inset:0;display:grid;place-items:center}
+.dg::after{content:"";position:absolute;left:0;right:0;top:50%;height:1px;background:#000;opacity:.7}
+.dg .nx{transform:translateY(-100%)}
+.dg.roll .cur{transition:transform 420ms cubic-bezier(.2,.9,.1,1);transform:translateY(100%)}
+.dg.roll .nx{transition:transform 420ms cubic-bezier(.2,.9,.1,1);transform:translateY(0)}
+.unit .mono{color:var(--mute);margin-top:8px;display:block;text-transform:uppercase;letter-spacing:.14em}
+.clock-cap{text-align:center;padding:0 22px 26px;color:var(--mute)}
+.clock-cap b{color:var(--ink);font-family:var(--f-display);font-weight:400}
+
+/* N ticker */
+.ticker{overflow:hidden;border-block:1px solid var(--line);background:var(--panel);white-space:nowrap;padding:12px 0}
+.ticker .run{display:inline-flex;gap:36px;padding-right:36px;animation:tick 40s linear infinite;font-family:var(--f-mono);font-size:12.5px;letter-spacing:.1em;color:var(--mute)}
+.ticker .run b{color:var(--tf-cyan);font-weight:500}
+.ticker:hover .run{animation-play-state:paused}
+@keyframes tick{to{transform:translateX(-100%)}}
+
+/* sound kit */
+.sounds{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+.sound{border:1px solid var(--line);border-radius:var(--r-md);padding:16px;background:var(--panel);display:flex;flex-direction:column;gap:8px}
+.sound h4{font-size:16px;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.sound p{color:var(--mute);font-size:14px}
+.sound .mono{color:var(--dim)}
+.sound canvas{width:100%;height:36px;display:block}
+
+/* handoff */
+.handoff{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.handoff .f{border:1px solid var(--line);border-radius:var(--r-md);padding:18px;background:var(--panel)}
+.handoff .f b{font-family:var(--f-mono);font-size:13px;color:var(--tf-cyan);font-weight:500}
+.handoff .f p{color:var(--mute);font-size:14.5px;margin-top:6px}
+table.map{width:100%;border-collapse:collapse;font-size:14px;margin-top:22px}
+.tblwrap{overflow-x:auto}
+table.map th{text-align:left;font-family:var(--f-mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--mute);font-weight:400;padding:8px 10px;border-bottom:1px solid var(--line-2)}
+table.map td{padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+table.map td:first-child{font-family:var(--f-display);white-space:nowrap}
+footer{padding-block:40px 60px;border-top:1px solid var(--line);color:var(--mute);font-size:14px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:1ms!important;animation-iteration-count:1!important;transition-duration:1ms!important;scroll-behavior:auto!important}
+}
+</style>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="tfG" x1="313.27" y1="750" x2="1186.73" y2="750" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#003fe7"/><stop offset="1" stop-color="#10caf9"/></linearGradient>
+    <linearGradient id="chrA" x1="392.1" y1="608.18" x2="492.04" y2="608.18" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#1d1d1b"/></linearGradient>
+    <linearGradient id="chrB" x1="831.65" y1="839.18" x2="999.89" y2="839.18" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#1d1d1b"/></linearGradient>
+    <symbol id="tfIcon" viewBox="300 380 900 740">
+      <path fill="url(#tfG)" d="M805.76,501.84c-.34,23.6-.05,46.4-.13,69.85l274.06.65-62.88,102.84h-211.33c-.25,3.4-1.22,336.31-1.22,336.31l-54.13,92.84-55.85-92.46s-1.13-506.92-1.23-508.83l-71.42-.19v395.95c-34.37-55.63-70.52-114.16-106.2-171.93v-224.87h-137.16c-21.61-35.36-43.05-70.45-65-106.36h873.46c-21.59,35.73-42.68,70.63-64.18,106.19h-316.79Z"/>
+      <polygon fill="url(#chrA)" points="392.1 527.33 492.04 527.36 492.04 689.02 392.1 527.33"/>
+      <path fill="url(#chrB)" d="M999.89,702.66c-53.92,87.75-114.04,185.31-167.96,273.04l-.28-179.76,56.28-93.27h111.97Z"/>
+    </symbol>
+  </defs>
+</svg>
+
+<header class="bar">
+  <div class="mark"><svg aria-hidden="true" viewBox="0 0 22 22"><use href="#tfIcon" width="22" height="22"/></svg><span>8732 · Motion Suite</span></div>
+  <nav aria-label="Suite sections">
+    <a href="#concept">Concept</a><a href="#architecture">Architecture</a><a href="#tokens">Tokens</a><a href="#motion">Motion</a><a href="#sound">Sound</a><a href="#components">Components</a><a href="#handoff">Handoff</a>
+  </nav>
+  <button class="snd" id="sndToggle" aria-pressed="false" type="button"><span class="bars" aria-hidden="true"><i></i><i></i><i></i></span><span id="sndLabel">Sound off</span></button>
+</header>
+
+<div class="disp" aria-hidden="true"><div class="rail"></div><div class="fill" id="dispFill"></div><div class="head" id="dispHead"></div><div class="lbl" id="dispLbl">Δx 0%</div></div>
+
+<main class="wrap">
+
+  <section class="intro" id="concept">
+    <div>
+      <div class="eyebrow">team8732.com · Design direction v1 · Sept 2026</div>
+      <h1>Every force has a <span class="grad-text">direction.</span></h1>
+      <p class="lede">The site is built like a free-body diagram. Home is the body, the Trinity Force triangle. Every page is a force acting on it, with its own heading. Navigation travels along that heading, motion is timed by mass, and sound is synthesized in the browser. This suite holds every animation and graphic Claude Code will build, running live, with the spec for each one.</p>
+    </div>
+    <div class="meta">
+      <span>Brand</span><b>Audiowide · #003FE7 → #10CAF9 · chrome</b>
+      <span>Anchor line</span><b>A force is measured by what it moves.</b>
+      <span>Closer</span><b>So we move students.</b>
+      <span>Hero</span><b>Every force has a direction.</b>
+      <span>Stack</span><b>React 19 · react-router 7 · GitHub Pages</b>
+      <span>Components</span><b>14 (A–N)</b>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="sec-head">
+      <div class="eyebrow">Motion laws</div>
+      <div><h2>Five rules every animation follows</h2><p>These are the tests for anything added later. If a proposed effect breaks one, it doesn't ship.</p></div>
+    </div>
+    <div class="principles">
+      <div><span class="law">LAW 01 · CAUSE</span><h3>Nothing moves without a force</h3><p>Every animation answers to an input: a load, a scroll, a pointer, a click. The hero field is the one ambient exception, and it pauses offscreen.</p></div>
+      <div><span class="law">LAW 02 · HEADING</span><h3>Direction is meaning</h3><p>Each page has a fixed heading. Transitions travel along it and reverse on the way back, so the site has a geography people learn without noticing.</p></div>
+      <div><span class="law">LAW 03 · MASS</span><h3>Mass sets timing</h3><p>Four spring tokens, named by mass, replace ad-hoc durations. A hover is a feather. A page change is a robot.</p></div>
+      <div><span class="law">LAW 04 · CHROME</span><h3>Chrome is earned</h3><p>The chrome glint appears only at moments of completion: the logo locking, a form sent, a button fully charged.</p></div>
+      <div><span class="law">LAW 05 · STILLNESS</span><h3>Stillness is a setting</h3><p>With reduced motion on, fields freeze into diagrams, wipes become 150&nbsp;ms fades and counters show final values. Sound is always opt-in.</p></div>
+    </div>
+  </section>
+
+  <section class="block" id="architecture">
+    <div class="sec-head">
+      <div class="eyebrow">Architecture</div>
+      <div><h2>Site map as a force diagram</h2><p>Proof pages (who we are, what we build, what we know) point up and left. Action pages (sponsor, join, give) point right and down, the direction the eye travels to finish reading. Select a vector to see that page's job.</p></div>
+    </div>
+    <div class="arch">
+      <svg class="arch-svg" id="archSvg" viewBox="0 0 600 440" role="group" aria-label="Site map vectors">
+        <defs><linearGradient id="archGrad" x1="0" x2="1"><stop offset="0" stop-color="#003fe7"/><stop offset="1" stop-color="#10caf9"/></linearGradient></defs>
+        <circle cx="300" cy="220" r="175" fill="none" stroke="#1C2744" stroke-dasharray="2 6"/>
+        <circle cx="300" cy="220" r="95" fill="none" stroke="#1C2744" stroke-dasharray="2 6"/>
+        <g id="archVecs"></g>
+        <use href="#tfIcon" x="262" y="186" width="76" height="62"/>
+        <text x="300" y="268" text-anchor="middle" fill="#94A0BE" font-family="IBM Plex Mono, monospace" font-size="10.5" letter-spacing="1.5">HOME · ORIGIN</text>
+      </svg>
+      <div class="arch-card" id="archCard" aria-live="polite"></div>
+    </div>
+    <div class="flows">
+      <div class="flow"><div class="who">Prospective student</div><ol><li>Home</li><li class="arr">→</li><li>Team</li><li class="arr">→</li><li>Robots</li><li class="arr">→</li><li>Join Us · vector picker</li><li class="arr">→</li><li class="goal">Signup form</li></ol></div>
+      <div class="flow"><div class="who">Parent</div><ol><li>Home</li><li class="arr">→</li><li>Team · journey</li><li class="arr">→</li><li>Resources · getting started</li><li class="arr">→</li><li class="goal">Enroll your student</li></ol></div>
+      <div class="flow"><div class="who">Sponsor</div><ol><li>Home</li><li class="arr">→</li><li>Sponsors · magnitude wall</li><li class="arr">→</li><li>Robots · proof</li><li class="arr">→</li><li class="goal">Sponsor packet + contact</li></ol></div>
+      <div class="flow"><div class="who">Mentor</div><ol><li>Home</li><li class="arr">→</li><li>Team · mentors</li><li class="arr">→</li><li class="goal">Join Us · mentor path</li></ol></div>
+      <div class="flow"><div class="who">Donor</div><ol><li>Any page</li><li class="arr">→</li><li>Donate · move the needle</li><li class="arr">→</li><li class="goal">Gift + receipt</li></ol></div>
+      <div class="flow"><div class="who">Other FRC teams</div><ol><li>Search / social</li><li class="arr">→</li><li>Resources · FRC Survival Guide</li><li class="arr">→</li><li class="goal">Download</li></ol></div>
+    </div>
+  </section>
+
+  <section class="block" id="tokens">
+    <div class="sec-head">
+      <div class="eyebrow">Tokens</div>
+      <div><h2>Color and type</h2><p>Taken from the 2026 logo files. The site's current CSS uses unrelated blues (#004080, #96cbee); these replace them. The page ground is near-black with a blue bias, so the gradient reads as light rather than paint.</p></div>
+    </div>
+    <div class="swatches">
+      <div class="sw"><div class="chip" style="background:#003FE7"></div><div class="t"><b>Force Deep</b><span>--tf-deep #003FE7</span></div></div>
+      <div class="sw"><div class="chip" style="background:#10CAF9"></div><div class="t"><b>Force Cyan</b><span>--tf-cyan #10CAF9</span></div></div>
+      <div class="sw"><div class="chip" style="background:var(--grad)"></div><div class="t"><b>Force Gradient</b><span>90° deep → cyan</span></div></div>
+      <div class="sw"><div class="chip" style="background:var(--chrome)"></div><div class="t"><b>Chrome</b><span>#FFF → #1D1D1B</span></div></div>
+      <div class="sw"><div class="chip" style="background:#05070D;box-shadow:inset 0 0 0 1px #1C2744"></div><div class="t"><b>Void</b><span>--void #05070D</span></div></div>
+      <div class="sw"><div class="chip" style="background:#0A0F1E"></div><div class="t"><b>Panel</b><span>--panel #0A0F1E</span></div></div>
+      <div class="sw"><div class="chip" style="background:#1C2744"></div><div class="t"><b>Line</b><span>--line #1C2744</span></div></div>
+      <div class="sw"><div class="chip" style="background:#E9EEF8"></div><div class="t"><b>Ink</b><span>--ink #E9EEF8</span></div></div>
+    </div>
+    <div class="type-spec">
+      <div class="type-row"><span class="mono">Display · Audiowide 400</span><span style="font-family:var(--f-display);font-size:clamp(28px,4vw,48px);line-height:1.05">SO WE MOVE STUDENTS.</span></div>
+      <div class="type-row"><span class="mono">Body · Funnel Display 300–800</span><span style="font-size:18px;max-width:60ch">Kept from the current site. Its wide, squared forms sit next to Audiowide without competing, and it holds up at 15&nbsp;px on phones.</span></div>
+      <div class="type-row"><span class="mono">Data · IBM Plex Mono 400/500</span><span class="mono" style="font-size:14px;color:var(--ink)">HEADING 330° · MASS 2.0 · 12.8 V · MODULE FL 045°</span></div>
+      <div class="type-row"><span class="mono">Retired</span><span style="color:var(--mute)">Indie Flower (declared in index.css, unused in the new direction).</span></div>
+    </div>
+  </section>
+
+  <section class="block" id="motion">
+    <div class="sec-head">
+      <div class="eyebrow">Motion tokens</div>
+      <div><h2>Timing by mass</h2><p>Each token is a real spring (mass, stiffness, damping), compiled to a CSS <code class="code">linear()</code> easing plus a duration, so CSS, the Web Animations API and Motion for React all share one curve. Apply the same force and watch the heavier objects arrive later and overshoot differently.</p></div>
+    </div>
+    <div class="mass" id="massDemo"></div>
+    <div class="row-btns"><button class="btn btn-primary snd-latch" id="massGo" type="button">Apply force <span class="ar"></span></button></div>
+  </section>
+
+  <section class="block" id="sound">
+    <div class="sec-head">
+      <div class="eyebrow">Sound kit · Pit Audio</div>
+      <div><h2>Seven sounds, all synthesized</h2><p>No audio files ship. Each sound is built from oscillators and filtered noise with the Web Audio API, under 1&nbsp;KB of code each. Sound is off until someone turns it on, and the choice is remembered. Turn sound on in the top bar, then play each one.</p></div>
+    </div>
+    <div class="sounds" id="soundKit"></div>
+  </section>
+
+  <section class="block" id="components">
+    <div class="sec-head">
+      <div class="eyebrow">Components A–N</div>
+      <div><h2>Every animation and graphic, live</h2><p>Each component shows where it lives on the site, what triggers it, which mass token and sound it uses, what happens under reduced motion, and the React file Claude Code should create. Placeholder content is marked <span class="flag">confirm</span>.</p></div>
+    </div>
+
+    <!-- A -->
+    <article class="comp" id="c-a">
+      <div class="comp-head"><span class="id">A</span><h3>Force Field Hero</h3><span class="where">HOME · ABOVE THE FOLD</span></div>
+      <div class="stage plain" id="heroStage">
+        <canvas id="heroCanvas" aria-hidden="true"></canvas>
+        <div class="reticle" id="reticle" aria-hidden="true"><i id="reticleDir"></i></div>
+        <div class="hero-copy">
+          <div class="eyebrow">FRC Team 8732 · All-girls · Anna, TX</div>
+          <h4 class="kinetic" id="kinetic">EVERY FORCE HAS A DIRECTION.</h4>
+          <p class="sub">A force is measured by what it moves.</p>
+          <div class="btns"><a class="btn btn-primary snd-latch" href="#c-j">Join Us <span class="ar"></span></a><a class="btn btn-ghost snd-latch" href="#c-k">Donate</a></div>
+        </div>
+      </div>
+      <dl class="spec">
+        <div><dt>Trigger</dt><dd>Ambient; pointer position adds a radial force. Plays after the entry MP4 ends or is skipped.</dd></div>
+        <div><dt>Graphic</dt><dd>Canvas grid of field arrows, 26&nbsp;px pitch, colored deep → cyan by magnitude. Base heading −20° (toward the CTAs).</dd></div>
+        <div><dt>Headline</dt><dd>Letters are pushed by the pointer and spring back (k 180, c 14). Headline stays a real <code>&lt;h1&gt;</code>; letter spans are <code>aria-hidden</code> with a visually hidden copy.</dd></div>
+        <div><dt>Reduced motion</dt><dd>One static frame of the field, no letter physics, no custom cursor.</dd></div>
+        <div><dt>Budget</dt><dd>≤ 2&nbsp;ms per frame; pauses offscreen and on hidden tabs; half density under 600&nbsp;px.</dd></div>
+        <div><dt>Build as</dt><dd><code>components/hero/ForceField.jsx</code>, <code>KineticHeadline.jsx</code>, <code>Reticle.jsx</code></dd></div>
+      </dl>
+    </article>
+
+    <!-- B -->
+    <article class="comp" id="c-b">
+      <div class="comp-head"><span class="id">B</span><h3>Logo Lock</h3><span class="where">INTRO END · LOADER · 404 · FOOTER REPLAY</span></div>
+      <div class="stage" id="lockStage">
+        <div class="lockup" aria-label="Trinity Force 8732">
+          <svg class="icon" viewBox="300 380 900 740" aria-hidden="true">
+            <defs><clipPath id="bodyClip"><path d="M805.76,501.84c-.34,23.6-.05,46.4-.13,69.85l274.06.65-62.88,102.84h-211.33c-.25,3.4-1.22,336.31-1.22,336.31l-54.13,92.84-55.85-92.46s-1.13-506.92-1.23-508.83l-71.42-.19v395.95c-34.37-55.63-70.52-114.16-106.2-171.93v-224.87h-137.16c-21.61-35.36-43.05-70.45-65-106.36h873.46c-21.59,35.73-42.68,70.63-64.18,106.19h-316.79Z"/></clipPath>
+            <linearGradient id="glintG" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".85"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs>
+            <path class="piece" id="pBody" fill="url(#tfG)" d="M805.76,501.84c-.34,23.6-.05,46.4-.13,69.85l274.06.65-62.88,102.84h-211.33c-.25,3.4-1.22,336.31-1.22,336.31l-54.13,92.84-55.85-92.46s-1.13-506.92-1.23-508.83l-71.42-.19v395.95c-34.37-55.63-70.52-114.16-106.2-171.93v-224.87h-137.16c-21.61-35.36-43.05-70.45-65-106.36h873.46c-21.59,35.73-42.68,70.63-64.18,106.19h-316.79Z"/>
+            <polygon class="piece" id="pLeft" fill="url(#chrA)" points="392.1 527.33 492.04 527.36 492.04 689.02 392.1 527.33"/>
+            <path class="piece" id="pRight" fill="url(#chrB)" d="M999.89,702.66c-53.92,87.75-114.04,185.31-167.96,273.04l-.28-179.76,56.28-93.27h111.97Z"/>
+            <g clip-path="url(#bodyClip)"><rect id="glint" x="100" y="380" width="220" height="760" fill="url(#glintG)" transform="skewX(-18)" opacity="0"/></g>
+          </svg>
+          <div>
+            <div class="word" id="lockWord" aria-hidden="true">TRINITY<br>FORCE</div>
+            <div class="num" id="lockNum" aria-hidden="true"></div>
+          </div>
+        </div>
+        <div class="ctl"><button class="btn btn-ghost btn-sm" id="lockReplay" type="button">Replay</button></div>
+      </div>
+      <dl class="spec">
+        <div><dt>Trigger</dt><dd>Final beat of the entry sequence; site loader; footer mark on click.</dd></div>
+        <div><dt>Sequence</dt><dd>Body drops in from its heading (0&nbsp;ms), left chrome from the left (140&nbsp;ms), right chrome from below right (260&nbsp;ms). Wordmark letters stagger 35&nbsp;ms. 8732 rolls in like an odometer. Chrome glint crosses the body on lock.</dd></div>
+        <div><dt>Token · Sound</dt><dd><code>mass.assembly</code> · <b>8732 motif</b> on lock</dd></div>
+        <div><dt>Reduced motion</dt><dd>Static lockup, 150&nbsp;ms fade.</dd></div>
+        <div><dt>Asset</dt><dd>Paths from <code>Logos/Team/2026/SVG/Icon.svg</code>, already split into three addressable pieces. Wordmark is live Audiowide text.</dd></div>
+        <div><dt>Build as</dt><dd><code>components/brand/LogoLock.jsx</code></dd></div>
+      </dl>
+    </article>
+
+    <!-- C -->
+    <article class="comp" id="c-c">
+      <div class="comp-head"><span class="id">C</span><h3>Vector Transition</h3><span class="where">EVERY ROUTE CHANGE</span></div>
+      <div class="stage plain">
+        <div class="browser">
+          <div class="bbar"><span class="dots"><i></i><i></i><i></i></span><span>team8732.com/<span id="vtPath"></span></span></div>
+          <div class="bview" id="vtView">
+            <div class="vpage" id="vtPage"></div>
+            <div class="wipe-rot" id="vtRot"><div class="wipe" id="vtWipe"></div></div>
+          </div>
+        </div>
+        <div class="navpills" id="vtNav" role="group" aria-label="Demo navigation"></div>
+      </div>
+      <dl class="spec">
+        <div><dt>Trigger</dt><dd>react-router navigation. Going to a page travels along its heading; going Home travels the reverse heading.</dd></div>
+        <div><dt>Graphic</dt><dd>A chevron cut from the logo's geometry sweeps across; content swaps at full cover (the midpoint).</dd></div>
+        <div><dt>Token · Sound</dt><dd>900&nbsp;ms, <code>cubic-bezier(.7,0,.3,1)</code> · <b>servo</b> + <b>whoosh</b></dd></div>
+        <div><dt>Reduced motion</dt><dd>150&nbsp;ms crossfade, no sweep.</dd></div>
+        <div><dt>Notes</dt><dd>Move focus to the new page's <code>&lt;h1&gt;</code> after the swap. Skip the wipe for same-page hash links.</dd></div>
+        <div><dt>Build as</dt><dd><code>components/transition/VectorTransition.jsx</code> + <code>routes/headings.js</code></dd></div>
+      </dl>
+    </article>
+
+    <!-- D -->
+    <article class="comp" id="c-d">
+      <div class="comp-head"><span class="id">D</span><h3>Journey Map · A Seed in Saint Rose</h3><span class="where">TEAM · STORY SECTION</span></div>
+      <div class="stage plain">
+        <div class="journey">
+          <svg viewBox="0 0 800 420" id="jmap" role="img" aria-label="Route from Saint Rose, Louisiana to Anna, Texas">
+            <defs><linearGradient id="routeGrad" gradientUnits="userSpaceOnUse" x1="683" y1="353" x2="129" y2="115"><stop offset="0" stop-color="#003fe7"/><stop offset="1" stop-color="#10caf9"/></linearGradient></defs>
+            <g id="grat"></g>
+            <text class="state" x="210" y="300">TX</text>
+            <text class="state" x="600" y="250">LA</text>
+            <path class="route-bg" id="routeBg" d="M683,353 C600,360 520,300 440,260 S250,190 129,115"/>
+            <path class="route" id="route" d="M683,353 C600,360 520,300 440,260 S250,190 129,115"/>
+            <g class="city"><circle cx="683" cy="353" r="7"/><text x="672" y="388" text-anchor="end">Saint Rose, LA</text><text class="c2" x="672" y="404" text-anchor="end">29.95°N 90.32°W · 2022</text></g>
+            <g class="city"><circle cx="129" cy="115" r="7"/><text x="146" y="104">Anna, TX</text><text class="c2" x="146" y="88">33.35°N 96.55°W · now</text></g>
+            <g id="jMarker"><polygon points="-12,-9 12,0 -12,9 -6,0" fill="#10caf9"/></g>
+          </svg>
+          <div class="scrub"><button class="btn btn-ghost btn-sm" id="jPlay" type="button">Play</button><label class="mono" for="jRange" style="color:var(--mute)">Scroll progress</label><input type="range" id="jRange" min="0" max="1000" value="1000"><span class="mono" id="jMiles" style="min-width:9ch;text-align:right"></span></div>
+          <div class="chapters" id="chapters">
+            <div class="chapter"><span class="mono">2022 · HOME 1</span><b>A library</b><span>Founded in Saint Rose as an all-girls FRC team.</span></div>
+            <div class="chapter"><span class="mono">HOME 2</span><b>A garage</b><span>Building wherever there was floor space. <span class="flag">confirm year</span></span></div>
+            <div class="chapter"><span class="mono">2024 · THE MOVE</span><b>To Dallas–Fort Worth</b><span>Relocated to reach more students.</span></div>
+            <div class="chapter"><span class="mono">HOME 3</span><b>A real workshop</b><span>Anna, Texas. <span class="flag">confirm year</span></span></div>
+          </div>
+        </div>
+      </div>
+      <dl class="spec">
+        <div><dt>Trigger</dt><dd>Scroll-linked: the route draws as the section passes through the viewport (<code>animation-timeline: view()</code> with an IntersectionObserver fallback). The slider stands in for scroll here.</dd></div>
+        <div><dt>Graphic</dt><dd>Graticule at real lat/long, projected equirectangular. The marker is the logo chevron and turns to follow the route's tangent.</dd></div>
+        <div><dt>Continuity</dt><dd>Same map and route as the entry MP4, so the story picks up where the intro left off.</dd></div>
+        <div><dt>Reduced motion</dt><dd>Fully drawn route, all chapters lit.</dd></div>
+        <div><dt>Build as</dt><dd><code>components/story/JourneyMap.jsx</code></dd></div>
+      </dl>
+    </article>
+
+    <!-- E -->
+    <article class="comp" id="c-e">
+      <div class="comp-head"><span class="id">E</span><h3>Force Gauges</h3><span class="where">HOME · TEAM · SPONSORS</span></div>
+      <div class="stage plain">
+        <div class="gauges" id="gauges">
+          <div class="gauge" data-kind="dial" data-val="75" data-suffix="%+">
+            <svg viewBox="0 0 220 124" aria-hidden="true"><path d="M20,112 A90,90 0 0 1 200,112" fill="none" stroke="#1C2744" stroke-width="10"/><path class="arc" d="M20,112 A90,90 0 0 1 200,112" fill="none" stroke="url(#archGrad)" stroke-width="10" pathLength="100" stroke-dasharray="100" stroke-dashoffset="25"/><g class="ndl" style="transform-origin:110px 112px;transform:rotate(45deg)"><line x1="110" y1="112" x2="110" y2="36" stroke="#E9EEF8" stroke-width="2"/></g><circle cx="110" cy="112" r="5" fill="#E9EEF8"/></svg>
+            <div class="val">75%+</div><div class="cap">of our mentors competed in FIRST as students</div><div class="src">SOURCE · 2024 PROGRAM PAMPHLET</div>
+          </div>
+          <div class="gauge" data-kind="count" data-val="2022" data-from="0">
+            <div class="val">2022</div><div class="cap">founded in Saint Rose, Louisiana</div><div class="src">EST.</div>
+          </div>
+          <div class="gauge" data-kind="count" data-val="3">
+            <div class="val">3</div><div class="cap">homes: a library, a garage, a workshop</div><div class="src">AND COUNTING</div>
+          </div>
+          <div class="gauge" data-kind="count" data-val="2">
+            <div class="val">2</div><div class="cap">states: Louisiana to Texas</div><div class="src">~435 MI STRAIGHT LINE</div>
+          </div>
+        </div>
+        <div class="ctl"><button class="btn btn-ghost btn-sm" id="gReplay" type="button">Replay</button></div>
+      </div>
+      <dl class="spec">
+        <div><dt>Trigger</dt><dd>Enters viewport (30% visible), once per page view.</dd></div>
+        <div><dt>Motion</dt><dd>Dial needle on <code>mass.assembly</code> (it overshoots and settles like a real gauge); numbers count on <code>mass.robot</code> with tabular figures so widths never jump.</dd></div>
+        <div><dt>Content</dt><dd>Only verified figures ship. Add students served, alumni in STEM, and outreach hours when sourced. <span class="flag">confirm</span></dd></div>
+        <div><dt>Reduced motion</dt><dd>Final values render immediately.</dd></div>
+        <div><dt>Build as</dt><dd><code>components/data/ForceGauge.jsx</code>, <code>Counter.jsx</code></dd></div>
+      </dl>
+    </article>
+
+    <!-- F -->
+    <article class="comp" id="c-f">
+      <div class="comp-head"><span class="id">F</span><h3>Charge Buttons</h3><span class="where">ALL CTAS</span></div>
+      <div class="stage" style="display:flex;gap:16px;align-items:center;justify-content:center;flex-wrap:wrap;padding:40px 22px;min-height:180px">
+        <button class="btn btn-primary snd-latch" type="button">Become a sponsor <span class="ar"></span></button>
+        <button class="btn btn-ghost snd-latch" type="button">Download packet</button>
+        <button class="btn btn-primary btn-sm snd-latch" type="button">Join <span class="ar"></span></button>
+      </div>
+      <dl class="spec">
+        <div><dt>Hover / focus</dt><dd>Gradient charges left to right (380&nbsp;ms, <code>mass.part</code>), then the chrome glint crosses once. The arrow nudges 4&nbsp;px along the button's heading.</dd></div>
+        <div><dt>Press</dt><dd>Scales to 0.965 on <code>mass.feather</code>. <b>latch</b> sound.</dd></div>
+        <div><dt>Shape</dt><dd>Chamfered corners (12&nbsp;px) echo the logo's cut angles. Minimum 44&nbsp;px tall.</dd></div>
+        <div><dt>Build as</dt><dd><code>components/ui/Button.jsx</code> (replaces the current <code>Button.js</code>, same props)</dd></div>
+      </dl>
+    </article>
+
+    <!-- G -->
+    <article class="comp" id="c-g">
+      <div class="comp-head"><span class="id">G</span><h3>Chrome Tilt Cards</h3><span class="where">TEAM · MENTORS · ALUMNI</span></div>
+      <div class="stage">
+        <div class="cards">
+          <div class="tcard" tabindex="0"><div class="in"><div class="ph" aria-hidden="true"><svg viewBox="300 380 900 740"><use href="#tfIcon" x="300" y="380" width="900" height="740"/></svg><span class="mono" style="position:relative;color:var(--mute)">PHOTO</span></div><div class="nm">Student Name</div><div class="rl">Captain · Mechanical</div><div class="vec"><span>HEADING 030°</span><span>SINCE 2024</span></div></div></div>
+          <div class="tcard" tabindex="0"><div class="in"><div class="ph" aria-hidden="true"><svg viewBox="300 380 900 740"><use href="#tfIcon" x="300" y="380" width="900" height="740"/></svg><span class="mono" style="position:relative;color:var(--mute)">PHOTO</span></div><div class="nm">Student Name</div><div class="rl">Programming lead</div><div class="vec"><span>HEADING 090°</span><span>SINCE 2025</span></div></div></div>
+          <div class="tcard" tabindex="0"><div class="in"><div class="ph" aria-hidden="true"><svg viewBox="300 380 900 740"><use href="#tfIcon" x="300" y="380" width="900" height="740"/></svg><span class="mono" style="position:relative;color:var(--mute)">PHOTO</span></div><div class="nm">Mentor Name</div><div class="rl">Lead mentor</div><div class="vec"><span>FIRST ALUM</span><span>SINCE 2022</span></div></div></div>
+        </div>
+      </div>
+      <dl class="spec">
+        <div><dt>Trigger</dt><dd>Pointer over the card: tilt up to ±8°, specular highlight follows the pointer, chrome border rotates with it. Settles back on <code>mass.part</code>.</dd></div>
+        <div><dt>Touch</dt><dd>No tilt. A tap flips the card to show the member's subteam and one line in their own words.</dd></div>
+        <div><dt>Privacy</dt><dd>Students are minors: first name only, photos with signed consent, no grades or schools. <span class="flag">confirm policy</span></dd></div>
+        <div><dt>Reduced motion</dt><dd>No tilt; static chrome border.</dd></div>
+        <div><dt>Build as</dt><dd><code>components/people/MemberCard.jsx</code> (replaces <code>TeamCard.js</code>)</dd></div>
+      </dl>
+    </article>
+
+    <!-- H -->
+    <article class="comp" id="c-h">
+      <div class="comp-head"><span class="id">H</span><h3>Sponsor Magnitude Wall</h3><span class="where">SPONSORS · HOME STRIP</span></div>
+      <div class="stage plain">
+        <div class="spons" id="spons">
+          <div class="sp" style="--mag:92"><div class="n">STEMCYCLES<small>Diamond</small></div><div class="bar"><div class="shaft"></div></div></div>
+          <div class="sp" style="--mag:92"><div class="n">Transocean<small>Diamond</small></div><div class="bar"><div class="shaft"></div></div></div>
+          <div class="sp" style="--mag:74"><div class="n">Limelight Vision<small>Platinum</small></div><div class="bar"><div class="shaft"></div></div></div>
+          <div class="sp open" style="--mag:40"><div class="n">Your company<small>Every tier open</small></div><div class="bar"><div class="shaft"></div></div></div>
+        </div>
+      </div>
+      <dl class="spec">
+        <div><dt>Idea</dt><dd>Each sponsor is a force vector; its length is the tier's magnitude. On the full page the logo sits at the vector's tail and the arrow points at what that tier funded.</dd></div>
+        <div><dt>Trigger</dt><dd>Vectors grow in on entering view (staggered 80&nbsp;ms, <code>mass.assembly</code>). Hover extends the arrow 4%.</dd></div>
+        <div><dt>Data</dt><dd>Tiers taken from the current site's home strip. The full list and logos are in <code>Logos/Sponsors</code>. <span class="flag">confirm tiers</span></dd></div>
+        <div><dt>Build as</dt><dd><code>components/sponsors/MagnitudeWall.jsx</code> + <code>data/sponsors.json</code></dd></div>
+      </dl>
+    </article>
+
+    <!-- I -->
+    <article class="comp" id="c-i">
+      <div class="comp-head"><span class="id">I</span><h3>Robot Spec Sheet · Live Swerve</h3><span class="where">ROBOTS · EACH SEASON</span></div>
+      <div class="stage">
+        <div class="swerve">
+          <svg class="bot" id="bot" viewBox="0 0 320 320" role="img" aria-label="Top-down swerve drivetrain; module angles follow the joystick">
+            <rect x="46" y="46" width="228" height="228" rx="10" fill="rgba(0,63,231,.20)" stroke="#003fe7" stroke-width="10"/>
+            <rect x="70" y="70" width="180" height="180" rx="4" class="bp bp-fill"/>
+            <line x1="70" y1="160" x2="250" y2="160" class="bp" stroke-dasharray="3 5"/><line x1="160" y1="70" x2="160" y2="250" class="bp" stroke-dasharray="3 5"/>
+            <rect x="130" y="130" width="60" height="60" rx="4" class="bp"/>
+            <text x="160" y="164" text-anchor="middle" fill="#3d7bd8" font-family="IBM Plex Mono, monospace" font-size="9">RIO</text>
+            <text x="160" y="40" text-anchor="middle" fill="#94A0BE" font-family="IBM Plex Mono, monospace" font-size="9" letter-spacing="1">FRONT</text>
+            <g id="modules"></g>
+          </svg>
+          <div>
+            <div class="eyebrow">Drive it · field-relative off</div>
+            <div class="joy" style="margin-top:12px">
+              <div class="pad" id="pad" role="application" aria-label="Joystick: drag or use arrow keys" tabindex="0"><div class="knob" id="knob"></div></div>
+              <div style="flex:1;min-width:180px">
+                <table class="telemetry"><thead><tr><th>MODULE</th><th>ANGLE</th><th>SPEED</th></tr></thead><tbody id="telem"></tbody></table>
+                <div class="omega"><label for="omega">ω ROTATE</label><input type="range" id="omega" min="-100" max="100" value="0"></div>
+              </div>
+            </div>
+            <dl class="specsheet">
+              <dt>Robot</dt><dd>[Season] · [Robot name] <span class="flag">confirm</span></dd>
+              <dt>Drive</dt><dd>Swerve, 4 modules <span class="flag">confirm</span></dd>
+              <dt>Motors</dt><dd>[ ] · Phoenix 6 control</dd>
+              <dt>Weight</dt><dd>[ ] lb · Top speed [ ] ft/s</dd>
+            </dl>
+          </div>
+        </div>
+      </div>
+      <dl class="spec">
+        <div><dt>Idea</dt><dd>Visitors drive the drivetrain. Module angles and speeds use real swerve inverse kinematics (v + ω × r, normalized). Modules hold their last angle at zero speed, as the robot does.</dd></div>
+        <div><dt>Page layout</dt><dd>Blueprint line art first; scrolling fills it into the render photo (mask wipe along the robot's forward heading). Spec rows print in like telemetry.</dd></div>
+        <div><dt>Keyboard</dt><dd>Arrow keys move the stick, Q/E rotate, Esc recenters.</dd></div>
+        <div><dt>Reduced motion</dt><dd>Interactive stays (it's user-driven); knob recenters instantly.</dd></div>
+        <div><dt>Build as</dt><dd><code>components/robots/SwerveDemo.jsx</code>, <code>RobotSheet.jsx</code> + <code>data/robots.json</code></dd></div>
+      </dl>
+    </article>
+
+    <!-- J -->
+    <article class="comp" id="c-j">
+      <div class="comp-head"><span class="id">J</span><h3>Find Your Direction · Subteam Picker</h3><span class="where">JOIN US</span></div>
+      <div class="stage plain">
+        <div class="picker">
+          <svg viewBox="0 0 340 340" id="pickSvg" role="group" aria-label="Subteams: select any that interest you">
+            <defs><linearGradient id="resGrad" gradientUnits="userSpaceOnUse" x1="170" y1="170" x2="300" y2="170"><stop offset="0" stop-color="#003fe7"/><stop offset="1" stop-color="#10caf9"/></linearGradient></defs>
+            <circle cx="170" cy="170" r="118" fill="none" stroke="#1C2744" stroke-dasharray="2 6"/>
+            <g id="pickSpokes"></g>
+            <line class="res" id="resLine" x1="170" y1="170" x2="170" y2="170"/>
+            <polygon id="resHead" points="0,-8 14,0 0,8" fill="#10caf9" opacity="0"/>
+            <g id="pickOpts"></g>
+            <circle cx="170" cy="170" r="5" fill="#E9EEF8"/>
+          </svg>
+          <div class="out" aria-live="polite">
+            <div class="eyebrow">Your resultant</div>
+            <h4 id="pickTitle">Pick what sounds fun</h4>
+            <p id="pickBody">Select every subteam that interests you. Each one pulls in its own direction; the arrow is the sum. No experience needed for any of them.</p>
+            <div class="row-btns"><a class="btn btn-primary snd-latch" href="#c-j" id="pickCta">Start signup <span class="ar"></span></a></div>
+          </div>
+        </div>
+      </div>
+      <dl class="spec">
+        <div><dt>Idea</dt><dd>Students pick interests; the vector sum points at the subteam to start with. Balanced picks get a "you'd fit anywhere" answer. The choice pre-fills the signup form.</dd></div>
+        <div><dt>Subteams</dt><dd>From the current home page copy: programming, CAD, electronics, manufacturing, media, business, outreach.</dd></div>
+        <div><dt>Token · Sound</dt><dd>Resultant arrow on <code>mass.part</code> · <b>tick</b> per selection, <b>triad</b> on submit</dd></div>
+        <div><dt>Accessibility</dt><dd>Options are real checkboxes (<code>role="checkbox"</code>, Space toggles). The result is announced.</dd></div>
+        <div><dt>Build as</dt><dd><code>components/join/DirectionPicker.jsx</code></dd></div>
+      </dl>
+    </article>
+
+    <!-- K -->
+    <article class="comp" id="c-k">
+      <div class="comp-head"><span class="id">K</span><h3>Move the Needle · Donate</h3><span class="where">DONATE</span></div>
+      <div class="stage plain">
+        <div class="donate">
+          <div class="amt" id="dAmt">$100</div>
+          <div class="needle"><div class="shaft" id="dShaft"></div><div class="ticks"><span>$25</span><span>$250</span><span>$2,500</span></div></div>
+          <label class="mono" for="dRange" style="color:var(--mute)">GIFT SIZE</label>
+          <input type="range" id="dRange" min="0" max="6" step="1" value="2">
+          <p class="moves" id="dMoves"></p>
+          <p class="mono" style="color:var(--mute)"><span class="flag">example values</span> Replace with real line items from the team budget before launch.</p>
+        </div>
+      </div>
+      <dl class="spec">
+        <div><dt>Idea</dt><dd>The tagline made literal: a force is measured by what it moves. The arrow's length is log-scaled to the gift, and the sentence names what that amount moves.</dd></div>
+        <div><dt>Trigger</dt><dd>Slider or preset chips. Arrow on <code>mass.part</code>; <b>tick</b> per step; chrome glint + <b>triad</b> after a completed gift.</dd></div>
+        <div><dt>Trust</dt><dd>STEMCYCLES 501(c)(3) line and EIN under the button; the payment provider handles checkout. <span class="flag">confirm provider</span></dd></div>
+        <div><dt>Build as</dt><dd><code>components/donate/MoveTheNeedle.jsx</code> + <code>data/impact.json</code></dd></div>
+      </dl>
+    </article>
+
+    <!-- L -->
+    <article class="comp" id="c-l">
+      <div class="comp-head"><span class="id">L</span><h3>Kickoff Clock</h3><span class="where">HOME · JOIN US · IN SEASON</span></div>
+      <div class="stage">
+        <div class="clock" id="clock" aria-hidden="true"></div>
+        <p class="clock-cap"><b>2027 FRC Kickoff</b> · BIOCORE presented by Haas · Jan 9, 2027 <span class="flag">confirm start time</span></p>
+        <p class="sr" id="clockSr" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)"></p>
+      </div>
+      <dl class="spec">
+        <div><dt>Trigger</dt><dd>Live, once per second. Each digit rolls on change (420&nbsp;ms, <code>mass.part</code>).</dd></div>
+        <div><dt>States</dt><dd>Pre-season countdown → "Build season: day N" after kickoff → next event countdown. Driven by <code>data/season.json</code>.</dd></div>
+        <div><dt>Sound</dt><dd><b>buzzer</b> at zero, only if the page is open and sound is on.</dd></div>
+        <div><dt>Build as</dt><dd><code>components/season/KickoffClock.jsx</code></dd></div>
+      </dl>
+    </article>
+
+    <!-- M -->
+    <article class="comp" id="c-m">
+      <div class="comp-head"><span class="id">M</span><h3>Displacement Meter + Reticle</h3><span class="where">GLOBAL · DESKTOP</span></div>
+      <div class="comp-note"><b>Running on this page now.</b> The meter on the right edge is scroll progress drawn as a growing vector, with Δx as a percentage. The reticle cursor is live inside the hero (A): its needle points along the pointer's velocity. Both are desktop-only (<code>pointer: fine</code>, width &gt; 720&nbsp;px); both disappear under reduced motion. Build as <code>components/global/DisplacementMeter.jsx</code> and <code>Reticle.jsx</code>.</div>
+    </article>
+
+    <!-- N -->
+    <article class="comp" id="c-n">
+      <div class="comp-head"><span class="id">N</span><h3>Telemetry Ticker</h3><span class="where">SECTION DIVIDERS · FOOTER</span></div>
+      <div class="ticker" aria-hidden="true"><div class="run" id="tickRun"></div><div class="run" id="tickRun2"></div></div>
+      <dl class="spec">
+        <div><dt>Content</dt><dd>Team facts in driver-station style. Pulls the next event and live season status from <code>data/season.json</code>.</dd></div>
+        <div><dt>Motion</dt><dd>40&nbsp;s linear loop; pauses on hover and focus. Hidden from screen readers (facts appear elsewhere).</dd></div>
+        <div><dt>Reduced motion</dt><dd>Static single line, truncated.</dd></div>
+        <div><dt>Build as</dt><dd><code>components/global/Ticker.jsx</code></dd></div>
+      </dl>
+    </article>
+  </section>
+
+  <section class="block" id="handoff">
+    <div class="sec-head">
+      <div class="eyebrow">Handoff</div>
+      <div><h2>What Claude Code receives</h2><p>Three files sit in <code class="code">Websites/team8732.github.io/design/</code>. Point Claude Code at the handoff file; it links to everything else.</p></div>
+    </div>
+    <div class="handoff">
+      <div class="f"><b>CLAUDE-CODE-HANDOFF.md</b><p>Build order, route map, file tree, tokens as CSS, the spring compiler, the sound engine, and acceptance checks for every component.</p></div>
+      <div class="f"><b>CLAUDE-DESIGN-PROMPT.md</b><p>The designer brief for page layouts. Claude Design lays out each page using these components.</p></div>
+      <div class="f"><b>trinity-force-motion-suite.html</b><p>This page. Reference implementation for every component in plain JS, ready to port to React.</p></div>
+    </div>
+    <div class="tblwrap">
+      <table class="map">
+        <thead><tr><th>Page</th><th>Route</th><th>Heading</th><th>Components</th><th>Replaces</th></tr></thead>
+        <tbody>
+          <tr><td>Home</td><td class="mono">/</td><td class="mono">origin</td><td>Entry MP4 → A, B, E, H strip, L, N</td><td class="mono">Home.js, Hero.js, HomeInfo.js</td></tr>
+          <tr><td>Team</td><td class="mono">/team</td><td class="mono">150°</td><td>D, E, G</td><td class="mono">About*.js, TeamGrid, MentorGrid</td></tr>
+          <tr><td>Robots</td><td class="mono">/robots</td><td class="mono">090°</td><td>I</td><td class="mono">new</td></tr>
+          <tr><td>Resources</td><td class="mono">/resources</td><td class="mono">210°</td><td>F, N</td><td class="mono">AboutFirst.js (folded in)</td></tr>
+          <tr><td>Sponsors</td><td class="mono">/sponsors</td><td class="mono">030°</td><td>H, E, F</td><td class="mono">Sponsors.js, SponsorGrid</td></tr>
+          <tr><td>Join Us</td><td class="mono">/join</td><td class="mono">330°</td><td>J, L, F</td><td class="mono">Join.js, Contact.js</td></tr>
+          <tr><td>Donate</td><td class="mono">/donate</td><td class="mono">270°</td><td>K, F</td><td class="mono">new</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <footer><span>Trinity Force · FRC 8732 · a STEMCYCLES program</span><span class="mono">So we move students.</span></footer>
+</main>
+
+<script>
+(() => {
+'use strict';
+const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const NS = 'http://www.w3.org/2000/svg';
+const svgEl = (tag, attrs = {}) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); return e; };
+
+/* ---------- spring compiler: mass tokens ---------- */
+function spring({ m = 1, k = 300, c = 26 } = {}) {
+  const dt = 1 / 240; let x = 0, v = 0, t = 0; const pts = [0];
+  while (t < 3) {
+    const a = (-k * (x - 1) - c * v) / m; v += a * dt; x += v * dt; t += dt; pts.push(x);
+    if (t > 0.05 && Math.abs(x - 1) < 0.0015 && Math.abs(v) < 0.02) break;
+  }
+  const N = 40, out = [];
+  for (let i = 0; i <= N; i++) out.push(+pts[Math.round(i / N * (pts.length - 1))].toFixed(4));
+  out[N] = 1;
+  const peak = Math.max(...pts);
+  return { easing: `linear(${out.join(', ')})`, duration: Math.round(t * 1000), overshoot: Math.max(0, peak - 1) };
+}
+const LINEAR_OK = CSS.supports('transition-timing-function', 'linear(0, 1)');
+const FALLBACK = 'cubic-bezier(.2,.9,.1,1)';
+const MASS = {
+  feather:  { m: 0.4, k: 420, c: 28, use: 'Hover, press, toggles' },
+  part:     { m: 1,   k: 300, c: 26, use: 'Buttons, arrows, cards, digits' },
+  assembly: { m: 2,   k: 220, c: 22, use: 'Logo lock, gauges, section reveals' },
+  robot:    { m: 4,   k: 160, c: 44, use: 'Counters, large panels, overlays' },
+};
+for (const key in MASS) Object.assign(MASS[key], spring(MASS[key]));
+const ease = (name) => LINEAR_OK ? MASS[name].easing : FALLBACK;
+const dur = (name) => RM ? 1 : MASS[name].duration;
+
+/* ---------- sound engine ---------- */
+const Sound = (() => {
+  let ctx = null, master = null, on = false;
+  try { on = localStorage.getItem('tf-sound') === 'on'; } catch (e) {}
+  on = false; // browsers require a gesture before audio; start off each visit in the suite
+  function init() {
+    if (ctx) return;
+    const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return;
+    ctx = new AC(); master = ctx.createGain(); master.gain.value = 0.55;
+    const comp = ctx.createDynamicsCompressor(); master.connect(comp); comp.connect(ctx.destination);
+  }
+  const env = (g, t, a, peak, d) => { g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(peak, t + a); g.gain.exponentialRampToValueAtTime(0.0001, t + a + d); };
+  function noise(len) { const b = ctx.createBuffer(1, ctx.sampleRate * len, ctx.sampleRate); const d = b.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1; const s = ctx.createBufferSource(); s.buffer = b; return s; }
+  function tone(freq, t, a, d, peak, type = 'sine', dest = master) { const o = ctx.createOscillator(), g = ctx.createGain(); o.type = type; o.frequency.value = freq; env(g, t, a, peak, d); o.connect(g); g.connect(dest); o.start(t); o.stop(t + a + d + 0.05); return o; }
+  const lib = {
+    tick() { const t = ctx.currentTime; tone(2400, t, 0.002, 0.03, 0.06); },
+    latch() { const t = ctx.currentTime; const n = noise(0.05), bp = ctx.createBiquadFilter(), g = ctx.createGain(); bp.type = 'bandpass'; bp.frequency.value = 1800; bp.Q.value = 1.2; env(g, t, 0.002, 0.18, 0.04); n.connect(bp); bp.connect(g); g.connect(master); n.start(t); const o = tone(110, t, 0.003, 0.08, 0.22); o.frequency.exponentialRampToValueAtTime(55, t + 0.08); },
+    servo() { const t = ctx.currentTime; const o = ctx.createOscillator(), lp = ctx.createBiquadFilter(), g = ctx.createGain(), lfo = ctx.createOscillator(), lg = ctx.createGain(); o.type = 'sawtooth'; o.frequency.setValueAtTime(160, t); o.frequency.exponentialRampToValueAtTime(460, t + 0.26); o.frequency.exponentialRampToValueAtTime(300, t + 0.36); lp.type = 'lowpass'; lp.frequency.value = 1100; lfo.frequency.value = 38; lg.gain.value = 14; lfo.connect(lg); lg.connect(o.frequency); env(g, t, 0.02, 0.07, 0.34); o.connect(lp); lp.connect(g); g.connect(master); o.start(t); lfo.start(t); o.stop(t + 0.45); lfo.stop(t + 0.45); },
+    whoosh() { const t = ctx.currentTime; const n = noise(0.6), bp = ctx.createBiquadFilter(), g = ctx.createGain(); bp.type = 'bandpass'; bp.Q.value = 0.9; bp.frequency.setValueAtTime(350, t); bp.frequency.exponentialRampToValueAtTime(3200, t + 0.45); env(g, t, 0.18, 0.2, 0.32); n.connect(bp); bp.connect(g); g.connect(master); n.start(t); },
+    motif() { // scale degrees 8-7-3-2 of C major = the team number
+      const t = ctx.currentTime; const dl = ctx.createDelay(); dl.delayTime.value = 0.19; const fb = ctx.createGain(); fb.gain.value = 0.28; const wet = ctx.createGain(); wet.gain.value = 0.35; dl.connect(fb); fb.connect(dl); dl.connect(wet); wet.connect(master);
+      [[523.25, 0], [493.88, 0.12], [329.63, 0.24], [293.66, 0.36]].forEach(([f, o], i) => { const last = i === 3; [master, dl].forEach(d => { tone(f, t + o, 0.006, last ? 0.9 : 0.22, 0.13, 'triangle', d); tone(f * 2, t + o, 0.004, last ? 0.4 : 0.1, 0.03, 'sine', d); }); });
+    },
+    triad() { const t = ctx.currentTime; [261.63, 329.63, 392].forEach((f, i) => { tone(f, t + i * 0.07, 0.01, 0.6 - i * 0.1, 0.1, 'triangle'); tone(f * 2, t + i * 0.07, 0.01, 0.3, 0.025); }); },
+    buzzer() { const t = ctx.currentTime; const o = ctx.createOscillator(), o2 = ctx.createOscillator(), lp = ctx.createBiquadFilter(), g = ctx.createGain(); o.type = 'square'; o2.type = 'square'; o.frequency.value = 196; o2.frequency.value = 199; lp.type = 'lowpass'; lp.frequency.value = 1400; env(g, t, 0.01, 0.07, 0.7); o.connect(lp); o2.connect(lp); lp.connect(g); g.connect(master); o.start(t); o2.start(t); o.stop(t + 0.8); o2.stop(t + 0.8); },
+  };
+  return {
+    get on() { return on; },
+    set(v) { on = v; if (on) { init(); ctx && ctx.resume(); } try { localStorage.setItem('tf-sound', on ? 'on' : 'off'); } catch (e) {} },
+    play(name) { if (!on || !ctx || !lib[name]) return; try { lib[name](); } catch (e) {} },
+    preview(name) { init(); if (!ctx) return; ctx.resume(); try { lib[name](); } catch (e) {} },
+  };
+})();
+const sndBtn = $('#sndToggle');
+sndBtn.addEventListener('click', () => { Sound.set(!Sound.on); sndBtn.setAttribute('aria-pressed', Sound.on); $('#sndLabel').textContent = Sound.on ? 'Sound on' : 'Sound off'; Sound.play('triad'); });
+document.addEventListener('pointerenter', e => { if (e.target.closest && e.target.matches && e.target.matches('.btn, .navpills button, .bar nav a')) Sound.play('tick'); }, true);
+document.addEventListener('click', e => { if (e.target.closest('.snd-latch')) Sound.play('latch'); });
+
+/* sound kit cards */
+const KIT = [
+  ['tick', 'Tick', 'Hover on nav items and picker options.', '2.4 kHz sine · 32 ms'],
+  ['latch', 'Latch', 'Button press. A connector clicking home.', 'band-passed noise + 110→55 Hz thump'],
+  ['servo', 'Servo', 'Page transition start (C).', 'saw 160→460 Hz · low-pass · 38 Hz wobble'],
+  ['whoosh', 'Whoosh', 'The wipe crossing the screen (C).', 'noise · band-pass sweep 350→3200 Hz'],
+  ['motif', '8732 motif', 'Logo lock (B). Scale degrees 8-7-3-2: the team number as a melody.', 'C5 · B4 · E4 · D4 · triangle + echo'],
+  ['triad', 'Trinity triad', 'Success: form sent, gift complete, sound turned on.', 'C · E · G arpeggio, 70 ms apart'],
+  ['buzzer', 'Buzzer', 'Kickoff clock reaching zero (L).', 'detuned squares 196/199 Hz · 700 ms'],
+];
+const kit = $('#soundKit');
+KIT.forEach(([id, name, use, recipe]) => {
+  const d = document.createElement('div'); d.className = 'sound';
+  d.innerHTML = `<h4>${name}<button class="btn btn-ghost btn-sm" type="button" data-s="${id}">Play</button></h4><p>${use}</p><span class="mono">${recipe}</span>`;
+  kit.appendChild(d);
+});
+kit.addEventListener('click', e => { const b = e.target.closest('[data-s]'); if (b) Sound.preview(b.dataset.s); });
+
+/* ---------- displacement meter ---------- */
+const dFill = $('#dispFill'), dHead = $('#dispHead'), dLbl = $('#dispLbl');
+function disp() { const h = document.documentElement; const p = Math.min(1, Math.max(0, h.scrollTop / (h.scrollHeight - h.clientHeight || 1))); const px = p * dFill.parentElement.clientHeight; dFill.style.height = px + 'px'; dHead.style.top = px + 'px'; dLbl.style.top = px + 'px'; dLbl.textContent = 'Δx ' + Math.round(p * 100) + '%'; }
+addEventListener('scroll', disp, { passive: true }); addEventListener('resize', disp); disp();
+
+/* ---------- architecture ---------- */
+const PAGES = [
+  { id: 'team', name: 'Team', deg: 150, job: 'Show who moves the robot: students, subteams, mentors, alumni, and the Saint Rose → Anna story.', aud: 'Prospective students, parents, award judges', cta: 'Find your direction → Join Us', comp: 'D Journey map · E Gauges · G Member cards', accent: '#10CAF9' },
+  { id: 'robots', name: 'Robots', deg: 90, job: 'Season-by-season robot archive: specs, reveal videos, what each robot taught the team.', aud: 'FIRST community, sponsors checking the work', cta: 'See who made it possible → Sponsors', comp: 'I Live swerve spec sheet', accent: '#4AA8FF' },
+  { id: 'resources', name: 'Resources', deg: 210, job: 'Guides the team has written for other teams and new families: the FRC Survival Guide, Getting Started, meeting schedule.', aud: 'Other FRC teams, new parents', cta: 'Download guides', comp: 'F Buttons · N Ticker', accent: '#7DB6FF' },
+  { id: 'sponsors', name: 'Sponsors', deg: 30, job: 'Thank partners by tier, show what each tier funded, and pitch new sponsors.', aud: 'Companies, foundations, grant officers', cta: 'Download sponsor packet · Contact', comp: 'H Magnitude wall · E Gauges · F Buttons', accent: '#10CAF9' },
+  { id: 'join', name: 'Join Us', deg: 330, job: 'Route students, parents and mentors to the right signup, with the season clock showing what is next.', aud: 'Students, parents, mentors', cta: 'Start signup (pre-filled by the picker)', comp: 'J Direction picker · L Kickoff clock', accent: '#10CAF9' },
+  { id: 'donate', name: 'Donate', deg: 270, job: 'Make a gift concrete: show what each amount moves.', aud: 'Families, alumni, individual donors', cta: 'Give (tax-deductible via STEMCYCLES 501(c)(3))', comp: 'K Move the needle', accent: '#10CAF9' },
+];
+const archG = $('#archVecs'), archCard = $('#archCard');
+const CX = 300, CY = 220, rad = d => d * Math.PI / 180;
+PAGES.forEach((p, i) => {
+  const a = rad(p.deg), x1 = CX + Math.cos(a) * 48, y1 = CY - Math.sin(a) * 48, x2 = CX + Math.cos(a) * 170, y2 = CY - Math.sin(a) * 170;
+  const g = svgEl('g', { class: 'vec', tabindex: 0, role: 'button', 'aria-label': `${p.name}, heading ${p.deg} degrees` });
+  g.appendChild(svgEl('line', { x1, y1, x2, y2 }));
+  const hd = svgEl('path', { d: 'M0,-7 L14,0 L0,7 Z', transform: `translate(${x2},${y2}) rotate(${-p.deg})` }); g.appendChild(hd);
+  const lx = CX + Math.cos(a) * 200, ly = CY - Math.sin(a) * 200 + 5;
+  const anchor = Math.abs(Math.cos(a)) < 0.2 ? 'middle' : (Math.cos(a) > 0 ? 'start' : 'end');
+  const t = svgEl('text', { x: lx, y: ly, 'text-anchor': anchor }); t.textContent = p.name; g.appendChild(t);
+  const t2 = svgEl('text', { x: lx, y: ly + 15, 'text-anchor': anchor, class: 'deg' }); t2.textContent = String(p.deg).padStart(3, '0') + '°'; g.appendChild(t2);
+  const pick = () => { $$('.vec', archG).forEach(v => v.classList.remove('on')); g.classList.add('on'); showArch(p); };
+  g.addEventListener('mouseenter', pick); g.addEventListener('focus', pick); g.addEventListener('click', pick);
+  g.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(); } });
+  archG.appendChild(g);
+  if (i === 4) { g.classList.add('on'); showArch(p); }
+});
+function showArch(p) {
+  archCard.innerHTML = `<div class="eyebrow">Vector</div><h3>${p.name}<span class="mono">HEADING ${String(p.deg).padStart(3, '0')}° · /${p.id}</span></h3>
+  <dl><dt>Job</dt><dd>${p.job}</dd><dt>Audience</dt><dd>${p.aud}</dd><dt>Next step</dt><dd>${p.cta}</dd><dt>Components</dt><dd>${p.comp}</dd></dl>`;
+}
+
+/* ---------- mass demo ---------- */
+const massDemo = $('#massDemo');
+Object.entries(MASS).forEach(([k, s]) => {
+  const r = document.createElement('div'); r.className = 'track';
+  r.innerHTML = `<div class="nm"><b>mass.${k}</b><span>m ${s.m} · k ${s.k} · c ${s.c}</span></div><div class="lane"><div class="puck" data-m="${k}"></div></div><div class="v">${s.duration} ms · ${Math.round(s.overshoot * 100)}% over<br>${s.use}</div>`;
+  massDemo.appendChild(r);
+});
+let massAt = 0;
+$('#massGo').addEventListener('click', () => {
+  massAt = massAt ? 0 : 1;
+  $$('.puck', massDemo).forEach(p => {
+    const lane = p.parentElement.clientWidth - p.clientWidth;
+    const from = massAt ? 0 : lane, to = massAt ? lane : 0;
+    p.animate([{ transform: `translateX(${from}px)` }, { transform: `translateX(${to}px)` }], { duration: dur(p.dataset.m), easing: ease(p.dataset.m), fill: 'forwards' });
+  });
+});
+
+/* ---------- A: force field hero ---------- */
+(function hero() {
+  const stage = $('#heroStage'), cv = $('#heroCanvas'), ctx = cv.getContext('2d');
+  const kin = $('#kinetic'), ret = $('#reticle'), retDir = $('#reticleDir');
+  const text = kin.textContent.trim();
+  kin.setAttribute('aria-label', text);
+  kin.innerHTML = text.split(' ').map(w => `<span class="w" aria-hidden="true">${[...w].map(ch => `<span class="l">${ch}</span>`).join('')}</span>`).join(' ');
+  const letters = $$('.l', kin).map(el => ({ el, cx: 0, cy: 0, x: 0, y: 0, vx: 0, vy: 0 }));
+  let W = 0, H = 0, dpr = 1, pitch = 26, visible = true, t = 0, last = performance.now();
+  const mouse = { x: -1e4, y: -1e4, in: false, vx: 0, vy: 0 };
+  const BASE = rad(-20);
+  function measure() {
+    const r = stage.getBoundingClientRect(); W = r.width; H = r.height; dpr = Math.min(2, devicePixelRatio || 1);
+    cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    pitch = W < 600 ? 34 : 26;
+    letters.forEach(L => { L.el.style.transform = ''; const b = L.el.getBoundingClientRect(); L.cx = b.left - r.left + b.width / 2; L.cy = b.top - r.top + b.height / 2; });
+  }
+  const c0 = [0, 63, 231], c1 = [16, 202, 249];
+  function field(x, y) {
+    const a = BASE + 0.55 * Math.sin(x * 0.006 + t * 0.35) + 0.45 * Math.cos(y * 0.009 - t * 0.27) + 0.25 * Math.sin((x + y) * 0.004 + t * 0.2);
+    let vx = Math.cos(a) * 0.55, vy = Math.sin(a) * 0.55;
+    if (mouse.in) { const dx = x - mouse.x, dy = y - mouse.y, d2 = dx * dx + dy * dy, d = Math.sqrt(d2) || 1; const f = 2.2 / (1 + d2 / (120 * 120)); vx += dx / d * f; vy += dy / d * f; }
+    return [vx, vy];
+  }
+  function draw() {
+    ctx.clearRect(0, 0, W, H);
+    ctx.lineCap = 'round';
+    for (let y = pitch / 2; y < H; y += pitch) for (let x = pitch / 2; x < W; x += pitch) {
+      const [vx, vy] = field(x, y); const m = Math.hypot(vx, vy); const k = Math.min(1, m / 1.8);
+      const len = Math.min(pitch * 0.82, 6 + m * 8); const a = Math.atan2(vy, vx);
+      const r = c0[0] + (c1[0] - c0[0]) * k, g = c0[1] + (c1[1] - c0[1]) * k, b = c0[2] + (c1[2] - c0[2]) * k;
+      ctx.strokeStyle = `rgba(${r | 0},${g | 0},${b | 0},${0.28 + k * 0.62})`; ctx.lineWidth = 1 + k * 0.8;
+      const ex = x + Math.cos(a) * len / 2, ey = y + Math.sin(a) * len / 2, sx = x - Math.cos(a) * len / 2, sy = y - Math.sin(a) * len / 2;
+      ctx.beginPath(); ctx.moveTo(sx, sy); ctx.lineTo(ex, ey);
+      ctx.lineTo(ex - Math.cos(a - 0.5) * 4, ey - Math.sin(a - 0.5) * 4); ctx.moveTo(ex, ey); ctx.lineTo(ex - Math.cos(a + 0.5) * 4, ey - Math.sin(a + 0.5) * 4);
+      ctx.stroke();
+    }
+    const vg = ctx.createLinearGradient(0, H * 0.35, 0, H); vg.addColorStop(0, 'rgba(5,7,13,0)'); vg.addColorStop(1, 'rgba(5,7,13,.92)'); ctx.fillStyle = vg; ctx.fillRect(0, 0, W, H);
+  }
+  function physics(dt) {
+    const R = 150;
+    letters.forEach(L => {
+      let tx = 0, ty = 0;
+      if (mouse.in) { const dx = L.cx - mouse.x, dy = L.cy - mouse.y, d = Math.hypot(dx, dy) || 1; if (d < R) { const f = (1 - d / R) * 26; tx = dx / d * f; ty = dy / d * f; } }
+      const ax = -180 * (L.x - tx) - 14 * L.vx, ay = -180 * (L.y - ty) - 14 * L.vy;
+      L.vx += ax * dt; L.vy += ay * dt; L.x += L.vx * dt; L.y += L.vy * dt;
+      L.el.style.transform = `translate(${L.x.toFixed(2)}px,${L.y.toFixed(2)}px) rotate(${(L.x * 0.6).toFixed(2)}deg)`;
+    });
+  }
+  function frame(now) {
+    const dt = Math.min(0.033, (now - last) / 1000); last = now;
+    if (visible && !document.hidden) { t += dt; draw(); physics(dt); }
+    requestAnimationFrame(frame);
+  }
+  measure(); draw();
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(measure);
+  addEventListener('resize', () => { measure(); draw(); });
+  if (RM) { draw(); return; }
+  stage.classList.add('live');
+  stage.addEventListener('pointermove', e => {
+    const r = stage.getBoundingClientRect(); const x = e.clientX - r.left, y = e.clientY - r.top;
+    mouse.vx = x - mouse.x; mouse.vy = y - mouse.y; mouse.x = x; mouse.y = y; mouse.in = true;
+    ret.style.left = x + 'px'; ret.style.top = y + 'px'; ret.classList.add('show');
+    if (Math.hypot(mouse.vx, mouse.vy) > 1.5) retDir.style.transform = `rotate(${Math.atan2(mouse.vy, mouse.vx)}rad)`;
+  });
+  stage.addEventListener('pointerleave', () => { mouse.in = false; ret.classList.remove('show'); });
+  new IntersectionObserver(es => es.forEach(en => visible = en.isIntersecting)).observe(stage);
+  requestAnimationFrame(frame);
+})();
+
+/* ---------- B: logo lock ---------- */
+(function lock() {
+  const word = $('#lockWord'), num = $('#lockNum');
+  word.innerHTML = word.innerHTML.split('<br>').map(line => [...line].map(c => `<span class="l">${c}</span>`).join('')).join('<br>');
+  num.innerHTML = [...'8732'].map(d => `<span class="odo"><span>${Array.from({ length: 10 }, (_, i) => `<span>${i}</span>`).join('')}</span></span>`).join('');
+  const odos = $$('.odo > span', num);
+  const setOdo = (instant) => [...'8732'].forEach((d, i) => { const el = odos[i]; el.getAnimations().forEach(a => a.cancel()); if (instant) { el.style.transform = `translateY(-${d * 1.1}em)`; return; } el.style.transform = ''; el.animate([{ transform: 'translateY(0)' }, { transform: `translateY(-${d * 1.1}em)` }], { duration: dur('robot') + i * 90, delay: 420 + i * 70, easing: ease('assembly'), fill: 'forwards' }); });
+  function play() {
+    if (RM) { setOdo(true); return; }
+    const parts = [['#pBody', 'translate(0px,-160px) rotate(-6deg)', 0], ['#pLeft', 'translate(-200px,-30px) rotate(-20deg)', 140], ['#pRight', 'translate(170px,120px) rotate(24deg)', 260]];
+    parts.forEach(([s, from, delay]) => { const el = $(s); el.getAnimations().forEach(a => a.cancel()); el.animate([{ transform: from, opacity: 0 }, { transform: 'none', opacity: 1, offset: 0.35 }, { transform: 'none', opacity: 1 }], { duration: dur('assembly') + 200, delay, easing: ease('assembly'), fill: 'both' }); });
+    $$('.l', word).forEach((l, i) => l.animate([{ transform: 'translateX(-14px)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: dur('part'), delay: 300 + i * 35, easing: ease('part'), fill: 'both' }));
+    setOdo(false);
+    const g = $('#glint'); g.getAnimations().forEach(a => a.cancel());
+    const lockAt = 260 + MASS.assembly.duration * 0.55;
+    g.animate([{ transform: 'skewX(-18deg) translateX(0)', opacity: 1 }, { transform: 'skewX(-18deg) translateX(1100px)', opacity: 1 }], { duration: 700, delay: lockAt, easing: 'cubic-bezier(.4,0,.2,1)', fill: 'both' });
+    setTimeout(() => Sound.play('motif'), lockAt);
+  }
+  $('#lockReplay').addEventListener('click', play);
+  let played = false;
+  new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting && !played) { played = true; play(); } }), { threshold: 0.5 }).observe($('#lockStage'));
+  setOdo(true);
+})();
+
+/* ---------- C: vector transition ---------- */
+(function vt() {
+  const ALL = [{ id: '', name: 'Home', deg: null, accent: '#E9EEF8' }, ...PAGES];
+  const page = $('#vtPage'), rot = $('#vtRot'), wipe = $('#vtWipe'), nav = $('#vtNav'), path = $('#vtPath');
+  let cur = ALL[0], busy = false;
+  function render(p) {
+    path.textContent = p.id;
+    const hd = p.deg == null ? 'ORIGIN' : 'HEADING ' + String(p.deg).padStart(3, '0') + '°';
+    const ghostRot = p.deg == null ? 0 : -p.deg;
+    page.innerHTML = `<svg class="ghost" viewBox="-60 -60 120 120" aria-hidden="true">${p.deg == null ? '<use href="#tfIcon" x="-55" y="-45" width="110" height="90"/>' : `<g transform="rotate(${ghostRot})"><line x1="-50" y1="0" x2="36" y2="0" stroke="#10caf9" stroke-width="6"/><path d="M30,-16 L56,0 L30,16 Z" fill="#10caf9"/></g>`}</svg><h4>${p.name}</h4><div class="mono">${hd} · team8732.com/${p.id}</div>`;
+    $$('button', nav).forEach(b => b.setAttribute('aria-current', b.dataset.id === p.id ? 'page' : 'false'));
+  }
+  ALL.forEach(p => { const b = document.createElement('button'); b.type = 'button'; b.textContent = p.name; b.dataset.id = p.id; b.addEventListener('click', () => go(p)); nav.appendChild(b); });
+  function go(p) {
+    if (busy || p === cur) return;
+    let heading = p.deg != null ? p.deg : (cur.deg + 180) % 360;
+    if (RM) { page.animate([{ opacity: 1 }, { opacity: 0 }, { opacity: 1 }], { duration: 150 }); setTimeout(() => { cur = p; render(p); }, 75); return; }
+    busy = true; rot.style.transform = `rotate(${-heading}deg)`;
+    Sound.play('servo'); setTimeout(() => Sound.play('whoosh'), 120);
+    const D = 900;
+    wipe.animate([{ transform: 'translateX(-120%)' }, { transform: 'translateX(120%)' }], { duration: D, easing: 'cubic-bezier(.7,0,.3,1)', fill: 'forwards' });
+    page.animate([{ transform: 'none' }, { transform: `translate(${-Math.cos(rad(heading)) * 30}px,${Math.sin(rad(heading)) * 30}px)`, opacity: 0.3 }], { duration: D / 2, easing: 'cubic-bezier(.7,0,1,1)' });
+    setTimeout(() => { cur = p; render(p); page.animate([{ transform: `translate(${Math.cos(rad(heading)) * 30}px,${-Math.sin(rad(heading)) * 30}px)`, opacity: 0.3 }, { transform: 'none', opacity: 1 }], { duration: D / 2, easing: 'cubic-bezier(0,0,.3,1)' }); }, D / 2);
+    setTimeout(() => busy = false, D);
+  }
+  render(cur);
+})();
+
+/* ---------- D: journey map ---------- */
+(function journey() {
+  const grat = $('#grat'); const X = lon => (lon + 98) / 9 * 800, Y = lat => (35 - lat) / 6 * 420;
+  for (let lat = 30; lat <= 34; lat += 2) { grat.appendChild(svgEl('line', { x1: 0, x2: 800, y1: Y(lat), y2: Y(lat), class: 'grat' })); const t = svgEl('text', { x: 6, y: Y(lat) - 5, class: 'glbl' }); t.textContent = lat + '°N'; grat.appendChild(t); }
+  for (let lon = -96; lon <= -90; lon += 2) { grat.appendChild(svgEl('line', { x1: X(lon), x2: X(lon), y1: 0, y2: 420, class: 'grat' })); const t = svgEl('text', { x: X(lon) + 5, y: 14, class: 'glbl' }); t.textContent = (-lon) + '°W'; grat.appendChild(t); }
+  const route = $('#route'), mk = $('#jMarker'), range = $('#jRange'), miles = $('#jMiles'), chs = $$('.chapter');
+  const L = route.getTotalLength(); route.style.strokeDasharray = L;
+  const hav = (a, b, c, d) => { const R = 3958.8, p1 = rad(a), p2 = rad(c), dp = rad(c - a), dl = rad(d - b); const h = Math.sin(dp / 2) ** 2 + Math.cos(p1) * Math.cos(p2) * Math.sin(dl / 2) ** 2; return 2 * R * Math.asin(Math.sqrt(h)); };
+  const TOTAL = hav(29.95, -90.32, 33.35, -96.55);
+  function set(p) {
+    route.style.strokeDashoffset = L * (1 - p);
+    const pt = route.getPointAtLength(L * p), pt2 = route.getPointAtLength(Math.min(L, L * p + 1)), pt0 = route.getPointAtLength(Math.max(0, L * p - 1));
+    const a = Math.atan2(pt2.y - pt0.y, pt2.x - pt0.x) * 180 / Math.PI;
+    mk.setAttribute('transform', `translate(${pt.x},${pt.y}) rotate(${a})`);
+    miles.textContent = Math.round(TOTAL * p) + ' mi';
+    const th = [0, 0.28, 0.55, 0.9]; chs.forEach((c, i) => c.classList.toggle('on', p >= th[i]));
+  }
+  range.addEventListener('input', () => set(range.value / 1000));
+  let raf = 0;
+  $('#jPlay').addEventListener('click', () => {
+    cancelAnimationFrame(raf); if (RM) { range.value = 1000; set(1); return; }
+    const t0 = performance.now(), D = 3600;
+    const step = now => { const k = Math.min(1, (now - t0) / D); const e = k < .5 ? 4 * k ** 3 : 1 - (-2 * k + 2) ** 3 / 2; range.value = e * 1000; set(e); if (k < 1) raf = requestAnimationFrame(step); };
+    raf = requestAnimationFrame(step);
+  });
+  set(1);
+})();
+
+/* ---------- E: gauges ---------- */
+(function gauges() {
+  const box = $('#gauges');
+  function run() {
+    $$('.gauge', box).forEach((g, i) => {
+      const val = +g.dataset.val, out = $('.val', g), from = +(g.dataset.from || 0), suffix = g.dataset.suffix || '';
+      if (RM) return;
+      if (g.dataset.kind === 'dial') {
+        const ndl = $('.ndl', g), arc = $('.arc', g), deg = -90 + val * 1.8;
+        ndl.animate([{ transform: 'rotate(-90deg)' }, { transform: `rotate(${deg}deg)` }], { duration: dur('assembly') + 300, easing: ease('assembly'), fill: 'forwards', delay: i * 90 });
+        arc.animate([{ strokeDashoffset: 100 }, { strokeDashoffset: 100 - val }], { duration: dur('assembly') + 300, easing: ease('assembly'), fill: 'forwards', delay: i * 90 });
+      }
+      const D = dur('robot') + 500, t0 = performance.now() + i * 90;
+      const step = now => { const k = Math.max(0, Math.min(1, (now - t0) / D)); const e = 1 - Math.pow(1 - k, 4); out.textContent = Math.round(from + (val - from) * e) + suffix; if (k < 1) requestAnimationFrame(step); };
+      requestAnimationFrame(step);
+    });
+  }
+  let done = false;
+  new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting && !done) { done = true; run(); } }), { threshold: 0.3 }).observe(box);
+  $('#gReplay').addEventListener('click', run);
+})();
+
+/* ---------- G: tilt cards ---------- */
+if (!RM) $$('.tcard').forEach(c => {
+  c.addEventListener('pointermove', e => {
+    if (e.pointerType !== 'mouse') return;
+    const r = c.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+    c.classList.add('live');
+    c.style.setProperty('--ry', ((x - 0.5) * 16).toFixed(2) + 'deg'); c.style.setProperty('--rx', ((0.5 - y) * 16).toFixed(2) + 'deg');
+    c.style.setProperty('--px', (x * 100).toFixed(1) + '%'); c.style.setProperty('--py', (y * 100).toFixed(1) + '%');
+    c.style.setProperty('--ang', (120 + (x - 0.5) * 140).toFixed(1) + 'deg');
+  });
+  c.addEventListener('pointerleave', () => { c.classList.remove('live'); c.style.setProperty('--rx', '0deg'); c.style.setProperty('--ry', '0deg'); c.style.setProperty('--ang', '120deg'); });
+});
+
+/* ---------- H: sponsors ---------- */
+new IntersectionObserver((es, o) => es.forEach(en => { if (en.isIntersecting && !RM) { $('#spons').classList.add('grow'); o.disconnect(); } }), { threshold: 0.4 }).observe($('#spons'));
+
+/* ---------- I: swerve ---------- */
+(function swerve() {
+  const mods = $('#modules'), telem = $('#telem'), pad = $('#pad'), knob = $('#knob'), omega = $('#omega');
+  const M = [['FL', -80, 80], ['FR', 80, 80], ['BL', -80, -80], ['BR', 80, -80]]; // math coords, +y = front
+  const st = M.map(() => ({ ang: 90 }));
+  const els = M.map(([n, rx, ry]) => {
+    const g = svgEl('g', { transform: `translate(${160 + rx},${160 - ry})` });
+    g.appendChild(svgEl('circle', { r: 26, fill: 'none', stroke: '#3d7bd8', 'stroke-width': 1, 'stroke-dasharray': '2 3' }));
+    const rotG = svgEl('g');
+    rotG.appendChild(svgEl('rect', { x: -15, y: -7, width: 30, height: 14, rx: 3, fill: '#0F1629', stroke: '#E9EEF8', 'stroke-width': 1.5 }));
+    const arrow = svgEl('g'); arrow.appendChild(svgEl('line', { x1: 0, y1: 0, x2: 30, y2: 0, stroke: '#10caf9', 'stroke-width': 3, 'stroke-linecap': 'round' }));
+    const head = svgEl('path', { d: 'M0,-6 L11,0 L0,6 Z', fill: '#10caf9' }); arrow.appendChild(head);
+    rotG.appendChild(arrow); g.appendChild(rotG); mods.appendChild(g);
+    const tr = document.createElement('tr'); tr.innerHTML = `<td>${n}</td><td></td><td></td>`; telem.appendChild(tr);
+    return { rotG, line: arrow.firstChild, head, tr };
+  });
+  let jx = 0, jy = 0;
+  function update() {
+    const w = (+omega.value / 100) * 0.9 / 113;
+    const vs = M.map(([, rx, ry]) => [jx - w * ry, jy + w * rx]);
+    const mx = Math.max(1, ...vs.map(v => Math.hypot(v[0], v[1])));
+    vs.forEach((v, i) => {
+      const sp = Math.hypot(v[0], v[1]) / mx;
+      if (sp > 0.02) st[i].ang = Math.atan2(v[1], v[0]) * 180 / Math.PI;
+      const e = els[i]; e.rotG.setAttribute('transform', `rotate(${-st[i].ang})`);
+      const len = 4 + sp * 34; e.line.setAttribute('x2', len); e.head.setAttribute('transform', `translate(${len},0)`); e.head.style.opacity = sp > 0.02 ? 1 : 0.25;
+      const a = ((st[i].ang - 90) % 360 + 360) % 360; // 0 = front, clockwise positive like a compass
+      e.tr.children[1].textContent = String(Math.round((360 - a) % 360)).padStart(3, '0') + '°';
+      e.tr.children[2].textContent = String(Math.round(sp * 100)).padStart(3, ' ') + '%';
+    });
+  }
+  const R = 53;
+  function setKnob(x, y) { const d = Math.hypot(x, y); if (d > R) { x = x / d * R; y = y / d * R; } knob.style.transform = `translate(${x}px,${y}px)`; jx = x / R; jy = -y / R; update(); }
+  let drag = false;
+  pad.addEventListener('pointerdown', e => { drag = true; pad.setPointerCapture(e.pointerId); move(e); });
+  pad.addEventListener('pointermove', e => drag && move(e));
+  const release = () => { if (!drag) return; drag = false; recenter(); };
+  pad.addEventListener('pointerup', release); pad.addEventListener('pointercancel', release);
+  function move(e) { const r = pad.getBoundingClientRect(); setKnob(e.clientX - r.left - r.width / 2, e.clientY - r.top - r.height / 2); }
+  function recenter() {
+    const sx = jx * R, sy = -jy * R;
+    if (RM) { setKnob(0, 0); return; }
+    const t0 = performance.now(), D = MASS.part.duration;
+    const step = now => { const k = Math.min(1, (now - t0) / D); const e = 1 - Math.pow(1 - k, 3); setKnob(sx * (1 - e), sy * (1 - e)); if (k < 1) requestAnimationFrame(step); };
+    requestAnimationFrame(step);
+  }
+  pad.addEventListener('keydown', e => {
+    const s = 12; let x = jx * R, y = -jy * R;
+    if (e.key === 'ArrowUp') y -= s; else if (e.key === 'ArrowDown') y += s; else if (e.key === 'ArrowLeft') x -= s; else if (e.key === 'ArrowRight') x += s;
+    else if (e.key === 'q' || e.key === 'Q') { omega.value = Math.min(100, +omega.value + 10); update(); return; }
+    else if (e.key === 'e' || e.key === 'E') { omega.value = Math.max(-100, +omega.value - 10); update(); return; }
+    else if (e.key === 'Escape') { omega.value = 0; recenter(); return; } else return;
+    e.preventDefault(); setKnob(x, y);
+  });
+  omega.addEventListener('input', update);
+  setKnob(18, -40);
+})();
+
+/* ---------- J: direction picker ---------- */
+(function picker() {
+  const TEAMS = [
+    ['Programming', 'Write the Java that drives the robot: autonomous paths, vision, controls.'],
+    ['Electronics', 'Wire the robot: power distribution, CAN bus, sensors. Clean wiring wins matches.'],
+    ['Manufacturing', 'Turn CAD into metal: cutting, drilling, riveting, 3D printing.'],
+    ['CAD', 'Design the robot in 3D before a single part gets cut.'],
+    ['Media', 'Photo, video, the reveal video, social. Tell the team’s story.'],
+    ['Business', 'Sponsors, grants, budgets. Keep the team funded and moving.'],
+    ['Outreach', 'Run demos, camps and community events that bring the next students in.'],
+  ];
+  const svg = $('#pickSvg'), optsG = $('#pickOpts'), spokes = $('#pickSpokes'), res = $('#resLine'), head = $('#resHead');
+  const C = 170, Rr = 118, N = TEAMS.length, sel = new Set();
+  const ang = i => rad(90 - i * 360 / N);
+  TEAMS.forEach(([name], i) => {
+    const a = ang(i), x = C + Math.cos(a) * Rr, y = C - Math.sin(a) * Rr;
+    spokes.appendChild(svgEl('line', { x1: C, y1: C, x2: x, y2: y, stroke: '#1C2744', 'stroke-width': 1 }));
+    const g = svgEl('g', { class: 'opt', tabindex: 0, role: 'checkbox', 'aria-checked': 'false', 'aria-label': name });
+    g.appendChild(svgEl('circle', { cx: x, cy: y, r: 12 }));
+    const lx = C + Math.cos(a) * (Rr + 26), ly = C - Math.sin(a) * (Rr + 26) + 4;
+    const t = svgEl('text', { x: lx, y: ly, 'text-anchor': Math.abs(Math.cos(a)) < 0.3 ? 'middle' : (Math.cos(a) > 0 ? 'start' : 'end') }); t.textContent = name; g.appendChild(t);
+    const toggle = () => { sel.has(i) ? sel.delete(i) : sel.add(i); g.classList.toggle('on', sel.has(i)); g.setAttribute('aria-checked', sel.has(i)); Sound.play('tick'); update(); };
+    g.addEventListener('click', toggle); g.addEventListener('keydown', e => { if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); toggle(); } });
+    optsG.appendChild(g);
+  });
+  svg.setAttribute('viewBox', '-60 -10 460 360');
+  let cx = C, cy = C;
+  function update() {
+    let vx = 0, vy = 0; sel.forEach(i => { vx += Math.cos(ang(i)); vy += Math.sin(ang(i)); });
+    const n = sel.size, m = Math.hypot(vx, vy), scale = n ? Math.min(Rr - 20, (m / n) * (Rr - 20) + 18) : 0;
+    const tx = n && m > 0.15 ? C + vx / m * scale : C, ty = n && m > 0.15 ? C - vy / m * scale : C;
+    const fx = cx, fy = cy, t0 = performance.now(), D = RM ? 1 : MASS.part.duration;
+    const step = now => { const k = Math.min(1, (now - t0) / D); const e = 1 - Math.pow(1 - k, 3); cx = fx + (tx - fx) * e; cy = fy + (ty - fy) * e; res.setAttribute('x2', cx); res.setAttribute('y2', cy); const a = Math.atan2(cy - C, cx - C) * 180 / Math.PI; head.setAttribute('transform', `translate(${cx},${cy}) rotate(${a})`); head.setAttribute('opacity', Math.hypot(cx - C, cy - C) > 8 ? 1 : 0); if (k < 1) requestAnimationFrame(step); };
+    requestAnimationFrame(step);
+    const title = $('#pickTitle'), body = $('#pickBody');
+    if (!n) { title.textContent = 'Pick what sounds fun'; body.textContent = 'Select every subteam that interests you. Each one pulls in its own direction; the arrow is the sum. No experience needed for any of them.'; return; }
+    if (m <= 0.15) { title.textContent = 'You’d fit anywhere'; body.textContent = 'Your picks balance out. Come to an open build night and try two subteams in one evening.'; return; }
+    const heading = Math.atan2(vy, vx); let best = 0, bd = 9;
+    TEAMS.forEach((_, i) => { let d = Math.abs(((heading - ang(i)) + 3 * Math.PI) % (2 * Math.PI) - Math.PI); if (d < bd) { bd = d; best = i; } });
+    title.textContent = 'Start with ' + TEAMS[best][0];
+    body.textContent = TEAMS[best][1] + (n > 1 ? ` Your ${n} picks pull ${Math.round(m / n * 100)}% in this direction.` : '');
+  }
+  $('#pickCta').addEventListener('click', e => { e.preventDefault(); Sound.play('triad'); });
+  [0, 3].forEach(i => { sel.add(i); optsG.children[i].classList.add('on'); optsG.children[i].setAttribute('aria-checked', 'true'); });
+  update();
+})();
+
+/* ---------- K: donate ---------- */
+(function donate() {
+  const STEPS = [[25, 'a box of rivets, bolts and zip ties for build season'], [50, 'a rebuilt battery lead with fresh Anderson connectors'], [100, 'one competition battery'], [250, 'wheels and bearings for a swerve module'], [500, 'one student’s travel to an off-season event'], [1000, 'a motor and controller set'], [2500, 'a share of an event registration']];
+  const r = $('#dRange'), amt = $('#dAmt'), sh = $('#dShaft'), mv = $('#dMoves');
+  function set() { const [a, what] = STEPS[r.value]; amt.textContent = '$' + a.toLocaleString(); const k = Math.log(a / 20) / Math.log(2600 / 20); sh.style.width = `calc(${(k * 96).toFixed(1)}% - 16px)`; mv.innerHTML = `$${a.toLocaleString()} moves <b>${what}</b>.`; }
+  r.addEventListener('input', () => { set(); Sound.play('tick'); }); set();
+})();
+
+/* ---------- L: kickoff clock ---------- */
+(function clock() {
+  const target = new Date('2027-01-09T00:00:00-06:00').getTime();
+  const box = $('#clock'), sr = $('#clockSr');
+  const units = [['days', 3], ['hrs', 2], ['min', 2], ['sec', 2]];
+  const cells = units.map(([lbl, n]) => { const u = document.createElement('div'); u.className = 'unit'; const d = document.createElement('div'); d.className = 'digits'; const arr = []; for (let i = 0; i < n; i++) { const c = document.createElement('div'); c.className = 'dg'; c.innerHTML = '<span class="cur">0</span><span class="nx">0</span>'; d.appendChild(c); arr.push(c); } u.appendChild(d); const m = document.createElement('span'); m.className = 'mono'; m.textContent = lbl; u.appendChild(m); box.appendChild(u); return arr; });
+  let fired = false;
+  function setDigit(c, v) { const cur = c.children[0]; if (cur.textContent === v) return; if (RM) { cur.textContent = v; return; } const nx = c.children[1]; nx.textContent = v; c.classList.add('roll'); setTimeout(() => { cur.textContent = v; c.classList.remove('roll'); }, 430); }
+  function tick() {
+    let s = Math.max(0, Math.floor((target - Date.now()) / 1000));
+    if (s === 0 && !fired) { fired = true; Sound.play('buzzer'); }
+    const vals = [Math.floor(s / 86400), Math.floor(s % 86400 / 3600), Math.floor(s % 3600 / 60), s % 60];
+    vals.forEach((v, i) => { const str = String(v).padStart(units[i][1], '0'); cells[i].forEach((c, j) => setDigit(c, str[j])); });
+    if (vals[3] === 0 || !sr.textContent) sr.textContent = `${vals[0]} days, ${vals[1]} hours until kickoff`;
+  }
+  tick(); setInterval(tick, 1000);
+})();
+
+/* ---------- N: ticker ---------- */
+(function ticker() {
+  const items = ['<b>TEAM 8732</b> TRINITY FORCE', 'ALL-GIRLS FRC', 'EST. 2022 · SAINT ROSE, LA', 'NOW · ANNA, TX', 'A STEMCYCLES PROGRAM', '<b>NEXT</b> KICKOFF · JAN 9 2027', 'BIOCORE PRESENTED BY HAAS', 'BATTERY 12.8 V', 'A FORCE IS MEASURED BY WHAT IT MOVES'];
+  const html = items.map(s => `<span>${s}</span><span aria-hidden="true">▸</span>`).join('');
+  $('#tickRun').innerHTML = html; $('#tickRun2').innerHTML = html;
+})();
+})();
+</script>

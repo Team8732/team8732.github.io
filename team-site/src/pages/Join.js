@@ -5,23 +5,27 @@ import Footer from "../components/Footer";
 import Masthead from "../components/Masthead";
 import Reveal from "../components/Reveal";
 import { FORM_URL, socials } from "../data/site";
+import { responsive } from "../lib/images";
 
 const roles = [
   {
     title: "Students",
-    image: "/images/photos/students.jpg",
-    alt: "Trinity Force students working together",
+    image: "/images/media/build-2022/build-2022-06.jpg",
+    width: 1800,
+    alt: "Three students assembling a gearbox at a table covered in tools and parts",
     text: "Students are the heart of Trinity Force. From brainstorming designs to writing code and fabricating parts, you take the lead in building the robot and shaping the team's direction. Explore programming, CAD, electronics and manufacturing, or media, marketing, business and outreach. No prior experience is required.",
   },
   {
     title: "Mentors",
-    image: "/images/photos/mentor.jpg",
-    alt: "Mentor supporting Trinity Force students",
+    image: "/images/media/season-2025/season-2025-02.jpg",
+    width: 1800,
+    alt: "Two drive team members and their coach by the field at a 2025 competition",
     text: "Mentors guide students through hard technical and strategic problems while leaving the work in their hands. You teach, ask questions, and help break things down. Along the way you help students build leadership, resilience and professionalism that last well past the season.",
   },
   {
     title: "Parents",
     image: "/images/photos/team-1200.jpg",
+    width: 1200,
     alt: "The Trinity Force team at a competition",
     text: "Parents are essential partners. Students run the build; you help create the environment that makes it possible, whether that is encouragement, a ride, a hand at events, or help with team organization. No technical background is required.",
   },
@@ -39,7 +43,11 @@ function Join() {
           {roles.map((role, i) => (
             <Reveal as="article" key={role.title} className="role" delay={i * 80}>
               <div className="role__image cut-corner">
-                <img src={role.image} alt={role.alt} loading="lazy" />
+                <img
+                  {...responsive(role.image, role.width, "(max-width: 960px) 100vw, 33vw")}
+                  alt={role.alt}
+                  loading="lazy"
+                />
               </div>
               <p className="eyebrow">
                 0{i + 1} / 0{roles.length}

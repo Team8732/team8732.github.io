@@ -6,6 +6,7 @@
 //   specs:   ["Swerve drivetrain", ...]  one line each
 //   videos:  [{ title: "Finals 2", youtube: "VIDEO_ID" }]
 //   renders: [{ src, alt, caption }]  CAD views, cut out on a clear background
+//   photos:  [{ src, width, alt, caption }]  real photos of the robot, under the specs
 //   notable: true puts the season on the home page
 //   transition: ["line", "line"]  shown in place of a robot photo for a year in between
 
@@ -77,6 +78,14 @@ export const seasons = [
       "Three-stage continuous belted elevator, bottom to top in 0.75 seconds",
       "Lateral mechanism on the carriage, to score from any touch point on the Reef",
       "Beak-style attachment into the Barge cage for a secure climb",
+    ],
+    photos: [
+      {
+        src: "/images/media/season-2025/season-2025-05.jpg",
+        width: 1800,
+        alt: "8732's 2025 robot in red bumpers on the field while team members check it over",
+        caption: "Checking the robot over on the field before a match",
+      },
     ],
     videos: [
       { title: "Qualification 41 at Plano", youtube: "UhG6i9ZpU-k" },

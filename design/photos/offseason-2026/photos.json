@@ -1,0 +1,162 @@
+[
+ {
+  "file": "photos/01-home-hero-tidal-tumble-DSC_0507.jpg",
+  "slot": "home-hero",
+  "event": "tidal-tumble",
+  "alt": "8732 driving through a field full of yellow game pieces at Tidal Tumble",
+  "original": "TT_P2/TT P2/DSC_0507.JPG",
+  "note": "Best hero candidate: robot centered, clear field, crowd behind.",
+  "shows_students": true,
+  "photoConsent": true
+ },
+ {
+  "file": "photos/02-home-alt-tidal-tumble-DSC_0478.jpg",
+  "slot": "home-alt",
+  "event": "tidal-tumble",
+  "alt": "8732 on the field in red bumpers with a packed crowd in the stands",
+  "original": "TT_P2/TT P2/DSC_0478.JPG",
+  "note": "",
+  "shows_students": true,
+  "photoConsent": true
+ },
+ {
+  "file": "photos/03-home-wide-tidal-tumble-DSC_0679.jpg",
+  "slot": "home-wide",
+  "event": "tidal-tumble",
+  "alt": "Wide view of the Tidal Tumble arena mid-match, game pieces in the air",
+  "original": "TT_P1/TT P1/DSC_0679.JPG",
+  "note": "",
+  "shows_students": true,
+  "photoConsent": true
+ },
+ {
+  "file": "photos/04-sponsors-tidal-tumble-DSC_0537.jpg",
+  "slot": "sponsors",
+  "event": "tidal-tumble",
+  "alt": "8732 scoring at the hub during a match at Tidal Tumble",
+  "original": "TT_P2/TT P2/DSC_0537.JPG",
+  "note": "",
+  "shows_students": false,
+  "photoConsent": true
+ },
+ {
+  "file": "photos/05-robots-hero-ntx-tor-DSC_0101.jpg",
+  "slot": "robots-hero",
+  "event": "ntx-tor",
+  "alt": "The 8732 robot with its Champion award badge, close-up",
+  "original": "drive-download-20261102T030310Z-1-001/DSC_0101.JPG",
+  "note": "Best robot photo. Use for the Robots page and Blueprint.",
+  "shows_students": false,
+  "photoConsent": true
+ },
+ {
+  "file": "photos/06-robots-detail-tidal-tumble-DSC_0589.jpg",
+  "slot": "robots-detail",
+  "event": "tidal-tumble",
+  "alt": "Close-up of the 8732 intake hopper full of game pieces beside the hub",
+  "original": "TT_P2/TT P2/DSC_0589.JPG",
+  "note": "",
+  "shows_students": false,
+  "photoConsent": true
+ },
+ {
+  "file": "photos/07-robots-detail-tidal-tumble-DSC_0691.jpg",
+  "slot": "robots-detail",
+  "event": "tidal-tumble",
+  "alt": "Low angle on the 8732 robot and its blue bumpers on the field",
+  "original": "TT_P1/TT P1/DSC_0691.JPG",
+  "note": "Was very dark; brightened.",
+  "shows_students": false,
+  "photoConsent": true
+ },
+ {
+  "file": "photos/08-robots-result-tidal-tumble-DSC_0696.jpg",
+  "slot": "robots-result",
+  "event": "tidal-tumble",
+  "alt": "Tidal Tumble scoreboard, Qualification 63: blue alliance with 8732 wins 377 to 156",
+  "original": "TT_P1/TT P1/DSC_0696.JPG",
+  "note": "Real result: use on Robots as Best result proof, not as decoration.",
+  "shows_students": false,
+  "photoConsent": true
+ },
+ {
+  "file": "photos/09-team-hero-ntx-tor-DSC_0109.jpg",
+  "slot": "team-hero",
+  "event": "ntx-tor",
+  "alt": "Trinity Force with the NTX Tournament of Robots Champion banner and robot",
+  "original": "drive-download-20261102T030310Z-1-001/DSC_0109.JPG",
+  "note": "Best team photo. Was warm; neutralized.",
+  "shows_students": true,
+  "photoConsent": true
+ },
+ {
+  "file": "photos/10-team-event-oct10-DSC_0129.jpg",
+  "slot": "team",
+  "event": "event-oct10",
+  "alt": "Trinity Force students with the robot and a Finalist award",
+  "original": "drive-download-20261102T030344Z-1-001/DSC_0129.jpg",
+  "note": "Was warm.",
+  "shows_students": true,
+  "photoConsent": true
+ },
+ {
+  "file": "photos/11-team-event-oct10-DSC_0124.jpg",
+  "slot": "team",
+  "event": "event-oct10",
+  "alt": "Two Trinity Force students holding the Finalist award",
+  "original": "drive-download-20261102T030344Z-1-001/DSC_0124.jpg",
+  "note": "Was warm; neutralized.",
+  "shows_students": true,
+  "photoConsent": true
+ },
+ {
+  "file": "photos/12-team-ntx-tor-DSC_0087.jpg",
+  "slot": "team",
+  "event": "ntx-tor",
+  "alt": "Two Trinity Force students laughing in the pits",
+  "original": "drive-download-20261102T030310Z-1-001/DSC_0087.JPG",
+  "note": "",
+  "shows_students": true,
+  "photoConsent": true
+ },
+ {
+  "file": "photos/13-team-story-tidal-tumble-DSC_0661.jpg",
+  "slot": "team-story",
+  "event": "tidal-tumble",
+  "alt": "Two team members carrying the 8732 robot to the field",
+  "original": "TT_P1/TT P1/DSC_0661.JPG",
+  "note": "",
+  "shows_students": true,
+  "photoConsent": true
+ },
+ {
+  "file": "photos/14-team-story-ntx-tor-DSC_0027.jpg",
+  "slot": "team-story",
+  "event": "ntx-tor",
+  "alt": "Students working on the robot in the pits",
+  "original": "drive-download-20261102T030310Z-1-001/DSC_0027.JPG",
+  "note": "Was dark; brightened.",
+  "shows_students": true,
+  "photoConsent": true
+ },
+ {
+  "file": "photos/15-team-story-ntx-tor-DSC_0014.jpg",
+  "slot": "team-story",
+  "event": "ntx-tor",
+  "alt": "Drive team waiting behind the driver station glass",
+  "original": "drive-download-20261102T030310Z-1-001/DSC_0014.JPG",
+  "note": "",
+  "shows_students": true,
+  "photoConsent": true
+ },
+ {
+  "file": "photos/16-robots-detail-tidal-tumble-DSC_0663.jpg",
+  "slot": "robots-detail",
+  "event": "tidal-tumble",
+  "alt": "The 8732 driver station laptop set up at the field",
+  "original": "TT_P1/TT P1/DSC_0663.JPG",
+  "note": "Was dark; brightened.",
+  "shows_students": false,
+  "photoConsent": true
+ }
+]

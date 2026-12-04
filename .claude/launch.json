@@ -1,0 +1,27 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "team8732",
+      "runtimeExecutable": "python3",
+      "runtimeArgs": [
+        "-I",
+        "/private/tmp/claude-501/-Users-joshlew-Documents-STEMCYCLES-Websites-team8732-github-io/cbb58c3a-8ceb-4c93-84f3-7c74e8567d89/scratchpad/spa.py",
+        "/private/tmp/claude-501/-Users-joshlew-Documents-STEMCYCLES-Websites-team8732-github-io/cbb58c3a-8ceb-4c93-84f3-7c74e8567d89/scratchpad/v2/build",
+        "3312"
+      ],
+      "port": 3312
+    },
+    {
+      "name": "team8732-mem",
+      "runtimeExecutable": "python3",
+      "runtimeArgs": [
+        "-I",
+        "/private/tmp/claude-501/s/434295614639/scratchpad/spa.py",
+        "/private/tmp/claude-501/s/434295614639/scratchpad/site/build",
+        "3313"
+      ],
+      "port": 3313
+    }
+  ]
+}
