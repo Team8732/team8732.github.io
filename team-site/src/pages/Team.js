@@ -2,10 +2,9 @@ import React from "react";
 import "./Pages.css";
 import "./Team.css";
 import { Button } from "../components/Button";
+import ClassOf2026 from "../components/ClassOf2026";
 import Footer from "../components/Footer";
-import Reveal from "../components/Reveal";
 import TFLoader from "../components/TFLoader";
-import { classOf2026 } from "../data/site";
 
 function Team() {
   return (
@@ -30,24 +29,13 @@ function Team() {
       <section className="section">
         <div className="container">
           <div className="grads-head">
-            <h2 className="title">Class of 2026</h2>
+            <h2 className="title">Where they went</h2>
             <p className="prose">
-              Four of last season's student leaders graduated in 2026. This is
-              where they went.
+              Our 2026 graduates and the schools and majors they chose. Two of
+              them earned full rides.
             </p>
           </div>
-          <ul className="grads">
-            {classOf2026.map((grad, i) => (
-              <Reveal as="li" key={grad.role} delay={i * 60}>
-                <p className="grads__role">{grad.role}</p>
-                <p className="grads__school">{grad.school}</p>
-                <p className="grads__study">
-                  {grad.study}
-                  {grad.note && <span className="grads__note">{grad.note}</span>}
-                </p>
-              </Reveal>
-            ))}
-          </ul>
+          <ClassOf2026 />
         </div>
       </section>
 

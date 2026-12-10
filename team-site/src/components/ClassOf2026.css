@@ -1,0 +1,75 @@
+/* the program pamphlet's Class of 2026 card. Always light, so every school's
+   logo reads in its own colors. */
+.class26 {
+  padding: clamp(1.25rem, 3vw, 2.25rem) clamp(1rem, 3vw, 2.5rem) clamp(1.5rem, 3vw, 2.5rem);
+  border: 2px solid var(--line);
+  border-radius: 20px;
+  background: #fff;
+  color: #0b0d12;
+  --logo-h: clamp(72px, 8vw, 104px);
+}
+
+.class26__eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--tf-deep);
+}
+
+.class26__list {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 2rem 1.25rem;
+  margin: clamp(1.25rem, 3vw, 2rem) 0 0;
+  padding: 0;
+  list-style: none;
+  text-align: center;
+}
+
+/* every logo fits the same box, whatever its shape */
+.class26__logo img {
+  display: block;
+  width: 100%;
+  height: var(--logo-h);
+  object-fit: contain;
+}
+
+.class26__school {
+  margin-top: 1.25rem;
+  font-family: var(--font-funnel);
+  font-size: clamp(1.05rem, 1.4vw, 1.3rem);
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.class26__study {
+  margin-top: 0.4rem;
+  color: #4a5263;
+  line-height: 1.4;
+}
+
+.class26__note {
+  display: block;
+  margin-top: 0.15rem;
+  font-weight: 600;
+  color: var(--tf-deep);
+}
+
+@media (max-width: 900px) {
+  .class26__list {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 560px) {
+  .class26__list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.75rem 1rem;
+  }
+
+  .class26 {
+    --logo-h: 64px;
+  }
+}

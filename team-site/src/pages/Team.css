@@ -57,7 +57,7 @@ html[data-tab-hidden] .roster-wait__title::after {
   }
 }
 
-/* ---- class of 2026: role, then where she went ---- */
+/* ---- class of 2026: heading beside the intro line; the card is ClassOf2026 ---- */
 
 .grads-head {
   display: grid;
@@ -67,53 +67,7 @@ html[data-tab-hidden] .roster-wait__title::after {
   margin-bottom: clamp(1.5rem, 3vw, 2.5rem);
 }
 
-.grads {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 1rem;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.grads li {
-  height: 100%;
-  padding: 1.25rem 1.25rem 1.5rem;
-  border-top: 3px solid var(--accent);
-  background: var(--panel);
-}
-
-.grads__role {
-  font-weight: 600;
-  color: var(--mute);
-}
-
-.grads__school {
-  margin-top: 1.75rem;
-  font-family: var(--font-audiowide);
-  font-size: clamp(1.25rem, 1.9vw, 1.6rem);
-  line-height: 1.15;
-}
-
-.grads__study {
-  margin-top: 0.4rem;
-}
-
-.grads__note {
-  display: block;
-  margin-top: 0.15rem;
-  font-weight: 600;
-  color: var(--accent);
-}
-
-@media (max-width: 1000px) {
-  .grads {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-
 @media (max-width: 560px) {
-  .grads,
   .grads-head {
     grid-template-columns: 1fr;
   }

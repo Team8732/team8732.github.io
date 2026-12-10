@@ -1,6 +1,6 @@
 import React, { useCallback, useEffect, useId, useRef, useState } from "react";
 import "./Intro.css";
-import { MARK, DIGITS } from "./tfLogoData";
+import { MARK, DIGITS, LETTERS } from "./tfLogoData";
 import { prefersReducedMotion } from "../lib/motion";
 
 // The brand kit's entry sequence ("A Seed in Saint Rose", tf-entry-scene.jsx),
@@ -21,6 +21,21 @@ const NU = 17.05; // Number 0.75
 const SW = 17.8; // Sweep 0.5, then Hold 0.5
 const REL = 18.8; // Release 1.8
 const TOTAL = 20.6;
+
+// Reading holds: while a line is fully on screen the clock slows down, so a
+// first-time visitor has time to read it. [from, to, rate] in kit seconds; this
+// adds about eight seconds, for roughly 28.5 in all. Skip still ends it at once.
+const HOLDS = [
+  [S + 2.5, S + 3.0, 0.2], // "2022. What started as a seed in Saint Rose"
+  [HM + 3.1, HM + 3.6, 0.2], // "...And has bloomed into a home."
+  [G + 1.2, G + 2.8, 0.6], // "New soil. Same roots. Still growing."
+  [DI + 2.5, DI + 3.8, 0.4], // "A force is measured by what it moves / so we move students"
+  [SW + 0.5, REL, 0.4], // the finished lockup: emblem and TRINITY FORCE
+];
+const rateAt = (T) => {
+  const hold = HOLDS.find(([from, to]) => T >= from && T < to);
+  return hold ? hold[2] : 1;
+};
 
 const SKIP_MS = 320;
 const DIGIT_STEP = -22; // same seam spacing as TFLogo's emblem
@@ -119,6 +134,17 @@ function mapGeometry(tall) {
 const EMBLEM_W = 873.46;
 const EMBLEM_H = 708.68;
 
+// The header's one-line lockup (public/brand/2026/TF-landscape-*.svg): the
+// emblem at 0.36132 of its own size, then TRINITY and FORCE drawn from the
+// same LETTERS paths, each group shifted. All in the lockup's own units.
+const LOCKUP_H = 256.06;
+const LOCKUP_MARK_SCALE = 0.36132;
+const WORD_SHIFT = { trinity: [-91.94, 56.04], force: [-91.94 + 642.18, 56.04 - 135] };
+const WORD_BOX = { x: 371.6, y: 77.6, w: 1259, h: 101 }; // where the two words sit
+const WORD_LETTERS = LETTERS.filter((letter) => letter.group !== "number");
+const WORD_GAP = 0.07; // space between emblem and wordmark, in emblem heights
+const WORD_START = NU + 0.2; // letters start as 8732 rises, 35ms apart (kit spec)
+
 const hasPlayed = () => {
   try {
     return window.localStorage.getItem(STORAGE_KEY) === "1";
@@ -138,20 +164,14 @@ const rememberPlayed = () => {
 const shouldAutoplay = () =>
   !prefersReducedMotion() && !hasPlayed() && window.location.pathname === "/";
 
-// where the header lockup draws its mark, in viewport pixels
-function headerMarkBox() {
+// where the header draws its lockup, in viewport pixels: its top-left corner
+// and the size of one lockup unit
+function headerLockup() {
   const logo = document.querySelector(".navbar__logo img");
   if (!logo) return null;
   const rect = logo.getBoundingClientRect();
   if (!rect.height) return null;
-  // in the 2026 lockup (viewBox height 256.06) the mark sits at the left edge,
-  // full height, drawn at 0.36132 of the emblem's own size
-  const unit = rect.height / 256.06;
-  return {
-    left: rect.left,
-    top: rect.top,
-    width: EMBLEM_W * 0.36132 * unit,
-  };
+  return { left: rect.left, top: rect.top, unit: rect.height / LOCKUP_H };
 }
 
 function Sequence({ onDone }) {
@@ -212,7 +232,8 @@ function Sequence({ onDone }) {
       r.traceLA.setAttribute("stroke-dasharray", dash);
       r.traceLA.setAttribute("stroke-dashoffset", -(geo.laFrac - traceP / 2));
       r.blink.style.opacity = mapLO * 0.55 * blink;
-      r.route.style.opacity = routeP > 0.001 ? Math.min(1, 0.25 * routeLO * routeDim + 0.5 * blink) : 0;
+      // full strength while it draws Saint Rose to Anna; it dims under the headline
+      r.route.style.opacity = routeP > 0.001 ? Math.min(1, routeLO * routeDim + 0.5 * blink) : 0;
       r.route.setAttribute("stroke-dashoffset", 1 - routeP);
       r.dots.style.opacity = Math.min(1, annaLO * routeDim + 0.6 * blink);
 
@@ -263,31 +284,59 @@ function Sequence({ onDone }) {
         r[`hot${i}`].style.opacity = 1 - tween(T, start + 0.16, start + 0.55, 0, 1, ease.inOutSine);
       });
 
-      // ---- Act 3: the emblem glides onto the header's mark, the site shows through ----
+      // ---- Act 3: TRINITY FORCE writes in under the emblem, then the whole
+      // lockup glides onto the header's, and the site shows through ----
       const vw = window.innerWidth;
       const vh = window.innerHeight;
       const k = Math.min(vw / geo.width, vh / geo.height);
       const baseH = geo.emblemHeight * k;
       const baseW = (baseH * EMBLEM_W) / EMBLEM_H;
+      const wordW = Math.min(vw * 0.82, baseW * 1.6);
+      const wordH = (wordW * WORD_BOX.h) / WORD_BOX.w;
+      const top = (vh - (baseH * (1 + WORD_GAP) + wordH)) / 2;
       const push = tween(T, meetAt, REL, 0.955, 1, ease.outCubic);
       const relP = tween(T, REL, REL + 0.85, 0, 1, ease.inOutCubic);
       if (T >= REL && !target) {
-        target = headerMarkBox() || {
-          left: vw / 2 - baseW / 4,
-          top: vh / 2 - baseH / 4,
-          width: baseW / 2,
-        };
+        const header = headerLockup();
+        target = header
+          ? {
+              emblem: { left: header.left, top: header.top, width: EMBLEM_W * LOCKUP_MARK_SCALE * header.unit },
+              word: {
+                left: header.left + WORD_BOX.x * header.unit,
+                top: header.top + WORD_BOX.y * header.unit,
+                width: WORD_BOX.w * header.unit,
+              },
+            }
+          : null;
       }
-      const startScale = push;
-      const startX = vw / 2 - (baseW * push) / 2;
-      const startY = vh / 2 - (baseH * push) / 2 + baseH * 0.025;
-      const endScale = target ? target.width / baseW : startScale;
-      const x = target ? startX + (target.left - startX) * relP : startX;
-      const y = target ? startY + (target.top - startY) * relP : startY;
-      const scale = startScale + (endScale - startScale) * relP;
-      r.emblem.style.width = `${baseW}px`;
-      r.emblem.style.transform = `translate3d(${x}px, ${y}px, 0) scale(${scale})`;
-      r.emblem.style.opacity = 1 - fade(T, TOTAL - 0.35, 0.35);
+      // move a box from where it starts to where it lands, scaling from its top-left
+      const glide = (el, from, to) => {
+        const x = to ? from.left + (to.left - from.left) * relP : from.left;
+        const y = to ? from.top + (to.top - from.top) * relP : from.top;
+        const scale = to ? from.scale + (to.width / from.width - from.scale) * relP : from.scale;
+        el.style.width = `${from.width}px`;
+        el.style.transform = `translate3d(${x}px, ${y}px, 0) scale(${scale})`;
+        el.style.opacity = 1 - fade(T, TOTAL - 0.35, 0.35);
+      };
+      glide(
+        r.emblem,
+        { left: vw / 2 - (baseW * push) / 2, top: top + (baseH * (1 - push)) / 2, width: baseW, scale: push },
+        target && target.emblem
+      );
+      glide(
+        r.word,
+        { left: (vw - wordW) / 2, top: top + baseH * (1 + WORD_GAP), width: wordW, scale: 1 },
+        target && target.word
+      );
+
+      // each letter slides 14px in from the left as it appears (kit spec)
+      const unitsPerPx = WORD_BOX.w / wordW;
+      WORD_LETTERS.forEach((_, i) => {
+        const start = WORD_START + i * 0.035;
+        const dx = tween(T, start, start + 0.3, -14, 0, ease.outCubic) * unitsPerPx;
+        r[`letter${i}`].setAttribute("transform", `translate(${dx} 0)`);
+        r[`letter${i}`].style.opacity = tween(T, start, start + 0.3, 0, 1, ease.outQuad);
+      });
 
       const siteO = tween(T, REL + 0.9, REL + 1.7, 0, 1, ease.inOutSine);
       r.backdrop.style.opacity = 1 - siteO;
@@ -297,7 +346,7 @@ function Sequence({ onDone }) {
 
     const loop = (now) => {
       // real time on slow devices, but a background tab (no frames) pauses it
-      if (last !== null) T += Math.min(now - last, 250) / 1000;
+      if (last !== null) T += (Math.min(now - last, 250) / 1000) * rateAt(T);
       last = now;
       draw();
       if (T >= TOTAL) {
@@ -466,6 +515,22 @@ function Sequence({ onDone }) {
             <rect ref={set("sweep")} x="0" y="-60" width="190" height="830" fill={`url(#${uid}-sweep)`} />
           </g>
           <circle ref={set("flashGlow")} cx="344" cy="56" r="90" fill="rgba(255,255,255,0.5)" className="entry__flash-glow" />
+        </svg>
+        <svg
+          ref={set("word")}
+          className="entry__word"
+          viewBox={`${WORD_BOX.x} ${WORD_BOX.y} ${WORD_BOX.w} ${WORD_BOX.h}`}
+          aria-hidden="true"
+        >
+          {["trinity", "force"].map((group) => (
+            <g key={group} transform={`translate(${WORD_SHIFT[group].join(" ")})`} fill="#FFFFFF">
+              {WORD_LETTERS.map((letter, i) =>
+                letter.group === group ? (
+                  <path key={letter.id} ref={set(`letter${i}`)} d={letter.d} opacity="0" />
+                ) : null
+              )}
+            </g>
+          ))}
         </svg>
       </div>
 

@@ -58,9 +58,9 @@ html.intro-open {
 }
 
 .entry__route {
-  stroke-width: 2;
+  stroke-width: 3.5;
   stroke-linecap: round;
-  filter: drop-shadow(0 0 4px rgba(16, 202, 249, 0.2));
+  filter: drop-shadow(0 0 6px rgba(16, 202, 249, 0.45));
 }
 
 .entry__anna {
@@ -147,7 +147,8 @@ html.intro-open {
   visibility: hidden;
 }
 
-.entry__emblem {
+.entry__emblem,
+.entry__word {
   position: fixed;
   top: 0;
   left: 0;

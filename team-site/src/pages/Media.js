@@ -7,7 +7,7 @@ import Lightbox from "../components/Lightbox";
 import Masthead from "../components/Masthead";
 import Reveal from "../components/Reveal";
 import { MEDIA_URL, press } from "../data/site";
-import { albums, collage } from "../data/media";
+import { albums, collage, coverOf } from "../data/media";
 import { webp } from "../lib/images";
 
 // albums grouped under their year, newest year first
@@ -58,7 +58,7 @@ function Media() {
                   <Reveal as="li" key={album.slug} delay={i * 60}>
                     <Link to={`/media/${album.slug}`} className="album-card">
                       <span className="album-card__cover">
-                        <img {...webp(album.photos[0].thumb)} alt="" loading="lazy" />
+                        <img {...webp(coverOf(album).thumb)} alt="" loading="lazy" />
                       </span>
                       <span className="album-card__body">
                         <span className="album-card__title">{album.title}</span>

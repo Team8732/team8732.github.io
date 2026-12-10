@@ -298,29 +298,39 @@ export const resources = [
   },
 ];
 
-// the 2026 graduating leadership and where they went
+// the Class of 2026 and where they went, in the order of the program
+// pamphlet. Logos are trimmed to 200px tall in /images/colleges.
 export const classOf2026 = [
   {
-    role: "Software Lead",
-    school: "Columbia University",
-    study: "Computer Science",
-  },
-  {
-    role: "Team Captain",
     school: "UT Austin",
+    logo: "/images/colleges/ut-austin.png",
     study: "Electrical Engineering",
     note: "Full ride",
+    role: "Team Captain",
   },
   {
-    role: "Driver",
-    school: "Texas A&M",
-    study: "Neuroscience",
-  },
-  {
-    role: "Non-technical Lead",
     school: "Rice University",
+    logo: "/images/colleges/rice.png",
     study: "Mechanical Engineering",
     note: "Full ride",
+    role: "Non-technical Lead",
+  },
+  {
+    school: "Columbia University",
+    logo: "/images/colleges/columbia.png",
+    study: "Computer Science",
+    role: "Software Lead",
+  },
+  {
+    school: "Texas A&M",
+    logo: "/images/colleges/texas-am.png",
+    study: "Neuroscience",
+    role: "Driver",
+  },
+  {
+    school: "UT Dallas",
+    logo: "/images/colleges/ut-dallas.png",
+    study: "Computer Science",
   },
 ];
 

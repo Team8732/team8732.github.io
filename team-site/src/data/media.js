@@ -1,5 +1,5 @@
 // photo albums for the Media page. Every image is color-corrected and exported at
-// 1800px (src) and 720px (thumb). Albums are newest first.
+// 1800px (src) and 720px (thumb) by tools/prepare-photos.py. Albums are newest first.
 
 // what each photo shows, for screen readers and the photo viewer. Only photos
 // we can describe with certainty are here; add a line
@@ -7,6 +7,26 @@
 const alts = {
   "tidal-tumble-2026-03": "Two team members carrying the robot off the field at Tidal Tumble",
   "tidal-tumble-2026-12": "8732's 2026 robot in blue bumpers on the field at Tidal Tumble, its hopper holding Fuel",
+  "tidal-tumble-2026-16": "8732 in red bumpers on the field at Tidal Tumble, with the referees and scoring table behind",
+  "tidal-tumble-2026-18": "Fuel raining down over the field as 8732 waits by the hub with a full hopper",
+  "tidal-tumble-2026-19": "8732 in red bumpers beside the hub while Fuel flies out of it",
+  "tidal-tumble-2026-20": "8732 in red bumpers lined up in front of the red alliance hub",
+  "tidal-tumble-2026-22": "Close-up of 8732's hopper packed with Fuel next to the hub",
+  "tidal-tumble-2026-24": "8732 in blue bumpers with a full hopper in front of a packed crowd",
+  "tidal-tumble-2026-25": "Two drive team members watching a match from the driver station",
+  "ntx-2026-02": "Fuel flying through the air as 8732 drives the field at NTX",
+  "ntx-2026-03": "8732 in red bumpers surrounded by Fuel at NTX",
+  "ntx-2026-04": "Team members wheeling the robot across campus on its cart at NTX",
+  "ntx-2026-05": "8732 with a hopper full of Fuel in front of the crowd at NTX",
+  "ntx-2026-07": "Two team members lifting the robot onto the field at NTX",
+  "ntx-2026-10": "Team members kneeling beside the robot in blue bumpers while it waits in the queue",
+  "ntx-2026-12": "Two team members holding the award won at NTX",
+  "ntx-2026-13": "Team members gathered around the robot and its award at NTX",
+  "ntx-2026-15": "8732 in red bumpers with a full hopper of Fuel at NTX",
+  "ntx-2026-17": "Two team members laughing in the stands at NTX",
+  "ntx-2026-18": "The final scoreboard at NTX: alliance 1 wins 308 to 269",
+  "ntx-2026-19": "8732 in blue bumpers wearing the NTX champion medal",
+  "ntx-2026-20": "A team member holding the NTX 2026 Champion banner",
   "ntx-2026-01": "Trinity Force with the NTX Tournament of Robots Champion banner and the robot",
   "season-2025-01": "Trinity Force with the 2025 Waco district event winner banner",
   "season-2025-03": "8732's 2025 robot in blue bumpers on the field, its elevator raised",
@@ -54,6 +74,16 @@ export const albums = [
       photo("tidal-tumble-2026", "tidal-tumble-2026-13", 1800, 1200),
       photo("tidal-tumble-2026", "tidal-tumble-2026-14", 1800, 1200),
       photo("tidal-tumble-2026", "tidal-tumble-2026-15", 1800, 1200),
+      photo("tidal-tumble-2026", "tidal-tumble-2026-16", 1800, 1200),
+      photo("tidal-tumble-2026", "tidal-tumble-2026-17", 1800, 1200),
+      photo("tidal-tumble-2026", "tidal-tumble-2026-18", 1200, 1800),
+      photo("tidal-tumble-2026", "tidal-tumble-2026-19", 1800, 1200),
+      photo("tidal-tumble-2026", "tidal-tumble-2026-20", 1800, 1200),
+      photo("tidal-tumble-2026", "tidal-tumble-2026-21", 1800, 1200),
+      photo("tidal-tumble-2026", "tidal-tumble-2026-22", 1800, 1200),
+      photo("tidal-tumble-2026", "tidal-tumble-2026-23", 1800, 1200),
+      photo("tidal-tumble-2026", "tidal-tumble-2026-24", 1800, 1200),
+      photo("tidal-tumble-2026", "tidal-tumble-2026-25", 1800, 1200),
     ],
   },
   {
@@ -63,6 +93,25 @@ export const albums = [
     kind: "Offseason",
     photos: [
       photo("ntx-2026", "ntx-2026-01", 1600, 1066),
+      photo("ntx-2026", "ntx-2026-02", 1800, 1200),
+      photo("ntx-2026", "ntx-2026-03", 1800, 1200),
+      photo("ntx-2026", "ntx-2026-04", 1800, 1200),
+      photo("ntx-2026", "ntx-2026-05", 1800, 1200),
+      photo("ntx-2026", "ntx-2026-06", 1800, 1200),
+      photo("ntx-2026", "ntx-2026-07", 1800, 1200),
+      photo("ntx-2026", "ntx-2026-08", 1800, 1200),
+      photo("ntx-2026", "ntx-2026-09", 1800, 1200),
+      photo("ntx-2026", "ntx-2026-10", 1800, 1200),
+      photo("ntx-2026", "ntx-2026-11", 1800, 1200),
+      photo("ntx-2026", "ntx-2026-12", 1800, 1200),
+      photo("ntx-2026", "ntx-2026-13", 1800, 1200),
+      photo("ntx-2026", "ntx-2026-14", 1800, 1200),
+      photo("ntx-2026", "ntx-2026-15", 1800, 1200),
+      photo("ntx-2026", "ntx-2026-16", 1800, 1200),
+      photo("ntx-2026", "ntx-2026-17", 1800, 1200),
+      photo("ntx-2026", "ntx-2026-18", 1800, 1200),
+      photo("ntx-2026", "ntx-2026-19", 1800, 1200),
+      photo("ntx-2026", "ntx-2026-20", 1800, 1200),
     ],
   },
   {
@@ -137,6 +186,7 @@ export const albums = [
     title: "2022 Build Season",
     year: 2022,
     kind: "Rookie season",
+    cover: 7, // photo number on the album card; the first one if not set
     photos: [
       photo("build-2022", "build-2022-01", 1800, 1350),
       photo("build-2022", "build-2022-02", 1170, 873),
@@ -171,19 +221,22 @@ export const albums = [
 
 export const albumBySlug = (slug) => albums.find((album) => album.slug === slug);
 
+// the photo on an album's card
+export const coverOf = (album) => album.photos[(album.cover || 1) - 1];
+
 // the pile at the top of the Media page: prints scattered over the clip.
 // [album, photo number, left %, top %, width %, tilt deg]; later ones sit on top
 const pilePicks = [
   ["tidal-tumble-2026", 1, 2, 6, 30, -6],
   ["bayou-2022", 1, 26, 2, 24, 4],
   ["worlds-2022", 1, 46, 8, 22, -3],
-  ["build-2022", 1, 66, 3, 26, 5],
+  ["season-2025", 5, 66, 3, 26, 5],
   ["tidal-tumble-2026", 3, 8, 40, 24, 3],
   ["season-2025", 1, 28, 34, 30, -4],
   ["outreach-2022", 1, 56, 36, 19, 6],
   ["build-2023", 1, 73, 42, 24, -5],
   ["tidal-tumble-2026", 2, 0, 66, 26, 5],
-  ["season-2025", 5, 22, 68, 22, -2],
+  ["build-2022", 1, 22, 68, 22, -2],
   ["tidal-tumble-2026", 4, 42, 64, 30, 3],
   ["worlds-2022", 3, 70, 70, 26, -4],
 ];
